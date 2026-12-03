@@ -1,7 +1,8 @@
 <?php
 /**
  * Navigazione principale: logo a sinistra, voci a destra, una linea sotto (l'unico divisore della pagina).
- * Le voci sono la home (la presentazione) e le sezioni pubblicate che hanno una "Voce di menu"
+ * Le voci sono la home (la presentazione) e le sezioni pubblicate e visibili (interruttore «Mostra») che
+ * hanno una "Voce di menu"
  * (vedi docs/kirby.md): portano all'ancora, cioè al nome della cartella, anche dalle pagine dei profili.
  * Anche il logo porta a un'ancora (#home, la cima della pagina): così non ricarica la pagina e nessun
  * browser rimette lo scorrimento dov'era.
@@ -12,7 +13,7 @@
  */
 $home = $site->homePage();
 $fondo = $page->colore()->or('verde-salvia');
-$voci = $home->children()->listed()->prepend($home)->filter(fn ($voce) => $voce->voce_menu()->isNotEmpty());
+$voci = $home->children()->listed()->visibili()->prepend($home)->filter(fn ($voce) => $voce->voce_menu()->isNotEmpty());
 ?>
 <header class="navbar su-colore fondo-<?= $fondo->esc('attr') ?>" data-navbar>
 	<div class="contenitore navbar-riga">

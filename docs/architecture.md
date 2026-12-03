@@ -36,7 +36,8 @@ MAInD-HAPPY/
 │   │                        sezioni/ uno per tipo di sezione
 │   ├── plugins/           ← sottotitoli: Kirby accetta i file .vtt; versioni: CSS e JS con la data
 │   │                        di modifica nell'indirizzo, così dopo un aggiornamento il browser non usa i vecchi;
-│   │                        nuova-scheda: i link esterni (e le card dei profili) si aprono in una nuova scheda
+│   │                        nuova-scheda: i link esterni (e le card dei profili) si aprono in una nuova scheda;
+│   │                        redazione: interruttore «Mostra» e campi bloccati per il ruolo Redazione (docs/kirby.md)
 │   └── config/            ← impostazioni e redirect delle sezioni
 ├── content/               ← home/ con una cartella per sezione (1_perche, 2_a-chi…),
 │                            insegnanti · famiglie · professionisti

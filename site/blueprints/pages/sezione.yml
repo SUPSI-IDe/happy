@@ -1,11 +1,12 @@
 title: Sezione
 # Sezione di testo della home, per esempio Perché Happy?
 fields:
+  mostra: fields/mostra
   voce_menu: fields/voce-menu
   sottosezione: fields/sottosezione
   partecipa:
     label: Bottone "Partecipa al progetto"
-    type: toggle
+    type: toggle-admin
     help: Testo e link si cambiano in Sito → Generale
     width: 1/2
   testo:

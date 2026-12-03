@@ -83,7 +83,7 @@ tabs:
         width: 2/3
       piede_link:
         label: Link
-        type: structure
+        type: structure-admin
         help: Per esempio privacy e accessibilità. Senza indirizzo il testo resta semplice testo
         columns:
           testo:

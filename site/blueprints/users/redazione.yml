@@ -1,0 +1,73 @@
+# Redazione (Cinzia e il suo team): modifica i testi e mostra o nasconde le sezioni; la struttura del
+# sito resta fissa. Vedi docs/kirby.md, «Ruoli». I campi bloccati e i due blocchi al salvataggio
+# (righe degli elenchi, pagine pubblicate da togliere dal sito) sono nel plugin site/plugins/redazione.
+title: Redazione
+description: Modifica i testi e mostra o nasconde le sezioni. La struttura del sito resta fissa
+permissions:
+  access:
+    panel: true
+    site: true
+    account: true
+    languages: false
+    system: false
+    users: false
+  site:
+    changeTitle: false
+    update: true
+  pages:
+    access: true
+    list: true
+    read: true
+    preview: true
+    update: true
+    # Il titolo sì, l'indirizzo no: le ancore del menu restano le stesse
+    changeTitle: true
+    changeSlug: false
+    # Per pubblicare le bozze. Togliere dal sito una pagina pubblicata lo blocca il plugin
+    changeStatus: true
+    changeTemplate: false
+    create: false
+    delete: false
+    duplicate: false
+    move: false
+    sort: false
+  files:
+    access: true
+    list: true
+    read: true
+    # Il testo alternativo. I loghi del piè di pagina hanno permessi in più: files/logo.yml
+    update: true
+    changeName: false
+    changeTemplate: false
+    create: false
+    delete: false
+    replace: false
+    sort: false
+  languages:
+    create: false
+    delete: false
+    update: false
+  user:
+    changeName: true
+    changePassword: true
+    changeEmail: false
+    changeLanguage: false
+    changeRole: false
+    delete: false
+    update: false
+  users:
+    access: false
+    list: false
+    changeEmail: false
+    changeLanguage: false
+    changeName: false
+    changePassword: false
+    changeRole: false
+    create: false
+    delete: false
+    update: false
+# Al posto dell'avviso di Kirby per i ruoli senza campi, nella pagina «Il tuo account»
+fields:
+  aiuto:
+    type: info
+    text: Dal menu con l'ingranaggio, in alto a destra, puoi cambiare il tuo nome e la tua password.

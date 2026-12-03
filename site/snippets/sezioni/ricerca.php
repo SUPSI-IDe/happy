@@ -1,12 +1,13 @@
 <?php
 /**
- * La Ricerca: testo e i temi pubblicati come tendine (wireframe v6, frame "La Ricerca" e "tendine aperte").
+ * La Ricerca: testo e i temi pubblicati e visibili (interruttore «Mostra») come tendine (wireframe v6,
+ * frame "La Ricerca" e "tendine aperte").
  * Di ogni tema si vedono sempre lo strumento, il titolo e l'anteprima; aprendo la tendina, il resto del
  * testo (nello stesso paragrafo) e i riferimenti, con il link al DOI sul titolo dell'articolo.
  * Il titolo è un bottone dentro l'h3 (schema "accordion" delle WAI-ARIA Authoring Practices).
  * Senza JavaScript le tendine restano aperte: le chiude assets/js/tendine.js (components.css, "Tendine").
  */
-$temi = $sezione->children()->listed();
+$temi = $sezione->children()->listed()->visibili();
 ?>
 <?php snippet('sezione', ['sezione' => $sezione], slots: true) ?>
 	<?php slot() ?>

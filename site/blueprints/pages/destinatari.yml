@@ -1,6 +1,7 @@
 title: A chi ci rivolgiamo
 # Testo e, sotto, le card delle pagine dei profili pubblicate, nell'ordine di Sito → Pagine
 fields:
+  mostra: fields/mostra
   voce_menu: fields/voce-menu
   sottosezione: fields/sottosezione
   scopri:

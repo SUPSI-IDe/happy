@@ -1,6 +1,21 @@
 title: Logo
 accept:
   type: image
+# La redazione gestisce da sola i loghi del piè di pagina (un nuovo partner, uno che esce): può
+# caricarli, sostituirli, rinominarli e cancellarli. Le altre immagini restano bloccate (users/redazione.yml)
+options:
+  create:
+    admin: true
+    redazione: true
+  replace:
+    admin: true
+    redazione: true
+  changeName:
+    admin: true
+    redazione: true
+  delete:
+    admin: true
+    redazione: true
 fields:
   alt:
     label: Nome dell'ente
@@ -14,7 +29,7 @@ fields:
     help: Facoltativo. Il logo diventa un link
   larghezza:
     label: Larghezza su desktop
-    type: number
+    type: number-admin
     after: px
     default: 160
     min: 40

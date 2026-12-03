@@ -31,8 +31,9 @@ Per fermare il sito: `Ctrl+C` nel Terminale.
 
 ## Contenuti e pannello
 
-- **Sezioni della home:** sono le pagine figlie della home. Si riordinano trascinandole, si nascondono rimettendole in bozza.
-- **Menu:** le voci sono le sezioni pubblicate con una "Voce di menu"; senza, la sezione non va nel menu. L'ordine è quello delle sezioni.
+- **Sezioni della home:** sono le pagine figlie della home. Si riordinano trascinandole.
+- **Mostrare e nascondere:** ogni sezione della home, ogni fase, tema della Ricerca e gruppo del team, il video e la presentazione della home e i tre blocchi dei profili (introduzione, illustrazione, seconda parte) hanno l'interruttore **«Mostra»**. Spento, la sezione non compare sul sito (né nel menu), ma il contenuto resta salvato. Un valore vuoto vale acceso: i contenuti scritti prima dell'interruttore restano visibili. Nei template: `->visibili()` per un elenco di pagine, `->mostra()->toBool(true)` per una sola (plugin `redazione`).
+- **Menu:** le voci sono le sezioni pubblicate e visibili con una "Voce di menu"; senza, la sezione non va nel menu. L'ordine è quello delle sezioni.
 - **Dati comuni:** nome esteso del progetto e bottone "Partecipa al progetto" (testo e link al modulo) in Sito → Generale.
 - **Piè di pagina:** etichette, testo del contributo, loghi (titolari, finanziatore, partner) e link si modificano in Sito → Piè di pagina. Ogni logo, aperto, ha il nome dell'ente (testo alternativo, obbligatorio), il link al suo sito e la larghezza su desktop in px: su mobile si riduce da sola. Un link senza indirizzo resta semplice testo.
 
@@ -42,7 +43,16 @@ Ogni campo del pannello può essere vuoto (un'etichetta cancellata, un'immagine 
 
 ## Ruoli
 
-C'è un solo ruolo, **Amministratore**, che può fare tutto. Il ruolo Partner (per i video del Toolkit) tornerà con il Toolkit, dopo il rilascio.
+- **Amministratore:** può fare tutto.
+- **Redazione** (`site/blueprints/users/redazione.yml`, per Cinzia e il suo team): modifica i contenuti, ma la struttura del sito resta fissa.
+  - **Può:** modificare i testi dei campi che esistono già (titoli, paragrafi, etichette, link), il titolo di una pagina e il testo alternativo delle immagini; mostrare o nascondere le sezioni con «Mostra»; pubblicare una pagina preparata come bozza, scegliendo la posizione; correggere le righe degli elenchi (membri del team, riferimenti, link del piè di pagina); gestire i loghi del piè di pagina (caricarli, toglierli, sostituirli, riordinarli: `files/logo.yml`); cambiare il proprio nome e la propria password.
+  - **Non può:** creare, cancellare, duplicare, spostare o riordinare pagine; cambiarne l'indirizzo o il template; togliere dal sito una pagina pubblicata; aggiungere, cancellare o riordinare le righe degli elenchi; caricare, sostituire, rinominare o cancellare immagini e video (tranne i loghi) o toglierli da un campo; cambiare le impostazioni d'aspetto (colore del profilo, «Parte della sezione precedente», bottone «Partecipa», larghezza dei loghi) e il titolo del sito; entrare in Sistema, Utenti e Lingue; cambiarsi ruolo.
+  - **Come:** i comandi su pagine e file li toglie dal pannello il ruolo. Per i campi il plugin `site/plugins/redazione` aggiunge tipi propri, identici a quelli di Kirby per l'amministratore e bloccati per gli altri: `files-admin`, `select-admin`, `toggle-admin`, `number-admin` (sola lettura) e `structure-admin` (righe modificabili, ma senza aggiungerne, toglierne o riordinarle). Un campo nuovo che la redazione non deve cambiare usa uno di questi tipi.
+  - **Due comandi restano visibili** perché Kirby non li nasconde per un solo ruolo: il cestino sulle righe degli elenchi e «Bozza»/«Non in elenco» nello stato di una pagina pubblicata. Se la redazione li usa, il salvataggio viene rifiutato con un messaggio (hook del plugin).
+  - **Diaries:** i permessi per approvare i diari si aggiungeranno con i Diaries.
+- Il ruolo Partner (per i video del Toolkit) tornerà con il Toolkit, dopo il rilascio.
+
+Un utente nuovo si crea dal pannello dell'amministratore: Utenti → Aggiungi, ruolo «Redazione».
 
 ## Cosa non va su Git
 

@@ -1,7 +1,8 @@
 <?php
 /**
  * Le fasi del progetto: un carosello delle fasi pubblicate, nell'ordine del pannello (wireframe v6,
- * frame 4-fase e 5.x). Il numero di ogni fase è la sua posizione. Non usa lo snippet sezione: qui
+ * frame 4-fase e 5.x). Solo le fasi visibili (interruttore «Mostra»): il numero di ogni fase è la sua
+ * posizione tra queste. Non usa lo snippet sezione: qui
  * l'illustrazione della fase sta a destra del titolo della sezione, non sotto.
  * Senza JavaScript le fasi sono un elenco, una sotto l'altra; assets/js/fasi.js ne mostra una alla volta,
  * con le frecce e i pallini (components.css, "Fasi"). Nessun avanzamento automatico.
@@ -9,7 +10,7 @@
  * La sezione è alta almeno uno schermo, con il contenuto al centro (layout.css, .sezione--schermo).
  */
 $id = $sezione->slug();
-$fasi = $sezione->children()->listed();
+$fasi = $sezione->children()->listed()->visibili();
 ?>
 <section class="sezione sezione--schermo" id="<?= $id ?>" aria-labelledby="titolo-<?= $id ?>">
 	<div class="contenitore griglia fasi" data-fasi>

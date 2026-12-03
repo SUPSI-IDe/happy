@@ -2,6 +2,10 @@ title: Tema della ricerca
 # Una tendina della Ricerca: lo strumento disegnato, il titolo e l'anteprima si vedono sempre; il resto
 # del testo e i riferimenti si vedono aprendo la tendina
 fields:
+  mostra:
+    extends: fields/mostra
+    label: Mostra questo tema
+    width: 1/1
   illustrazione:
     extends: fields/illustrazione
     label: Strumento
@@ -20,7 +24,7 @@ fields:
     help: Il resto del testo, che compare aprendo la tendina subito dopo l'anteprima. Può restare vuoto
   riferimenti:
     label: Riferimenti
-    type: structure
+    type: structure-admin
     help: Trascina per cambiare l'ordine
     columns:
       autori:

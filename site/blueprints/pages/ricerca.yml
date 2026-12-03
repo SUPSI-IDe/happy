@@ -3,6 +3,7 @@ sections:
   campi:
     type: fields
     fields:
+      mostra: fields/mostra
       voce_menu: fields/voce-menu
       testo:
         label: Testo
