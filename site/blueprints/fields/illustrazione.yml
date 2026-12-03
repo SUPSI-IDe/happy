@@ -1,6 +1,6 @@
 # Un'illustrazione di Laura, con il suo testo alternativo. Si usa con: illustrazione: fields/illustrazione
 label: Illustrazione
-type: files
+type: files-admin
 max: 1
 layout: cards
 uploads:

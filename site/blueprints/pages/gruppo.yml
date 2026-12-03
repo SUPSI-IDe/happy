@@ -1,8 +1,12 @@
 title: Gruppo
 fields:
+  mostra:
+    extends: fields/mostra
+    label: Mostra questo gruppo
+    width: 1/1
   membri:
     label: Membri
-    type: structure
+    type: structure-admin
     help: Trascina per cambiare l'ordine. Per i partner e le scuole basta il nome
     columns:
       nome:

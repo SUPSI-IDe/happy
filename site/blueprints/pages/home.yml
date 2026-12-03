@@ -5,16 +5,21 @@ columns:
     width: 1/3
     fields:
       illustrazione: fields/illustrazione
+      video_mostra:
+        extends: fields/mostra
+        label: Mostra il video
+        help: Spento, non compaiono né il video né la sua immagine né i crediti
+        width: 1/1
       video:
         label: Video
-        type: files
+        type: files-admin
         max: 1
         query: page.videos
         uploads: video
         help: MP4 (H.264) compresso, in 16:9. Se il pannello non lo accetta perché è troppo pesante, caricalo con FileZilla in content/home e poi sceglilo qui
       sottotitoli:
         label: Sottotitoli del video
-        type: files
+        type: files-admin
         max: 1
         query: page.files.filterBy('extension', 'vtt')
         uploads: sottotitoli
@@ -33,6 +38,11 @@ columns:
   presentazione:
     width: 2/3
     fields:
+      presentazione_mostra:
+        extends: fields/mostra
+        label: Mostra la presentazione
+        help: Titolo, testo e bottone «Partecipa». Spenta, non compare sul sito ma resta salvata
+        width: 1/1
       presentazione_titolo:
         label: Titolo della presentazione
         type: text

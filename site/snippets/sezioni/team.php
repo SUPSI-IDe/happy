@@ -1,10 +1,10 @@
 <?php
 /**
- * Il team: i gruppi pubblicati, nell'ordine del pannello (wireframe v6, frame "Il team" e "Team – tendine
- * aperte"). Il primo gruppo (il gruppo di progetto) è sempre visibile; gli altri sono tendine, come
+ * Il team: i gruppi pubblicati e visibili (interruttore «Mostra»), nell'ordine del pannello (wireframe v6,
+ * frame "Il team" e "Team – tendine aperte"). Il primo gruppo visibile (il gruppo di progetto) è sempre aperto; gli altri sono tendine, come
  * quelle della Ricerca (components.css, "Tendine"; assets/js/tendine.js). I membri: snippet membri.
  */
-$gruppi = $sezione->children()->listed();
+$gruppi = $sezione->children()->listed()->visibili();
 $primo = $gruppi->first();
 ?>
 <?php snippet('sezione', ['sezione' => $sezione], slots: true) ?>

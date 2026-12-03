@@ -1,0 +1,16 @@
+# Interruttore «Mostra»: spento, la sezione non compare sul sito, ma il contenuto resta salvato.
+# Vuoto o mancante vale «acceso», così i contenuti scritti prima dell'interruttore restano visibili.
+# Il tipo «mostra» (plugin redazione) è un toggle che, se il valore manca, vale il default anche nel
+# pannello. Lo usa anche la redazione. Si usa con:
+#   mostra: fields/mostra            una pagina che è una sezione (nei template: ->visibili())
+#   video_mostra:                     un blocco dentro una pagina (nei template: ->video_mostra()->toBool(true))
+#     extends: fields/mostra
+#     label: Mostra il video
+label: Mostra questa sezione
+type: mostra
+default: true
+text:
+  - Nascosta sul sito
+  - Visibile sul sito
+help: Spenta, non compare sul sito, ma il contenuto resta salvato e si può riaccendere
+width: 1/2

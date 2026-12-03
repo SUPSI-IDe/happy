@@ -3,7 +3,7 @@ title: Profilo
 fields:
   colore:
     label: Colore
-    type: select
+    type: select-admin
     required: true
     options:
       rosa-insegnanti: Rosa (Insegnanti)
@@ -11,14 +11,27 @@ fields:
       blu-professionisti: Blu (Professionisti)
     width: 1/3
     help: Colora la pagina e la sua card, e sceglie le note intorno al personaggio
+  illustrazione_mostra:
+    extends: fields/mostra
+    label: Mostra l'illustrazione
+    width: 2/3
   illustrazione:
     extends: fields/illustrazione
     width: 2/3
     help: Il personaggio, trasparente, nel riquadro di Figma (445 × 361, caricato al doppio). Le note intorno le aggiunge il sito
+  intro_mostra:
+    extends: fields/mostra
+    label: Mostra l'introduzione
+    width: 1/1
   intro:
     label: Introduzione
     type: textarea
     size: small
+  partecipa_mostra:
+    extends: fields/mostra
+    label: Mostra la seconda parte
+    help: Titolo, testi e bottone del sondaggio. Spenta, non compare sul sito ma resta salvata
+    width: 1/1
   partecipa_titolo:
     label: Titolo della seconda parte
     type: text

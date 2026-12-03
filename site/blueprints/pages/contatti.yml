@@ -1,6 +1,7 @@
 title: Contatti
 # Chiude la home prima del piè di pagina: titolo piccolo, testo, email e mascotte (decorativa)
 fields:
+  mostra: fields/mostra
   voce_menu: fields/voce-menu
   email:
     label: Email
