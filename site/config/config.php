@@ -6,6 +6,14 @@ return [
 	'panel' => [
 		'language' => 'it',
 	],
+	// Login: "Password dimenticata?" manda un codice per email. Dopo 30 tentativi si aspettano 10 minuti (non un'ora).
+	// Contano anche le richieste del codice, e online tutti i visitatori sembrano lo stesso indirizzo di rete:
+	// il limite vale per tutti insieme. Vedi docs/kirby.md, «Nessuno riesce a entrare»
+	'auth' => [
+		'methods' => ['password', 'password-reset'],
+		'timeout' => 600,
+		'trials'  => 30,
+	],
 	// Sul computer di sviluppo (localhost) si vedono gli errori; online no
 	'debug' => in_array($_SERVER['SERVER_NAME'] ?? '', ['localhost', '127.0.0.1'], true),
 	// Le versioni ridotte delle immagini (snippet immagine): qualità 80, invisibile alla vista ma molto più leggera
