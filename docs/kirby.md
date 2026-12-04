@@ -70,7 +70,7 @@ Attenzione: le cartelle create da PHP risultano di proprietà di `nobody` (perme
 
 **Account amministratore:** online il pannello non si installa (Kirby blocca l'installazione sui server pubblici). Si carica invece la cartella dell'account creata in locale, da `site/accounts/` a `/supsi_happy/docs/site/accounts/`, e poi si rimette `777` su `site/accounts/`. La password è quella del pannello in locale.
 
-**Password dimenticata:** la password è salvata solo come hash in `site/accounts/<id>/.htpasswd`. Per verificarla in locale, senza limiti di tentativi (il pannello blocca l'accesso per un'ora dopo 10 tentativi sbagliati):
+**Password dimenticata:** la password è salvata solo come hash in `site/accounts/<id>/.htpasswd`. Per verificarla in locale, senza limiti di tentativi (online, dopo 30 tentativi Kirby blocca l'accesso per 10 minuti: vedi «Nessuno riesce a entrare»):
 
 ```bash
 php -r '$p = readline("Password: "); echo password_verify($p, trim(file_get_contents("site/accounts/<id>/.htpasswd"))) ? "OK\n" : "NO\n";'
@@ -106,12 +106,25 @@ Prima di tutto si guarda quali cartelle Kirby non riesce a scrivere: `https://ha
 | Pannello che rimanda a `/panel/installation` | `site/sessions`, `site/accounts` | `sessions`: ricrearla vuota, `777`. `accounts`: **prima scaricarla** (contiene l'account e il file nascosto `.htpasswd`), ricrearla, ricaricarne il contenuto, `777` ricorsivo |
 | Login che fallisce con «Cannot read properties of null (reading 'error')» | `site/cache` | Ricrearla vuota, `777` |
 | Il pannello non salva («not writable») | `content` | ⚠️ Contiene i testi: prima scaricarne una copia, poi ricrearla, ricaricare la copia, `777` ricorsivo |
+| «Login non valido» per tutti e il codice di «Password dimenticata» non arriva | `site/accounts/.logins` | Blocco per troppi tentativi: vedi «Nessuno riesce a entrare» qui sotto |
 
 **«Ricrearla» in pratica:** se FileZilla risponde `Permission denied` al `777`, la cartella è di `nobody`. Non si cancella (anche la cancellazione può fallire): la si **rinomina** in `nome_old`, si crea una cartella nuova con il nome originale (risulta dell'utente SFTP) e la si mette a `777`. Per `accounts` e `content` si ricarica dentro il contenuto della copia appena scaricata (in FileZilla prima *Server → Force showing hidden files*, per non perdere `.htpasswd`) e si mette `777` ricorsivo. Le cartelle `_old` si tengono finché pannello e sito non sono verificati (login, salvataggio di un testo, caricamento di un'immagine, pagine del sito); `sessions`, `cache` e `media` non hanno bisogno di copia.
 
 **Log degli errori:** il server tiene i log in `/supsi_happy/logs/` (fuori da `docs/`). `error.log` è il mese in corso, `error.log.1` il precedente, i `.gz` quelli più vecchi; gli `access.log` (le visite) non servono. Gli errori di Kirby riportano data, ora e cartella (es. `The session storage directory ".../site/sessions" is not writable`). Un errore compare solo quando qualcuno apre il pannello, quindi il log dice quando ci si è accorti del problema, non sempre quando è nato: per stringere si guardano le date dei file dentro la cartella (l'ultimo file scritto da Kirby è l'ultima volta che funzionava).
 
 **Le altre cartelle in `/supsi_happy/`** (`conf`, `lib`, `site-data`, `docs-archive`, `tmp`) sono dell'hosting SUPSI, create con lo spazio il 4 settembre 2026: non si toccano.
+
+### Nessuno riesce a entrare: il blocco dei tentativi
+
+**Sintomi:** «Login non valido» per tutti, anche con la password giusta; il codice di «Password dimenticata» non arriva, senza errori. `api/system` invece è normale (`isOk: true`).
+
+**Causa:** Kirby conta i tentativi nel file nascosto `site/accounts/.logins`, per email e per indirizzo di rete (IP). Contano le password sbagliate **e ogni richiesta del codice**, anche riuscita. Al trentesimo tentativo dallo stesso IP (`auth.trials`: 30 in `config.php`, 10 senza) blocca login e codici da quell'IP, in silenzio. Sul server di happy.supsi.ch i visitatori sembrano arrivare tutti dallo stesso IP (probabilmente il filtro SUPSI davanti al server), quindi **i tentativi di una sola persona bloccano tutti**. Il blocco dura `auth.timeout` secondi dall'ultimo tentativo contato (600 in `config.php`, 3600 senza); i tentativi fatti mentre si è bloccati non lo allungano, ma dopo la scadenza il conteggio riparte e chi riprova in tanti lo fa scattare di nuovo.
+
+**Come si riconosce:** si scarica `site/accounts` (file nascosti visibili) e si apre `.logins`: in `by-ip` c'è un solo indirizzo con `trials` al limite, in `by-email` l'email di chi ha provato, e `time` è l'ora dell'ultimo tentativo (timestamp Unix). Prima si esclude una password sbagliata: il comando di «Password dimenticata» qui sopra, sul `.htpasswd` del backup, la verifica in locale senza contare tentativi.
+
+**Rimedio:** si chiede a tutti di non provare più. Poi o si aspetta il timeout, o (subito) si rinomina `.logins` in `.logins_old` da FileZilla: Kirby riparte da zero, account e password restano. Si entra una persona alla volta; chi non ha la password fa **un solo** «Password dimenticata» e usa il codice entro 10 minuti.
+
+**Episodio del 4 dicembre 2026:** il giorno dopo la creazione degli account della redazione, 10 tentativi con l'email di Cinzia (ultimo alle 10:03) hanno bloccato tutti. La password dell'amministratrice era giusta (verificata in locale); alle 10:36 si era ribloccato per i nuovi tentativi. Rinominato `.logins` in `.logins_old`: login riuscito subito.
 
 ### Episodio di novembre 2026
 
