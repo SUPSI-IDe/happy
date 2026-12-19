@@ -21,6 +21,8 @@ node_modules/
 /content/**/*.mp4
 
 # Diaries: i diari compilati sono dati delle persone e la repository è pubblica
-# (la pagina Diaries può essere in bozza, content/_drafts/diaries, o pubblicata, content/diaries)
-/content/**/diaries/_drafts/
-/content/**/diaries/d-*/
+# (la pagina Diaries può essere in bozza, content/_drafts/diaries, o pubblicata, content/4_diaries)
+/content/**/*diaries/_drafts/
+/content/**/*diaries/d-*/
+# (nomi attuali: profilo e numero, es. musicista-4 o, se pubblicato in elenco, 3_musicista-4)
+/content/**/*diaries/*-[0-9]*/
