@@ -152,8 +152,16 @@ function diariSalva(Page $racconta, array $dati): array
 		return ['ok' => false, 'spam' => false, 'errore' => 'Il diario è vuoto: completa almeno uno spazio prima di condividerlo.'];
 	}
 
+	// Proposte dei filtri (vedi src/filtri.php): se qualcosa va storto il diario si salva lo stesso
 	try {
-		$diario = kirby()->impersonate('kirby', function () use ($diaries, $racconto, $risposte, $elementi) {
+		$proposte = diariProposte($racconto, $diaries, $risposte, $elementi);
+	} catch (Throwable $e) {
+		error_log('Diaries: proposte dei filtri non calcolate (' . $e->getMessage() . ')');
+		$proposte = ['corpo' => [], 'luogo' => [], 'strumento' => [], 'proposte' => []];
+	}
+
+	try {
+		$diario = kirby()->impersonate('kirby', function () use ($diaries, $racconto, $risposte, $elementi, $proposte) {
 			$alfabeto = 'abcdefghjkmnpqrstuvwxyz23456789';
 			do {
 				$codice = 'd-';
@@ -169,10 +177,14 @@ function diariSalva(Page $racconta, array $dati): array
 				'content'  => [
 					'title'    => $codice,
 					'profilo'  => $racconto->slug(),
-					'inviato'  => date('Y-m-d H:i:s'),
+					'inviato'  => date('Y-m-d'),
 					'versione' => date('Y-m-d H:i', $racconto->modified()),
 					'risposte' => Data::encode($risposte, 'yaml'),
 					'elementi' => Data::encode($elementi, 'yaml'),
+					'corpo'     => implode(', ', $proposte['corpo']),
+					'luogo'     => implode(', ', $proposte['luogo']),
+					'strumento' => implode(', ', $proposte['strumento']),
+					'proposte'  => Data::encode($proposte['proposte'], 'yaml'),
 				],
 			]);
 		});

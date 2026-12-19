@@ -119,7 +119,7 @@ I campi della proposta del 17 novembre *blocco*, *lunghezza*, *accetta elementi*
 | Campo | Contenuto | Nel Panel |
 |---|---|---|
 | `profilo` | musicista / insegnante / genitore / professionista | sola lettura |
-| `inviato` | giorno di invio, senza ora | sola lettura |
+| `inviato` | giorno di invio, senza ora (meno dati, più anonimato) | sola lettura |
 | `pubblicato` | mese della prima pubblicazione (lo scrive un hook) | sola lettura |
 | `versione` | data dell'ultima modifica del racconto al momento dell'invio | sola lettura |
 | `risposte` | righe *spazio · domanda · testo* (la domanda è copiata all'invio) | testo correggibile, il resto bloccato |
@@ -207,7 +207,7 @@ Regole delle parole (elenco in un file del codice, `site/config/diari-parole.php
 - sinonimi verso le voci degli slot e dell'elenco strumenti (dita → mano, gomito → braccio, piano → pianoforte);
 - modi di dire esclusi («alle spalle», «dare una mano», «a mano a mano»…).
 
-Accanto a ogni proposta il Panel mostra la frase da cui viene. Il team toglie o aggiunge spunte quando legge il diario: **i filtri usano solo il valore finale**.
+Accanto alle spunte il Panel mostra, per ogni proposta, la frase da cui viene. Le voci del corpo e dei luoghi sono gli slot con un nome (non «Da definire»), anche se spenti; una parola del vocabolario va allo slot che ha quella parola nel nome («braccio» → «Braccio / gomito»). I valori salvati sono i codici degli slot (`corpo-04`), che non cambiano mai. Il team toglie o aggiunge spunte quando legge il diario: **i filtri usano solo il valore finale**.
 
 ### Export
 
@@ -294,7 +294,7 @@ Un passo = un ramo e una pull request, verificato prima del successivo. Consegna
 - [x] **6. Istruzioni e rifiniture** (`claude/diaries-istruzioni`). D02, «Rivedi le istruzioni», `prefers-reduced-motion`, icone SVG. *Verifica:* D02 con e senza illustrazioni.
 
 **Lunedì 21**
-- [ ] **7. Pubblicazione e proposte dei filtri** (`claude/diaries-pubblicazione`). Stati, mese, frase per la card, campi a spunta, proposte da illustrazioni e parole con la frase d'origine, diario leggibile nel Panel. *Verifica:* diari di prova con «spalle», «dita», «piano», «alle spalle», «dare una mano».
+- [x] **7. Pubblicazione e proposte dei filtri** (`claude/diaries-pubblicazione`). Stati, mese, frase per la card, campi a spunta, proposte da illustrazioni e parole con la frase d'origine, diario leggibile nel Panel. *Verifica:* diari di prova con «spalle», «dita», «piano», «alle spalle», «dare una mano».
 - [ ] **8. Archivio e diario pubblicato** (`claude/diaries-archivio`). A01 con filtri, conteggi, ricerca e «Mostra altri»; A02 con precedente e successivo. *Verifica:* A01, A02; filtri con 0, 2 e 3 diari per voce.
 - [ ] **9. Home, menu e pagine di servizio** (`claude/diaries-home`). H01/H02, voce «Diaries», PR01, AC01, link nel piè di pagina. *Verifica:* H01, H02, PR01, AC01; Diaries in bozza → nessuna traccia sul sito.
 - [ ] **10. Controllo finale e messa online.** `npm run check`, axe, Lighthouse, VoiceOver, zoom 200 %; test locale dei 4 profili; checklist di deploy (sotto).

@@ -23,6 +23,12 @@ columns:
   testi:
     width: 2/3
     fields:
+      leggibile:
+        label: Il diario
+        type: info
+        theme: none
+        text: "{{ page.diarioLeggibile }}"
+        help: Si aggiorna con le correzioni qui sotto (dopo aver salvato). Tra parentesi quadre le illustrazioni inserite
       risposte:
         label: Risposte
         type: structure-admin
@@ -79,6 +85,35 @@ columns:
   dati:
     width: 1/3
     fields:
+      corpo:
+        label: Parte del corpo
+        type: checkboxes
+        columns: 2
+        options:
+          type: query
+          query: page.diariVoci("corpo")
+        help: Per i filtri dell'archivio. Proposte all'arrivo del diario, da controllare
+      luogo:
+        label: Luogo
+        type: checkboxes
+        columns: 2
+        options:
+          type: query
+          query: page.diariVoci("luogo")
+      strumento:
+        label: Strumento
+        type: checkboxes
+        columns: 2
+        options:
+          type: query
+          query: page.diariVoci("strumento")
+      proposte:
+        type: hidden
+      proposte_info:
+        label: Da dove vengono le proposte
+        type: info
+        theme: none
+        text: "{{ page.proposteTesto }}"
       frase_card:
         label: Frase per la card
         type: textarea
@@ -98,7 +133,6 @@ columns:
       inviato:
         label: Inviato il
         type: date
-        time: true
         disabled: true
         display: DD.MM.YYYY
       pubblicato:
