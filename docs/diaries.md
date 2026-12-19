@@ -34,7 +34,8 @@ Questo documento raccoglie le decisioni definitive (19 dicembre 2026), che sosti
 content/
 ├── diaries/                    «Diaries» = archivio (A01, /diaries). Testi dell'archivio, slot delle illustrazioni.
 │   │                           Resta in BOZZA finché la privacy non ha il testo: finché è in bozza
-│   │                           non c'è niente dei Diaries sul sito (né sezione in home, né voce nel menu).
+│   │                           non c'è niente dei Diaries sul sito (né sezione in home, né voce nel menu)
+│   │                           e la cartella sta in content/_drafts/diaries/ (Kirby la sposta da solo).
 │   ├── racconta/               compilazione (D01–D10, /diaries/racconta): testi dell'interfaccia
 │   │   ├── 1_musicista/        racconto
 │   │   ├── 2_insegnante/       racconto
@@ -45,12 +46,14 @@ content/
 ├── home/N_diaries/             sezione della home (H01/H02), voce di menu «Diaries» → porta all'archivio
 ├── privacy/                    PR01, pagina di servizio, fuori dalla nav, link nel piè di pagina
 └── accessibilita/              AC01, pagina di servizio, fuori dalla nav, link nel piè di pagina
+                                (anche queste due partono in bozza, in content/_drafts/)
 ```
 
 - **Un solo interruttore:** la pagina Diaries. In bozza, la sezione della home e la voce del menu non compaiono e `/diaries/…` non risponde. Il team la pubblica quando l'informativa sulla privacy ha il testo di Cinzia.
 - **I diari sono figli dell'archivio:** così la pagina di un diario pubblicato ha l'indirizzo `/diaries/d-xxxxxx` senza regole speciali. Il titolo è un codice casuale, mai un dato personale.
 - **Pubblicare = stato «Pubblicato» di Kirby** (nel blueprint del diario gli stati sono solo *Bozza* e *Pubblicato*, cioè `unlisted`: niente numeri davanti alla cartella). Per togliere un diario dal sito lo si rimette in bozza.
-- **Git:** `.gitignore` esclude `/content/diaries/_drafts/` e `/content/diaries/d-*/`.
+- **Git:** `.gitignore` esclude `/content/**/diaries/_drafts/` e `/content/**/diaries/d-*/`: vale sia con la pagina Diaries in bozza (`content/_drafts/diaries/`) sia pubblicata (`content/diaries/`).
+- **Le illustrazioni degli slot** sono file della pagina Diaries (`persona-01.png` … `corpo-09.png`, modello `illustrazione-diario`). Quelle di partenza sono segnaposto ritagliati dalle risorse del Figma: il team le sostituisce dal pannello («Sostituisci» tiene lo stesso nome).
 - **Un solo link da mandare a tutti:** `/diaries/racconta`. Con `?profilo=genitore` il benvenuto ha già quel profilo selezionato.
 
 ## Profili

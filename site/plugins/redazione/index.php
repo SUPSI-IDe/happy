@@ -8,6 +8,7 @@
  *   files-admin      sola lettura: non si toglie né si aggiunge un'immagine (si nasconde la sezione)
  *   structure-admin  si correggono le righe che ci sono, ma non se ne aggiungono, tolgono o riordinano
  *   select-admin, toggle-admin, number-admin   sola lettura (impostazioni d'aspetto)
+ *   slug-admin, checkboxes-admin               sola lettura (codici e opzioni dei racconti dei Diaries)
  *
  * Kirby mostra comunque due comandi che qui si bloccano al salvataggio, con un messaggio:
  *   - il cestino sulle righe di un campo structure-admin;
@@ -80,13 +81,21 @@ function redazioneControlla(ModelWithContent $modello, array $valori): void
 	}
 }
 
-// Un tipo «-admin»: come il tipo di Kirby, ma in sola lettura per chi non è amministratore
-$soloAdmin = fn (string $tipo): array => [
-	'extends' => $tipo,
-	'props'   => [
-		'disabled' => fn (bool|null $disabled = null): bool => $disabled === true || redazioneBloccata(),
-	],
-];
+// Un tipo «-admin»: come il tipo di Kirby, ma in sola lettura per chi non è amministratore.
+// Kirby segue un solo livello di «extends»: se il tipo di Kirby ne estende a sua volta un altro
+// (select → radio, slug → text), si parte dalla sua definizione completa, altrimenti si perde
+// metà del campo (per select-admin le opzioni: il pannello mostrava la tendina vuota)
+$soloAdmin = function (string $tipo): array {
+	$file = kirby()->root('kirby') . '/config/fields/' . $tipo . '.php';
+	$kirbyTipo = is_file($file) === true ? require $file : [];
+	$base = isset($kirbyTipo['extends']) === true ? $kirbyTipo : ['extends' => $tipo];
+
+	return array_replace_recursive($base, [
+		'props' => [
+			'disabled' => fn (bool|null $disabled = null): bool => $disabled === true || redazioneBloccata(),
+		],
+	]);
+};
 
 Kirby::plugin('happy/redazione', [
 	'fields' => [
@@ -103,6 +112,8 @@ Kirby::plugin('happy/redazione', [
 		'select-admin' => $soloAdmin('select'),
 		'toggle-admin' => $soloAdmin('toggle'),
 		'number-admin' => $soloAdmin('number'),
+		'slug-admin'   => $soloAdmin('slug'),
+		'checkboxes-admin' => $soloAdmin('checkboxes'),
 
 		// Le righe che ci sono restano modificabili; niente «Aggiungi», «Duplica» né trascinamento.
 		// Il cestino Kirby lo mostra lo stesso: lo blocca redazioneControlla() al salvataggio.
@@ -133,9 +144,10 @@ Kirby::plugin('happy/redazione', [
 		'site.update:before' => fn (Site $site, array $values) => redazioneControlla($site, $values),
 		'file.update:before' => fn (File $file, array $values) => redazioneControlla($file, $values),
 
-		// Pubblicare una bozza sì; togliere dal sito una pagina pubblicata no: per nasconderla c'è «Mostra»
+		// Pubblicare una bozza sì; togliere dal sito una pagina pubblicata no: per nasconderla c'è «Mostra».
+		// Eccezione: un diario dei Diaries si toglie dal sito rimettendolo in bozza (docs/diaries.md)
 		'page.changeStatus:before' => function (Page $page, string $status) {
-			if (redazioneBloccata() === false) {
+			if (redazioneBloccata() === false || $page->intendedTemplate()->name() === 'diario') {
 				return;
 			}
 

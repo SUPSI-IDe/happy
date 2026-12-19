@@ -1,0 +1,222 @@
+Title: Diaries
+
+----
+
+Introduzione: Le storie di chi suona e di chi sta accanto ai musicisti: i momenti in cui suonare è diventato faticoso o ha fatto male, e come ognuno ha trovato la sua strada per stare meglio. Ogni diario è anonimo e viene letto dal team prima di essere pubblicato.
+
+----
+
+Racconta-testo: Racconta la tua storia
+
+----
+
+Vuoto-testo: Le testimonianze arriveranno presto. Nel frattempo, puoi essere tra i primi a partecipare.
+
+----
+
+Filtri-profilo: Profilo
+
+----
+
+Filtri-altri: Filtra anche per
+
+----
+
+Filtro-corpo: Parte del corpo
+
+----
+
+Filtro-luogo: Luogo
+
+----
+
+Filtro-strumento: Strumento
+
+----
+
+Cerca-testo: Cerca nelle storie
+
+----
+
+Altri-testo: Mostra altri diari
+
+----
+
+Persone:
+
+- 
+  immagine:
+    - persona-01.png
+  nome: Genitore
+  codice: persona-01
+  attivo: true
+- 
+  immagine:
+    - persona-02.png
+  nome: Professionista della salute
+  codice: persona-02
+  attivo: true
+- 
+  immagine:
+    - persona-03.png
+  nome: Insegnante
+  codice: persona-03
+  attivo: true
+- 
+  immagine:
+    - persona-04.png
+  nome: Amici / compagni di classe
+  codice: persona-04
+  attivo: false
+- 
+  immagine:
+    - persona-05.png
+  nome: Animale domestico
+  codice: persona-05
+  attivo: false
+- 
+  immagine:
+    - persona-06.png
+  nome: Altri familiari (fratelli, nonni)
+  codice: persona-06
+  attivo: false
+- 
+  immagine:
+    - persona-07.png
+  nome: Colleghi di lavoro
+  codice: persona-07
+  attivo: false
+- 
+  immagine:
+    - persona-08.png
+  nome: Da definire
+  codice: persona-08
+  attivo: false
+- 
+  immagine:
+    - persona-09.png
+  nome: Da definire
+  codice: persona-09
+  attivo: false
+
+----
+
+Luoghi:
+
+- 
+  immagine:
+    - luogo-01.png
+  nome: Scuola / classe
+  codice: luogo-01
+  attivo: false
+- 
+  immagine:
+    - luogo-02.png
+  nome: Conservatorio / classe di musica
+  codice: luogo-02
+  attivo: true
+- 
+  immagine:
+    - luogo-03.png
+  nome: Casa / cameretta
+  codice: luogo-03
+  attivo: true
+- 
+  immagine:
+    - luogo-04.png
+  nome: Natura / spazio ricreativo
+  codice: luogo-04
+  attivo: false
+- 
+  immagine:
+    - luogo-05.png
+  nome: Palco / esibizioni
+  codice: luogo-05
+  attivo: false
+- 
+  immagine:
+    - luogo-06.png
+  nome: Studio del medico
+  codice: luogo-06
+  attivo: false
+- 
+  immagine:
+    - luogo-07.png
+  nome: Da definire
+  codice: luogo-07
+  attivo: false
+- 
+  immagine:
+    - luogo-08.png
+  nome: Da definire
+  codice: luogo-08
+  attivo: false
+- 
+  immagine:
+    - luogo-09.png
+  nome: Da definire
+  codice: luogo-09
+  attivo: false
+
+----
+
+Corpo:
+
+- 
+  immagine:
+    - corpo-01.png
+  nome: Mano
+  codice: corpo-01
+  attivo: true
+- 
+  immagine:
+    - corpo-02.png
+  nome: Braccio / gomito
+  codice: corpo-02
+  attivo: true
+- 
+  immagine:
+    - corpo-03.png
+  nome: Spalla
+  codice: corpo-03
+  attivo: false
+- 
+  immagine:
+    - corpo-04.png
+  nome: Collo
+  codice: corpo-04
+  attivo: true
+- 
+  immagine:
+    - corpo-05.png
+  nome: Schiena
+  codice: corpo-05
+  attivo: true
+- 
+  immagine:
+    - corpo-06.png
+  nome: Pancia / addominali
+  codice: corpo-06
+  attivo: false
+- 
+  immagine:
+    - corpo-07.png
+  nome: Gamba
+  codice: corpo-07
+  attivo: true
+- 
+  immagine:
+    - corpo-08.png
+  nome: Piede
+  codice: corpo-08
+  attivo: false
+- 
+  immagine:
+    - corpo-09.png
+  nome: Da definire
+  codice: corpo-09
+  attivo: false
+
+----
+
+Uuid: iyylyvipdipauj5j

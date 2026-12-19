@@ -1,0 +1,39 @@
+title: Racconto
+# Il racconto di un profilo dei Diaries: frasi fisse e spazi da completare. Il titolo della pagina è il
+# nome del profilo («Musicista»). Vedi docs/diaries.md, «Racconto»
+icon: text
+num: zero
+options:
+  changeSlug: false
+  changeTemplate: false
+  delete: false
+  duplicate: false
+columns:
+  testo:
+    width: 2/3
+    fields:
+      racconto:
+        label: Racconto
+        type: blocks
+        fieldsets:
+          - frase
+          - spazio
+          - acapo
+        help: Una sequenza di frasi e spazi. La domanda di uno spazio si legge finché non c'è la risposta
+  profilo:
+    width: 1/3
+    fields:
+      colore:
+        label: Colore
+        type: select-admin
+        required: true
+        options:
+          verde-salvia: Verde (Musicista)
+          rosa-insegnanti: Rosa (Insegnante musicista)
+          arancione-famiglie: Arancione (Genitore)
+          blu-professionisti: Blu (Professionista della salute)
+        help: Colora nav, domande e bottoni mentre si scrive con questo profilo
+      illustrazione:
+        extends: fields/illustrazione
+        label: Illustrazione del profilo
+        help: Nelle card dei diari di questo profilo senza illustrazioni

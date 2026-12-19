@@ -1,0 +1,40 @@
+# Un gruppo di illustrazioni dei Diaries: 9 slot fissi (vedi docs/diaries.md, «Diaries — archivio»).
+# Si usa con: persone: { extends: fields/slot-illustrazioni, label: Persone }
+# Gli slot non si aggiungono, non si tolgono e non si riordinano: il codice è legato allo slot e i diari
+# già raccolti lo usano. Per un soggetto nuovo si usa uno slot libero e si spegne il vecchio.
+type: structure-admin
+max: 9
+sortable: false
+duplicate: false
+columns:
+  immagine:
+    width: 1/6
+  nome:
+    width: 1/2
+  codice:
+    width: 1/6
+  attivo:
+    width: 1/6
+fields:
+  immagine:
+    label: Immagine
+    type: files
+    max: 1
+    layout: cards
+    query: page.files.template('illustrazione-diario')
+    uploads: illustrazione-diario
+    help: PNG o SVG con sfondo trasparente
+  nome:
+    label: Nome
+    type: text
+    required: true
+    help: Testo alternativo e tooltip dell'illustrazione, e voce dei filtri dell'archivio
+  codice:
+    label: Codice
+    type: text
+    disabled: true
+    help: Fisso, legato allo slot
+  attivo:
+    label: Attivo
+    type: toggle
+    help: Uno slot spento o senza immagine non compare nel diario
