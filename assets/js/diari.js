@@ -81,6 +81,7 @@ if (diario) {
 			elemento.classList.add(prefisso + colore);
 		}
 		if (tendina) tendina.value = profilo;
+		aggiornaTendina?.();
 		condividi?.setAttribute('form', racconto.id);
 		const indirizzo = new URL(location.href);
 		indirizzo.searchParams.set('profilo', profilo);
@@ -89,6 +90,113 @@ if (diario) {
 	};
 
 	tendina?.addEventListener('change', () => mostra(tendina.value));
+
+	// La tendina del profilo disegnata come nel sito (Figma D02): un bottone con il nome del profilo e un
+	// elenco di scelte (listbox). Il <select> vero resta nascosto e tiene il valore. Frecce, Home/Fine,
+	// Invio o spazio per scegliere, Esc o clic fuori per chiudere.
+	let aggiornaTendina = null;
+	if (tendina) {
+		const contenitore = tendina.closest('.diario-tendina');
+		const etichetta = diario.querySelector(`label[for="${tendina.id}"]`);
+		etichetta.id ||= `${tendina.id}-etichetta`;
+		const bottone = document.createElement('button');
+		bottone.type = 'button';
+		bottone.className = 'diario-tendina-bottone';
+		bottone.id = `${tendina.id}-bottone`;
+		bottone.setAttribute('aria-haspopup', 'listbox');
+		bottone.setAttribute('aria-expanded', 'false');
+		bottone.setAttribute('aria-labelledby', `${etichetta.id} ${bottone.id}`);
+		const elenco = document.createElement('ul');
+		elenco.className = 'diario-tendina-voci';
+		elenco.id = `${tendina.id}-voci`;
+		elenco.setAttribute('role', 'listbox');
+		elenco.setAttribute('aria-labelledby', etichetta.id);
+		elenco.hidden = true;
+		bottone.setAttribute('aria-controls', elenco.id);
+		const voci = [...tendina.options].map((opzione) => {
+			const voce = document.createElement('li');
+			voce.id = `${tendina.id}-${opzione.value}`;
+			voce.className = `diario-tendina-voce colore-${opzione.dataset.colore}`;
+			voce.setAttribute('role', 'option');
+			voce.tabIndex = -1;
+			voce.dataset.valore = opzione.value;
+			voce.textContent = opzione.textContent.trim();
+			elenco.append(voce);
+			return voce;
+		});
+		etichetta.addEventListener('click', (evento) => {
+			evento.preventDefault();
+			bottone.focus();
+		});
+		contenitore.append(bottone, elenco);
+		contenitore.classList.add('is-disegnata');
+
+		aggiornaTendina = () => {
+			const scelta = tendina.options[tendina.selectedIndex];
+			bottone.textContent = scelta.textContent.trim();
+			voci.forEach((voce) => voce.setAttribute('aria-selected', String(voce.dataset.valore === tendina.value)));
+		};
+		aggiornaTendina();
+
+		const chiudi = (rimettiFuoco) => {
+			if (elenco.hidden) return;
+			elenco.hidden = true;
+			bottone.setAttribute('aria-expanded', 'false');
+			if (rimettiFuoco) bottone.focus();
+		};
+		// L'elenco è fisso sullo schermo, appena sotto il bottone (la colonna scorre e lo taglierebbe)
+		const posiziona = () => {
+			const rett = bottone.getBoundingClientRect();
+			elenco.style.insetBlockStart = `${rett.bottom + 8}px`;
+			elenco.style.insetInlineStart = `${rett.left}px`;
+		};
+		window.addEventListener('scroll', () => !elenco.hidden && posiziona(), { capture: true, passive: true });
+		window.addEventListener('resize', () => !elenco.hidden && posiziona());
+		const apri = (indice = tendina.selectedIndex) => {
+			posiziona();
+			elenco.hidden = false;
+			bottone.setAttribute('aria-expanded', 'true');
+			voci[Math.max(0, Math.min(voci.length - 1, indice))].focus();
+		};
+		const scegli = (voce) => {
+			chiudi(true);
+			if (voce.dataset.valore === tendina.value) return;
+			tendina.value = voce.dataset.valore;
+			tendina.dispatchEvent(new Event('change'));
+		};
+
+		bottone.addEventListener('click', () => (elenco.hidden ? apri() : chiudi(true)));
+		bottone.addEventListener('keydown', (evento) => {
+			if (evento.key === 'ArrowDown' || evento.key === 'ArrowUp') {
+				evento.preventDefault();
+				apri();
+			}
+		});
+		elenco.addEventListener('click', (evento) => {
+			const voce = evento.target.closest('[role="option"]');
+			if (voce) scegli(voce);
+		});
+		elenco.addEventListener('keydown', (evento) => {
+			const attuale = voci.indexOf(document.activeElement);
+			const vai = { ArrowDown: attuale + 1, ArrowUp: attuale - 1, Home: 0, End: voci.length - 1 }[evento.key];
+			if (vai !== undefined) {
+				evento.preventDefault();
+				voci[(vai + voci.length) % voci.length].focus();
+			} else if (evento.key === 'Enter' || evento.key === ' ') {
+				evento.preventDefault();
+				if (attuale >= 0) scegli(voci[attuale]);
+			} else if (evento.key === 'Escape') {
+				evento.preventDefault();
+				evento.stopPropagation();
+				chiudi(true);
+			} else if (evento.key === 'Tab') {
+				chiudi(false);
+			}
+		});
+		document.addEventListener('pointerdown', (evento) => {
+			if (!contenitore.contains(evento.target)) chiudi(false);
+		});
+	}
 
 	// D01 · Benvenuto
 	const benvenuto = document.querySelector('[data-benvenuto]');

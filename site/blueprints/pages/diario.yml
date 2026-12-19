@@ -134,6 +134,8 @@ columns:
           query: page.parent.find('racconta').children
           value: "{{ item.slug }}"
           text: "{{ item.title }}"
+      numero:
+        type: hidden
       inviato:
         label: Inviato il
         type: date

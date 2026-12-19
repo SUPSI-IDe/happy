@@ -17,7 +17,7 @@ tabs:
         limit: 10
         empty: Nessun diario da leggere
         help: Aprilo, leggilo e correggi se serve, poi cambia lo stato in Pubblicato. Tutti i diari sono in Diaries › Diari
-        text: "{{ page.profilo_nome }}"
+        text: "{{ page.title }}"
         columns:
           inviato:
             label: Inviato

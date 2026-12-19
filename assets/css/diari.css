@@ -134,6 +134,101 @@
 	pointer-events: none;
 }
 
+/* Con JavaScript la tendina è disegnata (diari.js): bottone con il nome del profilo, che va a capo se
+   è lungo, e un elenco delle scelte. Il <select> resta solo senza JavaScript */
+.diario-tendina.is-disegnata {
+	max-inline-size: 100%;
+}
+
+.diario-tendina.is-disegnata select {
+	display: none;
+}
+
+.diario-tendina-bottone {
+	max-inline-size: 100%;
+	padding: 0 var(--spazio-5) var(--spazio-1) 0;
+	border: 0;
+	border-block-end: var(--focus-spessore) solid var(--colore-profilo);
+	background: none;
+	color: var(--colore-profilo-scuro);
+	font-family: var(--font-titoli);
+	font-size: var(--text-titolo-3);
+	font-style: italic;
+	font-weight: var(--peso-grassetto);
+	line-height: 1.2;
+	text-align: start;
+	text-transform: lowercase;
+	cursor: pointer;
+}
+
+.diario-tendina.is-disegnata::after {
+	inset-block-start: auto;
+	inset-block-end: calc(var(--spazio-1) + var(--focus-spessore) + 0.35em);
+	transform: none;
+}
+
+.diario-tendina.is-disegnata:has([aria-expanded='true'])::after {
+	transform: rotate(180deg);
+}
+
+/* Fissa sullo schermo (diari.js la mette sotto il bottone): così esce dalla colonna, che scorre */
+.diario-tendina-voci {
+	position: fixed;
+	z-index: 20;
+	display: flex;
+	flex-direction: column;
+	gap: var(--spazio-1);
+	min-inline-size: 15rem;
+	margin: 0;
+	padding: var(--spazio-2);
+	border: var(--linea-sottile) solid var(--color-diario-bordo);
+	border-radius: var(--diario-raggio);
+	background-color: var(--color-sfondo);
+	box-shadow: var(--ombra-avviso);
+	list-style: none;
+}
+
+.diario-tendina-voci[hidden] {
+	display: none;
+}
+
+/* Ogni scelta con il pallino del colore del suo profilo; quella attiva su fondo chiaro del suo colore */
+.diario-tendina-voce {
+	display: flex;
+	align-items: center;
+	gap: var(--spazio-2);
+	padding: var(--spazio-2) var(--spazio-3);
+	border-radius: var(--diario-raggio);
+	color: var(--color-testo);
+	font-family: var(--font-titoli);
+	font-size: var(--text-corpo);
+	font-style: italic;
+	font-weight: var(--peso-grassetto);
+	text-transform: lowercase;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.diario-tendina-voce::before {
+	content: '';
+	flex: none;
+	inline-size: 0.75rem;
+	block-size: 0.75rem;
+	border-radius: 50%;
+	background-color: var(--colore-profilo);
+}
+
+.diario-tendina-voce:hover,
+.diario-tendina-voce:focus-visible {
+	background-color: color-mix(in srgb, var(--colore-profilo) 14%, var(--color-sfondo));
+	outline: none;
+}
+
+.diario-tendina-voce[aria-selected='true'] {
+	color: var(--colore-profilo-scuro);
+	background-color: color-mix(in srgb, var(--colore-profilo) 22%, var(--color-sfondo));
+}
+
 .diario-cambia {
 	padding: var(--spazio-1) var(--spazio-3);
 	border: var(--bordo-contorno) solid currentColor;
@@ -518,15 +613,15 @@ html:not(.js) .benvenuto {
 	font-weight: var(--peso-grassetto);
 }
 
-/* Le illustrazioni in un diario letto (D10, A02): alte due righe del foglio, così si vedono bene e le
-   righe restano allineate (la riga di testo diventa alta esattamente due righe). Il fondo bianco copre
-   la linea del foglio che le attraversa */
+/* Le illustrazioni in un diario letto (D10, A02): una volta e mezza la riga, appoggiate sulla linea.
+   Il margine sopra porta la riga di testo a due righe esatte del foglio, così le righe dopo restano
+   allineate. Il fondo bianco copre la linea del foglio che le attraversa */
 .spazio-illustrazione {
 	display: inline-block;
-	block-size: calc(2 * var(--diario-riga) - var(--linea-sottile));
+	block-size: calc(1.5 * var(--diario-riga) - var(--linea-sottile));
 	inline-size: auto;
 	max-inline-size: none;
-	margin-block-end: var(--linea-sottile);
+	margin-block: calc(0.5 * var(--diario-riga)) var(--linea-sottile);
 	background-color: var(--color-sfondo);
 	vertical-align: bottom;
 }

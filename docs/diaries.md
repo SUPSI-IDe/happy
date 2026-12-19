@@ -41,8 +41,8 @@ content/
 │   │   ├── 2_insegnante/       racconto
 │   │   ├── 3_genitore/         racconto
 │   │   └── 4_professionista/   racconto
-│   ├── _drafts/d-xxxxxx/       diario ricevuto, in bozza            ← .gitignore
-│   └── d-xxxxxx/               diario pubblicato (A02, /diaries/d-xxxxxx)  ← .gitignore
+│   ├── _drafts/musicista-4/    diario ricevuto, in bozza            ← .gitignore
+│   └── musicista-4/            diario pubblicato (A02, /diaries/musicista-4)  ← .gitignore
 ├── home/N_diaries/             sezione della home (H01/H02), voce di menu «Diaries» → porta all'archivio
 ├── privacy/                    PR01, pagina di servizio, fuori dalla nav, link nel piè di pagina
 └── accessibilita/              AC01, pagina di servizio, fuori dalla nav, link nel piè di pagina
@@ -50,7 +50,7 @@ content/
 ```
 
 - **Un solo interruttore:** la pagina Diaries. In bozza, la sezione della home e la voce del menu non compaiono e `/diaries/…` non risponde. Il team la pubblica quando l'informativa sulla privacy ha il testo di Cinzia.
-- **I diari sono figli dell'archivio:** così la pagina di un diario pubblicato ha l'indirizzo `/diaries/d-xxxxxx` senza regole speciali. Il titolo è un codice casuale, mai un dato personale.
+- **I diari sono figli dell'archivio:** così la pagina di un diario pubblicato ha l'indirizzo `/diaries/musicista-4` senza regole speciali. Il titolo è il profilo con un numero progressivo per profilo («Musicista #4», campo nascosto `numero`: si riparte dal più alto già usato, bozze comprese), mai un dato personale.
 - **Pubblicare = stato «Pubblicato» di Kirby** (nel blueprint del diario gli stati sono solo *Bozza* e *Pubblicato*, cioè `unlisted`: niente numeri davanti alla cartella). Per togliere un diario dal sito lo si rimette in bozza.
 - **Git:** `.gitignore` esclude `/content/**/diaries/_drafts/` e `/content/**/diaries/d-*/`: vale sia con la pagina Diaries in bozza (`content/_drafts/diaries/`) sia pubblicata (`content/diaries/`).
 - **Le illustrazioni degli slot** sono file della pagina Diaries (`persona-01.png` … `corpo-09.png`, modello `illustrazione-diario`). Quelle di partenza sono segnaposto ritagliati dalle risorse del Figma: il team le sostituisce dal pannello («Sostituisci» tiene lo stesso nome).
@@ -151,6 +151,7 @@ Titolo, data di aggiornamento, sezioni (titolo e testo), con testi segnaposto. D
 
 - **D01:** finestra sopra il diario appena si arriva, con i 4 profili (il colore cambia subito, anche nella nav). Non si chiude cliccando fuori: si sceglie e si preme «Inizia il tuo diario».
 - **D02:** le istruzioni compaiono da sole, una alla volta, in ordine (1 profilo → 2 illustrazioni → 3 domande → 4 invio, circa 0,3 s l'una dall'altra, senza animazione con `prefers-reduced-motion`). Senza illustrazioni attive si salta il punto 2. «Ho capito, iniziamo», un clic ovunque o Esc le chiudono; si riaprono da «Rivedi le istruzioni».
+- **Tendina del profilo:** con JavaScript è disegnata (bottone con il nome, che va a capo se lungo, ed elenco `listbox` con il pallino del colore di ogni profilo; frecce, Home/Fine, Invio, Esc). L'elenco è fisso sullo schermo sotto il bottone, perché la colonna scorre. Senza JavaScript resta il `<select>` con «Cambia».
 - **D08:** la tendina cambia subito racconto e colore. Le risposte restano salvate per ogni profilo finché la pagina è aperta (in memoria, niente cookie né archiviazione del browser); **si invia solo il profilo attivo**.
 - **Avviso del browser** (`beforeunload`) se si esce con un diario iniziato e non inviato.
 
@@ -246,7 +247,7 @@ La Redazione può pubblicare e rimettere in bozza i diari, correggerne i campi e
 
 ### Diario pubblicato (A02)
 
-Sola lettura come D10, larga fino a 75rem su desktop; navbar e piè di pagina nel colore del profilo del diario. Nella lettura (D10, A02) le illustrazioni sono alte due righe del foglio. In alto «Torna all'archivio», profilo, strumento e **mese di pubblicazione** (mai la data esatta). In fondo diario precedente e successivo nell'ordine dell'archivio, dentro il filtro attivo se si arriva da un archivio filtrato (il primo non ha «precedente», l'ultimo non ha «successivo»), «Torna all'archivio» e il riquadro «Vuoi raccontare anche tu la tua storia?».
+Sola lettura come D10, larga fino a 75rem su desktop; navbar e piè di pagina nel colore del profilo del diario. Nella lettura (D10, A02) le illustrazioni sono alte una volta e mezza la riga (la riga che le contiene occupa due righe del foglio). In alto «Torna all'archivio», profilo, strumento e **mese di pubblicazione** (mai la data esatta). In fondo diario precedente e successivo nell'ordine dell'archivio, dentro il filtro attivo se si arriva da un archivio filtrato (il primo non ha «precedente», l'ultimo non ha «successivo»), «Torna all'archivio» e il riquadro «Vuoi raccontare anche tu la tua storia?».
 
 ## Filtro automatico di nomi e luoghi (ultima priorità)
 

@@ -163,20 +163,25 @@ function diariSalva(Page $racconta, array $dati): array
 
 	try {
 		$diario = kirby()->impersonate('kirby', function () use ($diaries, $racconto, $risposte, $elementi, $proposte) {
-			$alfabeto = 'abcdefghjkmnpqrstuvwxyz23456789';
-			do {
-				$codice = 'd-';
-				for ($i = 0; $i < 6; $i++) {
-					$codice .= $alfabeto[random_int(0, strlen($alfabeto) - 1)];
+			// Un numero progressivo per profilo, senza niente di chi scrive: «Musicista #4», indirizzo
+			// /diaries/musicista-4. Si riparte dal numero più alto già usato, anche da diari non pubblicati
+			$numero = 1;
+			foreach ($diaries->childrenAndDrafts()->filterBy('intendedTemplate', 'diario') as $altro) {
+				if ($altro->profilo()->value() === $racconto->slug()) {
+					$numero = max($numero, $altro->numero()->toInt() + 1);
 				}
-			} while ($diaries->findPageOrDraft($codice) !== null);
+			}
+			while ($diaries->findPageOrDraft($racconto->slug() . '-' . $numero) !== null) {
+				$numero++;
+			}
 
 			return $diaries->createChild([
-				'slug'     => $codice,
+				'slug'     => $racconto->slug() . '-' . $numero,
 				'template' => 'diario',
 				'draft'    => true,
 				'content'  => [
-					'title'    => $codice,
+					'title'    => $racconto->title()->value() . ' #' . $numero,
+					'numero'   => $numero,
 					'profilo'  => $racconto->slug(),
 					'inviato'  => date('Y-m-d'),
 					'versione' => date('Y-m-d H:i', $racconto->modified()),

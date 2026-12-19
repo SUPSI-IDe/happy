@@ -30,7 +30,7 @@ tabs:
         sortBy: inviato desc
         limit: 50
         empty: Nessun diario da leggere
-        text: "{{ page.profilo_nome }}"
+        text: "{{ page.title }}"
         columns:
           inviato:
             label: Inviato
@@ -46,7 +46,7 @@ tabs:
         sortBy: pubblicato desc
         limit: 50
         empty: Nessun diario pubblicato
-        text: "{{ page.profilo_nome }}"
+        text: "{{ page.title }}"
         columns:
           pubblicato:
             label: Pubblicato
