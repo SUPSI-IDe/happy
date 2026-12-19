@@ -228,15 +228,17 @@ La Redazione può pubblicare e rimettere in bozza i diari, correggerne i campi e
 ### Card (H02, A01)
 
 - Illustrazioni: le prime due inserite nel diario; senza illustrazioni, quella del profilo.
-- Testo: la frase per la card o l'inizio del racconto (dalla frase «La card parte da qui»), tagliato a circa 160 caratteri senza spezzare le parole.
+- Testo: la frase per la card o l'inizio del racconto (dalla frase «La card parte da qui»), tagliato a circa 160 caratteri senza spezzare le parole. Gli spazi senza risposta diventano «…».
+- Tutta la card si clicca; il link vero è «leggi», con un nome completo per i lettori di schermo («leggi il diario: Musicista, dicembre 2026»).
 - Sotto: profilo · strumento; etichetta «ha trovato una soluzione» se lo spazio «Soluzione» ha una risposta; «leggi →».
 
 ### Archivio (A01)
 
 - Diari pubblicati, i più recenti prima (per data di pubblicazione), **8 alla volta** con «Mostra altri diari» (un link, funziona anche senza JavaScript).
-- **Profilo:** filtro sempre visibile. **Cerca nelle storie:** ricerca di Kirby nelle risposte e nelle frasi per la card.
-- **Parte del corpo, Luogo, Strumento:** tendine a spunta con il numero di diari per voce. Ogni filtro compare solo quando **almeno 2 voci hanno almeno 3 diari**; le voci senza diari non compaiono. «Azzera filtri».
-- Filtri e ricerca stanno nell'indirizzo (`?profilo=…&corpo=…&q=…`): si condividono e funzionano senza JavaScript. Archivio vuoto: stessa riga di H01.
+- **Profilo:** filtro sempre visibile. **Cerca nelle storie:** cerca tutte le parole scritte (in qualunque ordine, maiuscole o minuscole) nelle risposte e nella frase per la card.
+- **Parte del corpo, Luogo, Strumento:** tendine a spunta con il numero di diari per voce, le voci più frequenti prima. Ogni filtro compare solo quando **almeno 2 voci hanno almeno 3 diari** (o se è già in uso); le voci senza diari non compaiono. «Azzera filtri». Dentro un filtro le voci si sommano (collo *o* schiena), tra filtri diversi valgono tutti (collo *e* palco); i numeri tengono conto degli altri filtri attivi.
+- Con JavaScript i filtri si applicano appena si spunta una voce; senza, con il bottone «Applica». La soglia (3) e i diari per pagina (8) sono in `src/archivio.php`.
+- Filtri e ricerca stanno nell'indirizzo (`?profilo=…&corpo[]=…&q=…`; «Mostra altri» aggiunge `pagina=2`): si condividono e funzionano senza JavaScript. Archivio vuoto: stessa riga di H01.
 
 ### Diario pubblicato (A02)
 
@@ -258,6 +260,8 @@ site/templates/diaries.php            archivio (A01)
 site/templates/racconta.php           compilazione (D01–D10)
 site/templates/diario.php             diario pubblicato (A02)
 site/templates/servizio.php           privacy e accessibilità
+site/controllers/diaries.php          archivio: filtri, conteggi, pagine
+site/controllers/diario.php           A02: precedente e successivo dentro i filtri
 site/controllers/racconta.php         profilo attivo; senza JavaScript riceve l'invio: conferma o errore
 site/controllers/racconta.json.php    invio con JavaScript (+ templates/racconta.json.php)
 site/snippets/diari/racconto.php      il racconto: frasi e spazi (compilazione, conferma, A02)
@@ -269,10 +273,13 @@ site/snippets/sezioni/diaries.php     sezione della home
 site/plugins/diari/index.php          hook di pubblicazione, metodi delle pagine, rotta dell'export
 site/plugins/diari/src/salva.php      controlli, anti-spam e salvataggio del diario
 site/plugins/diari/src/esporta.php    export CSV
+site/plugins/diari/src/filtri.php     voci dei filtri e proposte all'arrivo
+site/plugins/diari/src/archivio.php   archivio, card e A02: filtri, ricerca, anteprima, mese
 site/config/diari-parole.php          vocabolario: forme, sinonimi, modi di dire, strumenti
 assets/js/diari.js                    compilazione: spazi, profili, invio, istruzioni
 assets/js/diari-illustrazioni.js      trascinamento, «tocca e inserisci», pannello mobile
 assets/js/diari-istruzioni.js         D02: posizione e comparsa dei fumetti
+assets/js/diari-archivio.js           A01: filtri applicati subito, tendine
 site/snippets/diari/pannello.php      M02, pannello dal basso
 site/snippets/diari/istruzioni.php    D02
 assets/css/diari.css                  caricato solo nelle pagine dei Diaries
@@ -295,7 +302,7 @@ Un passo = un ramo e una pull request, verificato prima del successivo. Consegna
 
 **Lunedì 21**
 - [x] **7. Pubblicazione e proposte dei filtri** (`claude/diaries-pubblicazione`). Stati, mese, frase per la card, campi a spunta, proposte da illustrazioni e parole con la frase d'origine, diario leggibile nel Panel. *Verifica:* diari di prova con «spalle», «dita», «piano», «alle spalle», «dare una mano».
-- [ ] **8. Archivio e diario pubblicato** (`claude/diaries-archivio`). A01 con filtri, conteggi, ricerca e «Mostra altri»; A02 con precedente e successivo. *Verifica:* A01, A02; filtri con 0, 2 e 3 diari per voce.
+- [x] **8. Archivio e diario pubblicato** (`claude/diaries-archivio`). A01 con filtri, conteggi, ricerca e «Mostra altri»; A02 con precedente e successivo. *Verifica:* A01, A02; filtri con 0, 2 e 3 diari per voce.
 - [ ] **9. Home, menu e pagine di servizio** (`claude/diaries-home`). H01/H02, voce «Diaries», PR01, AC01, link nel piè di pagina. *Verifica:* H01, H02, PR01, AC01; Diaries in bozza → nessuna traccia sul sito.
 - [ ] **10. Controllo finale e messa online.** `npm run check`, axe, Lighthouse, VoiceOver, zoom 200 %; test locale dei 4 profili; checklist di deploy (sotto).
 

@@ -57,9 +57,9 @@ return [
 		'voce'         => ['Voce e canto', ['voce', 'canto', 'canta', 'canto lirico', 'coro']],
 	],
 	'esclusi' => [
-		'alle spalle', 'voltare le spalle', 'sulle spalle', 'dare una mano', 'dato una mano', 'darmi una mano',
+		'alle spalle', 'voltare le spalle', 'dare una mano', 'dato una mano', 'darmi una mano',
 		'dargli una mano', 'darle una mano', 'una mano a', 'a mano a mano', 'man mano', 'di mano in mano',
-		'fuori mano', 'alla mano', 'sotto mano', 'a portata di mano', 'mano libera', 'braccio di ferro',
+		'fuori mano', 'sotto mano', 'a portata di mano', 'mano libera', 'braccio di ferro',
 		'a braccia aperte', 'in gamba', 'a piedi', 'in piedi', 'prendere piede', 'mettere piede',
 		'con i piedi per terra', 'a rotta di collo', 'fino al collo', 'casa discografica', 'fuori casa',
 		'di casa in casa', 'mare di', 'un mare di',

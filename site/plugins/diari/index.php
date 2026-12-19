@@ -9,6 +9,7 @@ use Kirby\Cms\Page;
 require_once __DIR__ . '/src/salva.php';
 require_once __DIR__ . '/src/esporta.php';
 require_once __DIR__ . '/src/filtri.php';
+require_once __DIR__ . '/src/archivio.php';
 
 /**
  * Un testo scritto da chi compila, da mostrare nel Panel dentro un testo Markdown: i caratteri del

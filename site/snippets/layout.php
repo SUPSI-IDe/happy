@@ -11,7 +11,7 @@
  * del logo su verde salvia: assets/images/favicon.svg, apple-touch-icon.png e favicon.ico nella radice).
  */
 // Prima ciò che distingue la pagina: con molte schede aperte si legge quello, e lo screen reader lo dice per primo
-$titolo = $page->isHomePage() ? $site->title() . ' – ' . $site->nome_esteso() : $page->title() . ' – ' . $site->title();
+$titolo = isset($titoloPagina) ? $titoloPagina . ' – ' . $site->title() : ($page->isHomePage() ? $site->title() . ' – ' . $site->nome_esteso() : $page->title() . ' – ' . $site->title());
 // Anteprima del link (Open Graph) e risultati di ricerca: la descrizione del profilo o quella del sito
 // (se l'introduzione è nascosta con l'interruttore «Mostra», quella del sito)
 $intro = $page->intro_mostra()->toBool(true) ? $page->intro() : $site->condivisione_testo();

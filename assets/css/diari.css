@@ -1210,3 +1210,444 @@ html:not(.js) .benvenuto {
 		padding: var(--spazio-7);
 	}
 }
+
+/* ==========================================================================
+   A01 · Archivio dei diari. Figma «Stories - v8»: 4 card per riga su desktop, 2 su tablet, 1 su mobile
+   ========================================================================== */
+
+.archivio {
+	padding-block: var(--spazio-7) var(--spazio-9);
+}
+
+.archivio-testata {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--spazio-5);
+}
+
+.archivio-intro {
+	max-inline-size: var(--colonna-testo);
+}
+
+.archivio-filtri {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spazio-3);
+	margin-block-start: var(--spazio-8);
+}
+
+.archivio-riga {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--spazio-2) var(--spazio-3);
+}
+
+.archivio-riga-titolo {
+	font-size: var(--text-nota);
+	font-weight: 800;
+}
+
+.archivio-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--spazio-2) var(--spazio-3);
+	padding: 0;
+	list-style: none;
+}
+
+/* Un filtro: pillola bianca con bordo; attivo è nera */
+.chip {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--spazio-2);
+	padding: var(--spazio-2) var(--spazio-4);
+	border: 0.125rem solid var(--color-diario-bordo);
+	border-radius: var(--raggio-pieno);
+	background-color: var(--color-sfondo);
+	color: var(--color-testo);
+	font-family: var(--font-testo);
+	font-size: var(--text-nota);
+	font-weight: var(--peso-grassetto);
+	line-height: var(--interlinea-titoli);
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.chip.is-attivo {
+	background-color: var(--color-testo);
+	color: var(--color-testo-su-colore);
+}
+
+.chip:hover {
+	border-color: var(--color-testo);
+}
+
+/* Il pallino del colore del profilo */
+.chip--profilo::before {
+	content: '';
+	inline-size: 0.625rem;
+	block-size: 0.625rem;
+	border-radius: 50%;
+	background-color: var(--colore-profilo);
+}
+
+.chip--profilo.is-attivo::before {
+	outline: var(--linea-sottile) solid var(--color-testo-su-colore);
+}
+
+/* La tendina di un filtro (Parte del corpo, Luogo, Strumento) */
+.tendina-filtro {
+	position: relative;
+}
+
+.tendina-filtro > summary {
+	list-style: none;
+}
+
+.tendina-filtro > summary::-webkit-details-marker {
+	display: none;
+}
+
+/* La freccia giù (Figma: icona 14×14) */
+.tendina-filtro > summary::after {
+	content: '';
+	inline-size: 0.5rem;
+	block-size: 0.5rem;
+	margin-inline-start: var(--spazio-1);
+	border-inline-end: 0.125rem solid currentColor;
+	border-block-end: 0.125rem solid currentColor;
+	transform: translateY(-25%) rotate(45deg);
+}
+
+.tendina-filtro[open] > summary::after {
+	transform: translateY(25%) rotate(-135deg);
+}
+
+.tendina-filtro-voci {
+	position: absolute;
+	inset-block-start: calc(100% + var(--spazio-2));
+	inset-inline-start: 0;
+	z-index: 5;
+	display: flex;
+	flex-direction: column;
+	gap: var(--spazio-1);
+	min-inline-size: 12rem;
+	margin: 0;
+	padding: var(--spazio-3);
+	border: var(--linea-sottile) solid var(--color-diario-bordo);
+	border-radius: var(--diario-raggio);
+	background-color: var(--color-sfondo);
+	box-shadow: var(--ombra-avviso);
+}
+
+.tendina-filtro-voce {
+	display: flex;
+	align-items: center;
+	gap: var(--spazio-2);
+	padding: var(--spazio-1) var(--spazio-2);
+	border-radius: var(--diario-raggio);
+	font-size: var(--text-nota);
+	font-weight: var(--peso-semibold);
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.tendina-filtro-voce:has(:checked) {
+	background-color: var(--color-diario-barra);
+}
+
+.tendina-filtro-voce input {
+	inline-size: 1.125rem;
+	block-size: 1.125rem;
+	accent-color: var(--color-testo);
+}
+
+.tendina-filtro-numero {
+	color: var(--color-diario-nota);
+	font-weight: var(--peso-medio);
+}
+
+.archivio-cerca input {
+	inline-size: 14rem;
+	max-inline-size: 100%;
+	padding: var(--spazio-2) var(--spazio-4);
+	border: 0.125rem solid var(--color-diario-bordo);
+	border-radius: var(--raggio-pieno);
+	font: inherit;
+	font-size: var(--text-nota);
+}
+
+/* Con JavaScript i filtri si applicano da soli: il bottone serve solo senza */
+.js .archivio-applica {
+	display: none;
+}
+
+.archivio-azzera {
+	color: var(--color-diario-nota);
+	font-size: var(--text-nota);
+	font-weight: var(--peso-grassetto);
+}
+
+.archivio-conteggio {
+	margin-block: var(--spazio-6) var(--spazio-4);
+	color: var(--color-diario-nota);
+	font-size: var(--diario-nota);
+	font-weight: var(--peso-medio);
+}
+
+.archivio-vuoto {
+	margin-block-start: var(--spazio-7);
+	max-inline-size: var(--colonna-testo);
+}
+
+.archivio-griglia {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+	gap: var(--spazio-5);
+	padding: 0;
+	list-style: none;
+}
+
+@media (min-width: 80rem) {
+	.archivio-griglia {
+		grid-template-columns: repeat(4, 1fr);
+	}
+}
+
+.archivio-griglia > li {
+	display: flex;
+}
+
+/* Dopo «Mostra altri diari» la pagina scende alla prima card nuova: un po' d'aria sopra */
+.archivio-griglia > li:target {
+	scroll-margin-block-start: var(--spazio-8);
+}
+
+.archivio-altri {
+	display: flex;
+	justify-content: center;
+	max-inline-size: none;
+	margin-block-start: var(--spazio-7);
+}
+
+/* La card di un diario (A01, H02) */
+.card-diario {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	inline-size: 100%;
+	padding: 0.8125rem 0.8125rem var(--spazio-4);
+	border: var(--linea-sottile) solid var(--color-diario-bordo);
+	border-radius: var(--spazio-4);
+	background-color: var(--color-sfondo);
+}
+
+.card-diario:hover {
+	border-color: var(--color-testo);
+}
+
+.card-diario:focus-within {
+	outline: 0.1875rem solid var(--color-focus-su-bianco);
+	outline-offset: 0.125rem;
+}
+
+.card-diario-illustrazioni {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--spazio-2);
+	block-size: 10.625rem;
+	padding: var(--spazio-3);
+	border-radius: var(--spazio-3);
+	background-color: var(--color-diario-barra);
+}
+
+.card-diario-illustrazioni img {
+	block-size: 100%;
+	inline-size: auto;
+	max-inline-size: 50%;
+	object-fit: contain;
+}
+
+.card-diario-testo {
+	flex: 1;
+	margin-block: var(--spazio-4) var(--spazio-5);
+	padding-inline: var(--spazio-1);
+	font-family: var(--font-diario);
+	font-size: 1.1875rem;
+	line-height: 1.38;
+}
+
+.card-diario-dati {
+	padding-inline: var(--spazio-1);
+	color: var(--color-diario-nota);
+	font-size: var(--diario-nota);
+	font-weight: var(--peso-medio);
+}
+
+.card-diario-piede {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--spazio-2);
+	margin-block-start: var(--spazio-2);
+	padding-inline: var(--spazio-1);
+}
+
+.card-diario-soluzione {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	padding: var(--spazio-1) 0.625rem;
+	border-radius: var(--spazio-3);
+	background-color: var(--color-diario-soluzione);
+	color: var(--color-verde-salvia-scuro);
+	font-size: var(--diario-etichetta);
+	font-weight: var(--peso-semibold);
+}
+
+.card-diario-soluzione::before {
+	content: '';
+	inline-size: 0.4375rem;
+	block-size: 0.4375rem;
+	border-radius: 50%;
+	background-color: var(--color-verde-salvia);
+}
+
+/* «leggi →»: il link vero; con ::after copre tutta la card, così si clicca ovunque */
+.card-diario-leggi {
+	margin-inline-start: auto;
+	color: var(--color-verde-salvia-scuro);
+	font-size: var(--diario-nota);
+	font-weight: var(--peso-grassetto);
+	text-decoration: none;
+}
+
+.card-diario-leggi::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+
+.card-diario-leggi:focus-visible {
+	outline: none;
+}
+
+/* ==========================================================================
+   A02 · Diario pubblicato
+   ========================================================================== */
+
+.pubblicato-pagina {
+	background-color: var(--color-diario-fondo);
+}
+
+.pubblicato {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spazio-4);
+	inline-size: min(52.875rem, 100% - 2 * var(--margine-pagina));
+	margin-inline: auto;
+	padding-block: var(--spazio-6) var(--spazio-8);
+}
+
+.pubblicato-torna,
+.pubblicato-archivio {
+	align-self: flex-start;
+	color: var(--color-verde-salvia-scuro);
+	font-size: var(--diario-nota);
+	font-weight: var(--peso-grassetto);
+}
+
+.pubblicato-dati {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--spazio-2) var(--spazio-3);
+	color: var(--color-diario-nota);
+	font-size: var(--diario-nota);
+	font-weight: var(--peso-medio);
+}
+
+.pubblicato-profilo {
+	padding: var(--spazio-1) var(--spazio-3);
+	border-radius: var(--raggio-pieno);
+	background-color: var(--colore-profilo-scuro);
+	color: var(--color-testo-su-colore);
+	font-weight: var(--peso-grassetto);
+}
+
+.pubblicato .foglio--letto {
+	inline-size: 100%;
+	margin: 0;
+	border-radius: var(--diario-raggio);
+	box-shadow: var(--ombra-foglio);
+}
+
+.pubblicato-navigazione {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	gap: var(--spazio-3);
+	margin-block-start: var(--spazio-5);
+}
+
+/* Figma: bottoni piccoli verdi in Urbanist, come i link della pagina */
+.pubblicato-navigazione .bottone {
+	gap: var(--spazio-1);
+	color: var(--color-verde-salvia-scuro);
+	font-family: var(--font-testo);
+	font-size: var(--text-nota);
+}
+
+.pubblicato-precedente {
+	grid-column: 1;
+	justify-self: start;
+}
+
+.pubblicato-archivio {
+	grid-column: 2;
+	align-self: center;
+	color: var(--color-testo);
+}
+
+.pubblicato-successivo {
+	grid-column: 3;
+	justify-self: end;
+}
+
+@media (max-width: 47.99rem) {
+	.pubblicato-navigazione {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.pubblicato-archivio {
+		grid-column: 1 / -1;
+		grid-row: 2;
+		justify-self: center;
+	}
+
+	.pubblicato-successivo {
+		grid-column: 2;
+	}
+}
+
+.pubblicato-invito {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--spazio-4);
+	margin-block-start: var(--spazio-6);
+	padding: var(--spazio-5) var(--spazio-5) var(--spazio-5);
+	border-radius: var(--spazio-4);
+	background-color: var(--color-sfondo);
+}
+
+.pubblicato-invito-titolo {
+	font-family: var(--font-titoli);
+	font-size: var(--text-titolo-3);
+	font-weight: var(--peso-grassetto);
+	line-height: var(--interlinea-titoli);
+}
