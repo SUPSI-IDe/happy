@@ -1,0 +1,14 @@
+# Blocco «Frase» di un racconto dei Diaries: la parte fissa del testo, tra uno spazio e l'altro.
+# Vedi docs/diaries.md, «Racconto». Nel pannello il titolo del blocco mostra la frase.
+name: Frase
+icon: text
+label: "{{ testo }}"
+fields:
+  testo:
+    label: Frase
+    type: text
+    help: Il testo fisso, comprese la punteggiatura e gli spazi tra le parole
+  inizio_card:
+    label: La card parte da qui
+    type: toggle
+    help: Le card dei diari senza «frase per la card» usano il racconto da questa frase in poi (una sola per racconto)

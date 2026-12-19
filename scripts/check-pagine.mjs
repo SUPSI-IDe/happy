@@ -12,7 +12,9 @@ const BASE = `http://localhost:${PORTA}`;
 
 // Ogni cartella di content/ con un file .txt è una pagina. Il prefisso "1_" dell'ordine non è nell'indirizzo.
 // Le cartelle dentro home/ sono sezioni della home, non pagine: si controllano con la home.
+// Le cartelle che iniziano con "_" (le bozze, _drafts) non sono online: non si controllano.
 function elencaPagine(cartella) {
+	if (cartella.split('/').pop().startsWith('_')) return [];
 	const voci = readdirSync(cartella, { withFileTypes: true });
 	const eUnaPagina = voci.some((v) => v.isFile() && v.name.endsWith('.txt'));
 	if (cartella === join(RADICE, 'content', 'home')) return [cartella];
@@ -33,7 +35,8 @@ const attendi = (ms) => new Promise((r) => setTimeout(r, ms));
 async function pronto() {
 	for (let i = 0; i < 40 && avviato; i++) {
 		try {
-			await fetch(BASE);
+			// La risposta va letta fino in fondo: lasciata a metà, Node si ferma con un errore
+			await (await fetch(BASE)).arrayBuffer();
 			return true;
 		} catch {
 			await attendi(250);

@@ -6,7 +6,11 @@
  * se non esiste ancora, con quello generico sezioni/sezione.
  */
 ?>
-<?php snippet('layout', slots: true) ?>
+<?php
+// La sezione Diaries usa le card e il carattere del diario: diari.css serve solo se l'archivio è pubblicato
+$css = $site->find('diaries') ? ['assets/css/diari.css'] : [];
+?>
+<?php snippet('layout', ['css' => $css], slots: true) ?>
 	<?php snippet('hero') ?>
 
 	<?php foreach ($page->children()->listed()->visibili() as $sezione): ?>

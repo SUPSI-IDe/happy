@@ -1,0 +1,23 @@
+title: Illustrazione dei Diaries
+accept:
+  type: image
+# L'immagine di uno slot dei Diaries (pagina Diaries → Illustrazioni). Nome e codice stanno nello slot,
+# non nel file: così sostituire l'immagine non cambia i dati dei diari già raccolti.
+# La redazione carica e sostituisce le immagini quando arrivano i disegni (users/redazione.yml)
+options:
+  create:
+    admin: true
+    redazione: true
+  replace:
+    admin: true
+    redazione: true
+  changeName:
+    admin: true
+    redazione: false
+  delete:
+    admin: true
+    redazione: true
+fields:
+  aiuto:
+    type: info
+    text: Nome, codice e interruttore «Attivo» stanno nello slot, nella scheda Illustrazioni della pagina Diaries.

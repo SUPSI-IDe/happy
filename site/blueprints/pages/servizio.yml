@@ -1,0 +1,36 @@
+title: Pagina di servizio
+# Informativa sulla privacy, dichiarazione di accessibilità: fuori dalla home e dalla navbar, con il link
+# nel piè di pagina. Vedi docs/diaries.md, «Pagina di servizio»
+icon: document
+options:
+  changeTemplate: false
+  duplicate: false
+fields:
+  voce_piede:
+    label: Nome nel piè di pagina
+    type: text
+    help: Il link compare da solo nel piè di pagina quando la pagina è pubblicata. Vuoto, si usa il titolo
+    width: 2/3
+  aggiornata:
+    label: Ultimo aggiornamento
+    type: date
+    display: DD.MM.YYYY
+    width: 1/3
+  intro:
+    label: Introduzione
+    type: textarea
+    size: small
+    buttons: false
+  testo:
+    label: Testo
+    type: textarea
+    size: huge
+    buttons:
+      - headlines
+      - bold
+      - italic
+      - link
+      - email
+      - ul
+      - ol
+    help: Ogni sezione inizia con un titolo (bottone «Titolo», livello 2)

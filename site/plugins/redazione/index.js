@@ -6,6 +6,8 @@ panel.plugin("happy/redazione", {
 		"select-admin": { extends: "k-select-field" },
 		"toggle-admin": { extends: "k-toggle-field" },
 		"number-admin": { extends: "k-number-field" },
+		"slug-admin": { extends: "k-slug-field" },
+		"checkboxes-admin": { extends: "k-checkboxes-field" },
 		"structure-admin": { extends: "k-structure-field" }
 	}
 });

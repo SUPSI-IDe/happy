@@ -1,0 +1,41 @@
+Title: Dichiarazione di accessibilità
+
+----
+
+Voce_piede: Accessibilità
+
+----
+
+Aggiornata: 
+
+----
+
+Intro: 
+
+----
+
+Testo:
+
+## Il nostro impegno
+
+[Da scrivere, partendo dalla dichiarazione di Make Aware]
+
+## Stato di conformità
+
+[Da scrivere] Riferimento: WCAG 2.1 livello AA. Indicare «parzialmente conforme» finché non c'è una verifica completa.
+
+## Cosa abbiamo fatto
+
+[Da scrivere, solo cose verificate sul sito finito] Per esempio: contrasti dei colori, testo ingrandibile, navigazione da tastiera, alternativa al trascinamento delle illustrazioni, video con sottotitoli.
+
+## Limiti noti
+
+[Da scrivere] Per esempio: illustrazioni descritte solo dal nome.
+
+## Segnala un problema
+
+[Da scrivere] Indirizzo email a cui scrivere e tempi di risposta.
+
+----
+
+Uuid: dt9gjam9idecvljc

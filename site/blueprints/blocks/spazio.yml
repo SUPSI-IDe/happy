@@ -1,0 +1,30 @@
+# Blocco «Spazio» di un racconto dei Diaries: lo spazio che chi scrive completa. Mostra la domanda finché
+# non c'è la risposta. Vedi docs/diaries.md, «Racconto».
+name: Spazio
+icon: edit
+label: "▢ {{ domanda }}"
+fields:
+  domanda:
+    label: Domanda
+    type: text
+    required: true
+    help: Si legge nello spazio finché non c'è una risposta, ed è il suo nome per lo screen reader
+  codice:
+    label: Codice
+    type: slug-admin
+    required: true
+    width: 1/2
+    help: Identifica la risposta nei dati. Unico nel racconto. Non si cambia dopo l'inizio della raccolta
+  filtri:
+    label: Proponi filtri da questa risposta
+    type: checkboxes-admin
+    width: 1/2
+    options:
+      corpo: Parte del corpo
+      luogo: Luogo
+      strumento: Strumento
+    help: All'arrivo di un diario, le parole di questa risposta propongono le voci dei filtri dell'archivio
+  soluzione:
+    label: Soluzione
+    type: toggle-admin
+    help: Se ha una risposta, la card del diario mostra «ha trovato una soluzione»

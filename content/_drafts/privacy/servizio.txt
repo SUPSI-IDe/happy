@@ -1,0 +1,45 @@
+Title: Informativa sulla privacy e trattamento dei dati
+
+----
+
+Voce_piede: Informativa sulla privacy
+
+----
+
+Aggiornata: 
+
+----
+
+Intro: 
+
+----
+
+Testo:
+
+## Chi raccoglie i dati
+
+[Testo a cura del Conservatorio] Chi è il titolare del trattamento e per quale progetto.
+
+## Quali dati raccogliamo nei Diaries
+
+[Testo a cura del Conservatorio] Solo il racconto, il profilo scelto e le illustrazioni inserite. Nessun nome, email, indirizzo IP, cookie o statistica di navigazione. I registri del server web (gestiti dalla SUPSI) annotano comunque l'indirizzo di rete delle visite.
+
+## Come rendiamo anonimi i diari
+
+[Testo a cura del Conservatorio] Lettura del team prima della pubblicazione: nomi, luoghi e contatti vengono tolti.
+
+## Chi legge i diari e dove vengono pubblicati
+
+[Testo a cura del Conservatorio]
+
+## Per quanto tempo li conserviamo
+
+[Testo a cura del Conservatorio]
+
+## I tuoi diritti
+
+[Testo a cura del Conservatorio] Come chiedere di togliere un diario pubblicato.
+
+----
+
+Uuid: qkxwnprcd7v4ca58

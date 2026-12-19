@@ -1,0 +1,136 @@
+title: Diaries
+# L'archivio dei diari pubblicati (/diaries) e il contenitore di tutta la funzione: la compilazione
+# (Racconta), i diari ricevuti e quelli pubblicati. In bozza, sul sito non c'è niente dei Diaries.
+# Vedi docs/diaries.md
+icon: book
+options:
+  changeSlug: false
+  changeTemplate: false
+  delete: false
+  duplicate: false
+tabs:
+  diari:
+    label: Diari
+    icon: book
+    sections:
+      aiuto:
+        label: Come funziona
+        type: info
+        text: |
+          Ogni diario inviato arriva qui come **bozza**. Leggilo, correggi se serve, poi cambia lo stato in **Pubblicato**: compare da solo nell'archivio, nella sua pagina e, se è tra gli ultimi 3, in home. Per toglierlo dal sito rimettilo in bozza.
+
+          [Scarica tutti i diari in CSV]({{ site.url }}/diaries/esporta.csv): si crea al momento, con i testi come sono ora.
+      ricevuti:
+        type: pages
+        headline: Diari ricevuti
+        status: draft
+        template: diario
+        create: false
+        layout: table
+        sortBy: inviato desc
+        limit: 50
+        empty: Nessun diario da leggere
+        text: "{{ page.title }}"
+        columns:
+          inviato:
+            label: Inviato
+            type: date
+            display: DD.MM.YYYY
+      pubblicati:
+        type: pages
+        headline: Pubblicati
+        status: unlisted
+        template: diario
+        create: false
+        layout: table
+        sortBy: pubblicato desc
+        limit: 50
+        empty: Nessun diario pubblicato
+        text: "{{ page.title }}"
+        columns:
+          pubblicato:
+            label: Pubblicato
+            type: date
+            display: MM.YYYY
+      compilazione:
+        type: pages
+        headline: Compilazione
+        status: unlisted
+        template: racconta
+        create: false
+  illustrazioni:
+    label: Illustrazioni
+    icon: image
+    fields:
+      illustrazioni_aiuto:
+        label: Come funzionano gli slot
+        type: info
+        text: |
+          Tre gruppi da 9 slot fissi. Nel diario compaiono solo gli slot **attivi e con un'immagine**, nell'ordine di questa lista; un gruppo vuoto sparisce, e senza nessuno slot attivo sparisce tutta la colonna delle illustrazioni. Per sostituire un disegno, apri lo slot e cambia l'immagine: il codice resta lo stesso.
+      persone:
+        extends: fields/slot-illustrazioni
+        label: Persone
+      luoghi:
+        extends: fields/slot-illustrazioni
+        label: Luoghi
+      corpo:
+        extends: fields/slot-illustrazioni
+        label: Parti del corpo
+  testi:
+    label: Testi dell'archivio
+    icon: text
+    columns:
+      sinistra:
+        width: 1/2
+        fields:
+          introduzione:
+            label: Testo d'apertura
+            type: textarea
+            size: small
+            buttons: false
+          racconta_testo:
+            label: Bottone verso la compilazione
+            type: text
+            placeholder: Racconta la tua storia
+          vuoto_testo:
+            label: Archivio senza diari
+            type: text
+            help: La riga che compare al posto delle card finché non c'è nessun diario pubblicato (anche in home)
+      destra:
+        width: 1/2
+        fields:
+          filtri_profilo:
+            label: Etichetta del filtro per profilo
+            type: text
+            placeholder: Profilo
+            width: 1/2
+          filtri_altri:
+            label: Etichetta degli altri filtri
+            type: text
+            placeholder: Filtra anche per
+            width: 1/2
+          filtro_corpo:
+            label: Filtro parte del corpo
+            type: text
+            placeholder: Parte del corpo
+            width: 1/3
+          filtro_luogo:
+            label: Filtro luogo
+            type: text
+            placeholder: Luogo
+            width: 1/3
+          filtro_strumento:
+            label: Filtro strumento
+            type: text
+            placeholder: Strumento
+            width: 1/3
+          cerca_testo:
+            label: Campo di ricerca
+            type: text
+            placeholder: Cerca nelle storie
+            width: 1/2
+          altri_testo:
+            label: Bottone per caricarne altri
+            type: text
+            placeholder: Mostra altri diari
+            width: 1/2

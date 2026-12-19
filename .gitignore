@@ -14,9 +14,15 @@ node_modules/
 /site/logs/
 /site/sessions/
 /site/config/.license
+# Diaries: il segreto che firma i moduli (anti-spam), creato da solo sul server
+/site/config/.diari-segreto
 
 # Video: troppo pesanti per la storia di git. Stanno sul server (content/), l'originale nella cartella del progetto
 /content/**/*.mp4
 
 # Diaries: i diari compilati sono dati delle persone e la repository è pubblica
-/content/diari-ricevuti/_drafts/
+# (la pagina Diaries può essere in bozza, content/_drafts/diaries, o pubblicata, content/4_diaries)
+/content/**/*diaries/_drafts/
+/content/**/*diaries/d-*/
+# (nomi attuali: profilo e numero, es. musicista-4 o, se pubblicato in elenco, 3_musicista-4)
+/content/**/*diaries/*-[0-9]*/

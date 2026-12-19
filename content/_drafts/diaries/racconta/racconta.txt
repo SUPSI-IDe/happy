@@ -1,0 +1,169 @@
+Title: Racconta la tua storia
+
+----
+
+Apertura: Caro diario,
+
+----
+
+Benvenuto-etichetta: HAPPY · DIARIES
+
+----
+
+Benvenuto-titolo: Raccontaci la tua esperienza
+
+----
+
+Benvenuto-testo: Una storia su come stai quando suoni, insegni o accompagni chi suona: le difficoltà legate alla pratica e come le hai affrontate.
+
+----
+
+Benvenuto-domanda: Scegli il punto di vista da cui vuoi raccontarci la tua storia:
+
+----
+
+Benvenuto-bottone: Inizia il tuo diario
+
+----
+
+Benvenuto-anonimo: È anonimo: non ti chiediamo il nome. Prima di pubblicare una storia togliamo nomi e riferimenti che potrebbero farti riconoscere. Consulta la pagina di (link: privacy text: gestione dei dati).
+
+----
+
+Benvenuto-esplora: Vuoi saperne di più del progetto?
+
+----
+
+Benvenuto-esplora-link: Esplora il progetto
+
+----
+
+Istruzione-profilo: Non è il profilo giusto? Puoi cambiarlo da qui in ogni momento.
+
+----
+
+Istruzione-illustrazioni: Usa le illustrazioni: trascinane una su una domanda colorata, oppure toccala e poi tocca lo spazio.
+
+----
+
+Istruzione-domande: Completa la storia scrivendo sulle parti colorate: sono domande che ti guidano. Quando rispondi, diventano nere.
+
+----
+
+Istruzione-invio: Quando hai finito, condividi il tuo diario da qui.
+
+----
+
+Istruzioni-bottone: Ho capito, iniziamo
+
+----
+
+Istruzioni-chiudi: Tocca ovunque per chiudere
+
+----
+
+Istruzioni-rivedi: Rivedi le istruzioni
+
+----
+
+Istruzioni-mobile: Istruzioni
+
+----
+
+Profilo-etichetta: Profilo
+
+----
+
+Illustrazioni-etichetta: Illustrazioni
+
+----
+
+Illustrazioni-mobile: Illustrazioni
+
+----
+
+Illustrazioni-testo: Trascinane una su una domanda colorata, oppure toccala e poi tocca lo spazio.
+
+----
+
+Illustrazioni-testo-mobile: Toccane una, poi tocca lo spazio nel racconto in cui vuoi inserirla.
+
+----
+
+Gruppo-persone: Persone
+
+----
+
+Gruppo-luoghi: Luoghi
+
+----
+
+Gruppo-corpo: Parti del corpo
+
+----
+
+Inserisci-avviso: tocca lo spazio in cui vuoi inserirla
+
+----
+
+Inserisci-annulla: Annulla
+
+----
+
+Inserisci-massimo: In questo spazio ci sono già 3 illustrazioni: togline una per aggiungerne un'altra.
+
+----
+
+Scrivi-fatto: Fatto
+
+----
+
+Invio-bottone: Condividi il tuo diario
+
+----
+
+Invio-frase: È anonimo: prima di pubblicarlo togliamo nomi e riferimenti. Condividendo accetti l'(link: privacy text: informativa sulla privacy).
+
+----
+
+Mancanti-etichetta: Condividi il tuo diario
+
+----
+
+Mancanti-titolo: Ti mancano alcune risposte
+
+----
+
+Mancanti-testo: Hai lasciato vuoti {vuoti} spazi su {totale}. Puoi completarli ora oppure condividere il diario così com'è: va bene anche così.
+
+----
+
+Mancanti-invia: Condividi comunque
+
+----
+
+Mancanti-torna: Torna al diario
+
+----
+
+Mancanti-privacy: Condividendo la tua storia accetti l'(link: privacy text: informativa sulla privacy e sul trattamento dei dati).
+
+----
+
+Conferma-titolo: Grazie per aver condiviso la tua storia
+
+----
+
+Conferma-testo: La tua esperienza può aiutare chi suona, chi insegna e chi accompagna i musicisti a riconoscere i segnali e a trovare una strada per stare meglio.
+
+----
+
+Conferma-bottone: Torna alla home
+
+----
+
+Errore: Non siamo riusciti a salvare il tuo diario, per un problema del sito. Le tue risposte sono ancora qui: riprova tra qualche minuto.
+
+----
+
+Uuid: qowcmhbqobplxy7p

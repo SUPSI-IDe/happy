@@ -1,0 +1,36 @@
+title: Sezione Diaries
+# La sezione Diaries della home (Figma «Stories - v8», H01 e H02). Compare solo quando la pagina Diaries
+# (l'archivio) è pubblicata. La voce di menu porta all'archivio. Vedi docs/diaries.md
+icon: book
+options:
+  changeTemplate: false
+  duplicate: false
+columns:
+  testi:
+    width: 2/3
+    fields:
+      mostra: fields/mostra
+      voce_menu: fields/voce-menu
+      testo:
+        label: Testo
+        type: textarea
+        size: medium
+        buttons:
+          - bold
+          - italic
+          - link
+      racconta_nota:
+        label: Nota accanto al bottone
+        type: text
+        help: Il testo del bottone «Racconta la tua storia» e la riga quando non ci sono diari si cambiano nella pagina Diaries
+      tutti_testo:
+        label: Link all'archivio
+        type: text
+        help: Sotto le ultime tre card. Non compare finché non c'è nessun diario pubblicato
+  laterale:
+    width: 1/3
+    fields:
+      libretto_info:
+        type: info
+        label: Illustrazione
+        text: Il libretto animato (si apre ed escono le note) compare da solo, qui e nella pagina Diaries

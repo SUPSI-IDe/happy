@@ -1,0 +1,5 @@
+Template: illustrazione-diario
+
+----
+
+Uuid: 2n807jq3or8vbjbd

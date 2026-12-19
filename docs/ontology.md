@@ -4,7 +4,7 @@ I tipi di contenuto del sito. Ogni tipo ha campi fissi, è un *blueprint* di Kir
 
 ## Struttura del sito
 
-Il sito è un **one-pager**: la home contiene tutte le sezioni, una sotto l'altra. A parte ci sono solo le tre pagine dei profili, i Diaries e le pagine di testo.
+Il sito è un **one-pager**: la home contiene tutte le sezioni, una sotto l'altra. A parte ci sono solo le tre pagine dei profili, i Diaries e le pagine di servizio.
 
 ```
 Home (hero: logo, mascotte, video, "Cos'è Happy?")
@@ -12,13 +12,15 @@ Home (hero: logo, mascotte, video, "Cos'è Happy?")
 ├── Vuoi partecipare?    sezione      → con il bottone "Partecipa al progetto"
 ├── A chi ci rivolgiamo  destinatari  → card verso le pagine dei profili
 ├── Le fasi del progetto fasi         → fase, fase, …
+├── Diaries              sezione-diaries → ultime 3 card dei diari pubblicati (voce di menu verso l'archivio)
 ├── La Ricerca           ricerca      → tema, tema, …
 ├── Il team              team         → gruppo, gruppo, …
 └── Contatti             contatti
 Insegnanti · Famiglie · Professionisti   profilo (pubblicate e ordinate: sono le card)
-Diaries                  diaries      → racconto, racconto, racconto (uno per profilo)
-Diari ricevuti           diari-ricevuti → diario, diario, … (bozze, mai visibili sul sito né su Git)
-Trattamento dati         testo        (fuori dalla home e dalla navbar)
+Diaries                  diaries      archivio dei diari pubblicati; in bozza = niente Diaries sul sito
+├── Racconta             racconta     → racconto ×4 (uno per profilo): la compilazione
+└── d-xxxxxx …           diario       bozze (ricevuti) e pubblicati, mai su Git
+Privacy · Accessibilità  servizio     (fuori dalla home e dalla navbar, link nel piè di pagina)
 ```
 
 Ogni sezione è una pagina figlia della home: l'ordine nel pannello è l'ordine sulla pagina, solo le sezioni pubblicate si vedono, e il nome della cartella diventa l'ancora (`#ricerca`). Le sezioni non hanno un indirizzo proprio: chi apre `/home/ricerca` viene mandato a `/#ricerca`.
@@ -38,19 +40,20 @@ Ogni sezione è una pagina figlia della home: l'ordine nel pannello è l'ordine 
 | **Gruppo** | titolo, membri (nome, link, ruolo, ente dal più piccolo al più grande, senza link) | Gruppo di progetto, Consulenti, Partner, Scuole. Per i partner e le scuole basta il nome: se nessun membro ha ruolo o ente, il gruppo è un elenco di nomi |
 | **Contatti** | titolo, voce di menu, testo, email, illustrazione | Chiude la home prima del piè di pagina: titolo piccolo senza segno, mascotte decorativa. È una sezione a sé (con la sua voce di menu e il suo `h2`) perché i contatti non riguardano solo il team |
 | **Profilo** | titolo, colore, illustrazione (il personaggio), introduzione, titolo e testo di "Come partecipare", testo e link del bottone del sondaggio, testo dopo il bottone | Insegnanti di musica (rosa), Famiglie (arancione), Professionisti della salute (blu). Il colore colora la pagina e la navbar, sceglie la macchia della card e le note intorno al personaggio. L'etichetta sopra il titolo è il titolo della sezione A chi ci rivolgiamo |
-| **Diaries** | testi dell'interfaccia (benvenuto, istruzioni, bottone, spiegazione del bottone non attivo, frase privacy, avviso sull'anonimizzazione, conferma), pagina sul trattamento dati (selezione di una pagina, non un URL), illustrazioni e motivi (file) | Il modulo dei diari: benvenuto e scelta del profilo. Contiene i racconti. È un modulo interno al sito, anonimo. Dettagli in `docs/diaries.md` |
-| **Racconto** | racconto (blocchi Frase e Spazio), mostra la barra delle illustrazioni, mostra la barra dei motivi, testo del P.S. | Uno per profilo, con il suo indirizzo (`/diaries/insegnanti`) |
-| **Diario ricevuto** | profilo, data (solo il giorno), versione, racconto leggibile, testi, elementi, P.S. | Creato in automatico all'invio, campi in sola lettura. Il titolo è un codice casuale. Sta in Diari ricevuti, un contenitore mai visibile sul sito |
-| **Pagina di testo** | titolo, testo | Pagina semplice e riusabile, fuori dalla home e dalla navbar. Oggi: il trattamento dati (testo di Cinzia) |
+| **Sezione Diaries** | titolo, voce di menu, testo, bottone «Racconta la tua storia» e nota, riga senza diari, «Leggi tutti i diari», illustrazione | Sezione della home: ultime 3 card pubblicate o, senza diari, una riga. La voce di menu porta all'archivio. Compare solo se la pagina Diaries è pubblicata |
+| **Diaries** | testi dell'archivio, illustrazioni (3 gruppi da 9 slot fissi: codice, immagine, nome, attivo) | L'archivio dei diari pubblicati (`/diaries`). È anche l'interruttore di tutta la funzione: in bozza, niente Diaries sul sito. Dettagli in `docs/diaries.md` |
+| **Racconta** | testi dell'interfaccia (benvenuto, istruzioni, colonna delle illustrazioni, barra d'invio, popup, conferma, errore), pagina dell'informativa (selezione di una pagina) | La compilazione (`/diaries/racconta`). Contiene i 4 racconti |
+| **Racconto** | nome del profilo, colore, illustrazione del profilo, racconto (blocchi Frase e Spazio) | Uno per profilo: Musicista, Insegnante musicista, Genitore, Professionista della salute |
+| **Diario** | profilo, inviato (giorno), pubblicato (mese), versione, risposte, elementi, frase per la card, parte del corpo, luogo, strumento | Creato all'invio come bozza, con titolo casuale. Pubblicato = stato «Pubblicato» di Kirby: ha la sua pagina ed entra in archivio e in home |
+| **Pagina di servizio** | titolo, data di aggiornamento, sezioni (titolo e testo) | Fuori dalla home e dalla navbar, link nel piè di pagina: Informativa sulla privacy, Dichiarazione di accessibilità |
 
 ### Blocchi e file dei Diaries
 
 | Tipo | Campi | Note |
 |---|---|---|
-| **Frase** (blocco) | testo | La parte fissa del racconto |
-| **Spazio** (blocco) | codice, blocco, domanda, lunghezza, accetta elementi, obbligatorio | Lo spazio da completare. Il codice non si cambia dopo l'inizio della raccolta. Le opzioni di "blocco" stanno in `fields/blocco-racconto.yml` |
-| **Elemento** (file) | codice, categoria (corpo / luogo / persona), testo alternativo | Un'illustrazione della libreria |
-| **Motivo** (file) | codice, nome accessibile neutro | Un suono della libreria |
+| **Frase** (blocco) | testo, «la card parte da qui» | La parte fissa del racconto |
+| **Spazio** (blocco) | codice, domanda, proponi filtri (parte del corpo / luogo / strumento), «Soluzione» | Lo spazio da completare. Il codice non si cambia dopo l'inizio della raccolta |
+| **Illustrazione dei Diaries** (file) | — | L'immagine di uno slot; nome e codice stanno nello slot |
 
 Il **sito** contiene i dati comuni a tutte le pagine: il nome esteso del progetto, il bottone "Partecipa al progetto" (testo e link al modulo), la condivisione (descrizione e immagine dell'anteprima del link) e il piè di pagina.
 

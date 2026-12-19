@@ -1,0 +1,8 @@
+# Blocco «A capo» di un racconto dei Diaries: il testo che segue inizia una nuova riga
+name: A capo
+icon: angle-down
+label: "↵ A capo"
+fields:
+  aiuto:
+    type: info
+    text: Il testo che segue inizia su una nuova riga

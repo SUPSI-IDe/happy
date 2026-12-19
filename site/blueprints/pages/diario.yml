@@ -1,0 +1,154 @@
+title: Diario
+# Un diario inviato: arriva come bozza, il team lo legge e lo pubblica. Pubblicato ha la sua pagina
+# (/diaries/d-xxxxxx), entra nell'archivio e, se è tra gli ultimi 3, in home. Mai su Git.
+# I campi li scrive il sito all'invio; il team corregge i testi, la frase per la card e i filtri.
+# Vedi docs/diaries.md, «Diario» e «Pubblicazione»
+icon: page
+num: zero
+status:
+  draft:
+    label: Bozza
+    text: Non è visibile sul sito
+  unlisted:
+    label: Pubblicato
+    text: Ha la sua pagina ed è nell'archivio
+options:
+  changeSlug: false
+  changeTitle: false
+  changeTemplate: false
+  duplicate: false
+  move: false
+  sort: false
+columns:
+  testi:
+    width: 2/3
+    fields:
+      leggibile:
+        label: Il diario
+        type: info
+        theme: none
+        text: "{{ page.diarioLeggibile }}"
+        help: Si aggiorna con le correzioni qui sotto (dopo aver salvato). Tra parentesi quadre le illustrazioni inserite
+      risposte:
+        label: Risposte
+        type: structure-admin
+        sortable: false
+        duplicate: false
+        columns:
+          domanda:
+            width: 1/3
+            mobile: true
+          testo:
+            width: 2/3
+            mobile: true
+        fields:
+          spazio:
+            label: Spazio
+            type: text
+            disabled: true
+            width: 1/2
+          domanda:
+            label: Domanda
+            type: text
+            disabled: true
+            width: 1/2
+          testo:
+            label: Risposta
+            type: textarea
+            size: small
+            buttons: false
+            help: Puoi correggerla, per esempio per togliere un nome
+      elementi:
+        label: Illustrazioni inserite
+        type: structure
+        disabled: true
+        columns:
+          spazio:
+            mobile: true
+          codice:
+            mobile: true
+          ordine:
+            mobile: true
+        fields:
+          spazio:
+            label: Spazio
+            type: text
+          tipo:
+            label: Tipo
+            type: text
+          codice:
+            label: Codice
+            type: text
+          posizione:
+            label: Posizione
+            type: text
+            help: inizio (prima della risposta) o fine (dopo)
+          ordine:
+            label: Ordine
+            type: number
+  dati:
+    width: 1/3
+    fields:
+      corpo:
+        label: Parte del corpo
+        type: checkboxes
+        columns: 2
+        options:
+          type: query
+          query: page.diariVoci("corpo")
+        help: Per i filtri dell'archivio. Proposte all'arrivo del diario, da controllare
+      luogo:
+        label: Luogo
+        type: checkboxes
+        columns: 2
+        options:
+          type: query
+          query: page.diariVoci("luogo")
+      strumento:
+        label: Strumento
+        type: checkboxes
+        columns: 2
+        options:
+          type: query
+          query: page.diariVoci("strumento")
+      proposte:
+        type: hidden
+      proposte_info:
+        label: Da dove vengono le proposte
+        type: info
+        theme: none
+        text: "{{ page.proposteTesto }}"
+      frase_card:
+        label: Frase per la card
+        type: textarea
+        size: small
+        buttons: false
+        maxlength: 200
+        help: Facoltativa. Se è vuota, la card usa l'inizio del racconto, tagliato a circa 160 caratteri
+      profilo:
+        label: Profilo
+        type: select
+        disabled: true
+        options:
+          type: query
+          query: page.parent.find('racconta').children
+          value: "{{ item.slug }}"
+          text: "{{ item.title }}"
+      numero:
+        type: hidden
+      inviato:
+        label: Inviato il
+        type: date
+        disabled: true
+        display: DD.MM.YYYY
+      pubblicato:
+        label: Pubblicato
+        type: date
+        disabled: true
+        display: MM.YYYY
+        help: Il mese della prima pubblicazione (sul sito compare solo il mese)
+      versione:
+        label: Versione del racconto
+        type: text
+        disabled: true
+        help: L'ultima modifica del racconto quando il diario è stato inviato

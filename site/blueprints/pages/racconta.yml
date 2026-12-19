@@ -1,0 +1,217 @@
+title: Racconta
+# La compilazione dei Diaries (/diaries/racconta): i testi dell'interfaccia e i 4 racconti, uno per
+# profilo. Il link da mandare a tutti è questo; con ?profilo=genitore il benvenuto ha già scelto il profilo.
+# Vedi docs/diaries.md, «Compilazione»
+icon: edit
+options:
+  changeSlug: false
+  changeStatus: false
+  changeTemplate: false
+  delete: false
+  duplicate: false
+tabs:
+  racconti:
+    label: Racconti
+    icon: book
+    sections:
+      racconti_aiuto:
+        label: Come funziona
+        type: info
+        text: Un racconto per profilo. Nel racconto puoi correggere frasi e domande; i **codici** degli spazi non vanno cambiati dopo l'inizio della raccolta.
+      racconti:
+        type: pages
+        headline: Racconti
+        status: listed
+        template: racconto
+        create: false
+        layout: cards
+      generale:
+        type: fields
+        fields:
+          apertura:
+            label: Titolo del foglio
+            type: text
+            placeholder: Caro diario,
+            width: 1/2
+  benvenuto:
+    label: Benvenuto
+    icon: home
+    fields:
+      benvenuto_etichetta:
+        label: Etichetta
+        type: text
+        width: 1/3
+      benvenuto_titolo:
+        label: Titolo
+        type: text
+        width: 2/3
+      benvenuto_testo:
+        label: Testo
+        type: textarea
+        size: small
+        buttons: false
+      benvenuto_domanda:
+        label: Domanda sul profilo
+        type: text
+      benvenuto_bottone:
+        label: Bottone
+        type: text
+        width: 1/2
+      benvenuto_anonimo:
+        label: Frase sull'anonimato
+        type: textarea
+        size: small
+        buttons:
+          - link
+        help: Il link alla pagina dell'informativa si scrive con il bottone «link»
+      benvenuto_esplora:
+        label: Frase verso il resto del sito
+        type: text
+        width: 1/2
+      benvenuto_esplora_link:
+        label: Testo del link
+        type: text
+        width: 1/2
+  istruzioni:
+    label: Istruzioni
+    icon: info
+    fields:
+      istruzione_profilo:
+        label: 1 · Profilo
+        type: text
+      istruzione_illustrazioni:
+        label: 2 · Illustrazioni
+        type: text
+        help: Non compare se non ci sono illustrazioni attive
+      istruzione_domande:
+        label: 3 · Domande
+        type: text
+      istruzione_invio:
+        label: 4 · Invio
+        type: text
+      istruzioni_bottone:
+        label: Bottone per chiudere
+        type: text
+        width: 1/2
+      istruzioni_chiudi:
+        label: Suggerimento per chiudere
+        type: text
+        width: 1/2
+      istruzioni_rivedi:
+        label: Link per riaprirle
+        type: text
+        width: 1/2
+      istruzioni_mobile:
+        label: Link per riaprirle su mobile
+        type: text
+        width: 1/2
+  diario:
+    label: Diario
+    icon: page
+    fields:
+      profilo_etichetta:
+        label: Etichetta del profilo
+        type: text
+        width: 1/3
+      illustrazioni_etichetta:
+        label: Etichetta delle illustrazioni
+        type: text
+        width: 1/3
+      illustrazioni_mobile:
+        label: Bottone delle illustrazioni su mobile
+        type: text
+        width: 1/3
+      illustrazioni_testo:
+        label: Istruzione delle illustrazioni (desktop)
+        type: text
+      illustrazioni_testo_mobile:
+        label: Istruzione delle illustrazioni (mobile)
+        type: text
+      gruppo_persone:
+        label: Gruppo Persone
+        type: text
+        width: 1/3
+      gruppo_luoghi:
+        label: Gruppo Luoghi
+        type: text
+        width: 1/3
+      gruppo_corpo:
+        label: Gruppo Parti del corpo
+        type: text
+        width: 1/3
+      inserisci_avviso:
+        label: Avviso «tocca e inserisci»
+        type: text
+        help: Compare dopo il nome dell'illustrazione scelta
+        width: 2/3
+      inserisci_annulla:
+        label: Annulla
+        type: text
+        width: 1/3
+      inserisci_massimo:
+        label: Avviso quando uno spazio ha già 3 illustrazioni
+        type: text
+      scrivi_fatto:
+        label: Bottone sopra la tastiera (mobile)
+        type: text
+        width: 1/3
+      invio_bottone:
+        label: Bottone d'invio
+        type: text
+        width: 1/3
+      invio_frase:
+        label: Frase sotto il bottone d'invio
+        type: textarea
+        size: small
+        buttons:
+          - link
+  invio:
+    label: Invio
+    icon: check
+    fields:
+      mancanti_etichetta:
+        label: Popup · etichetta
+        type: text
+        width: 1/3
+      mancanti_titolo:
+        label: Popup · titolo
+        type: text
+        width: 2/3
+      mancanti_testo:
+        label: Popup · testo
+        type: textarea
+        size: small
+        buttons: false
+        help: "{vuoti} e {totale} diventano i numeri degli spazi vuoti e di tutti gli spazi"
+      mancanti_invia:
+        label: Popup · bottone per inviare
+        type: text
+        width: 1/2
+      mancanti_torna:
+        label: Popup · link per tornare
+        type: text
+        width: 1/2
+      mancanti_privacy:
+        label: Popup · frase privacy
+        type: textarea
+        size: small
+        buttons:
+          - link
+      conferma_titolo:
+        label: Conferma · titolo
+        type: text
+      conferma_testo:
+        label: Conferma · testo
+        type: textarea
+        size: small
+        buttons: false
+      conferma_bottone:
+        label: Conferma · bottone
+        type: text
+        width: 1/2
+      errore:
+        label: Messaggio se il diario non si salva
+        type: textarea
+        size: small
+        buttons: false
+        help: Raro (per esempio un problema del server). Le risposte restano nella pagina e si può riprovare
