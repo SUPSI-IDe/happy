@@ -187,6 +187,8 @@
 	--spazio-sezione: var(--spazio-8);
 	/* Tra una sezione e una sua sottosezione (Perché Happy? → Vuoi partecipare?) */
 	--spazio-sottosezione: var(--spazio-6);
+	/* Tra due sottosezioni (Come partecipare → A chi ci rivolgiamo) */
+	--spazio-sottosezione-staccata: var(--spazio-8);
 
 	/* Altezza della navbar (components.css): il pulsante o la voce più alta, il padding e la linea.
 	   Serve alle ancore (base.css) e alle sezioni alte uno schermo */
@@ -236,5 +238,6 @@
 		--gutter: var(--spazio-5);
 		--spazio-sezione: var(--spazio-9);
 		--spazio-sottosezione: var(--spazio-7);
+		--spazio-sottosezione-staccata: var(--spazio-9);
 	}
 }
