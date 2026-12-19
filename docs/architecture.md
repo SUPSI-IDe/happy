@@ -71,7 +71,7 @@ Il modulo dei diari è una pagina a sé, fuori dal one-pager, in sviluppo: strut
 
 ## Struttura di ogni pagina
 
-Nel `<head>` lo snippet `layout` mette il titolo della scheda (prima la pagina, poi "HAPPY"; sulla home il nome esteso), la descrizione e l'anteprima del link (Open Graph, da Sito → Condivisione; i profili usano la loro introduzione) e la favicon (il musicista col violino su verde: `favicon.ico` nella radice, anche per i browser che la cercano lì, e in `assets/images/` i PNG `favicon-16x16`, `favicon-32x32`, `apple-touch-icon` (180 px, iPhone) e `icon-192` (Android)).
+Nel `<head>` lo snippet `layout` mette il titolo della scheda (prima la pagina, poi "HAPPY"; sulla home il nome esteso), la descrizione e l'anteprima del link (Open Graph, da Sito → Condivisione; i profili usano la loro introduzione) e la favicon (la nota musicale verde: `favicon.ico` nella radice, anche per i browser che la cercano lì, e in `assets/images/` i PNG `favicon-16x16`, `favicon-32x32`, `apple-touch-icon` (180 px, iPhone) e `icon-192` (Android)).
 
 Lo snippet `layout` mette in ogni pagina: il link "Vai al contenuto" (per la tastiera), la `Navbar` e `<main id="contenuto">` con il contenuto della pagina (un solo `h1`). Poi il `Footer`. I template lo usano con `snippet('layout', slots: true)` e scrivono solo il contenuto. Con `'main' => '…'` il `<main>` riceve delle classi: le pagine dei profili lo colorano così (`su-colore fondo-<colore>`), e la `Navbar` prende lo stesso colore dal campo `colore` della pagina (verde salvia se non c'è).
 

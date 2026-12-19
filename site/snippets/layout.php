@@ -7,8 +7,8 @@
  * Solo per i Diaries: 'css' e 'js' aggiungono i loro file (diari.css, diari.js), 'colore' colora la
  * navbar con il colore di un profilo, 'footer' => false toglie il piè di pagina (la compilazione ha la
  * barra d'invio fissa in basso).
- * Nel <head>: titolo della scheda, descrizione e anteprima del link (Sito → Condivisione), favicon (il
- * musicista col violino su verde: favicon.ico nella radice, PNG da 16, 32, 180 e 192 px in assets/images).
+ * Nel <head>: titolo della scheda, descrizione e anteprima del link (Sito → Condivisione), favicon (la
+ * nota musicale verde: favicon.ico nella radice, PNG da 16, 32, 180 e 192 px in assets/images).
  */
 // Prima ciò che distingue la pagina: con molte schede aperte si legge quello, e lo screen reader lo dice per primo
 $titolo = isset($titoloPagina) ? $titoloPagina . ' – ' . $site->title() : ($page->isHomePage() ? $site->title() . ' – ' . $site->nome_esteso() : $page->title() . ' – ' . $site->title());
