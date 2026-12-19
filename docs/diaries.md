@@ -271,7 +271,10 @@ site/plugins/diari/src/salva.php      controlli, anti-spam e salvataggio del dia
 site/plugins/diari/src/esporta.php    export CSV
 site/config/diari-parole.php          vocabolario: forme, sinonimi, modi di dire, strumenti
 assets/js/diari.js                    compilazione: spazi, profili, invio, istruzioni
-assets/js/diari-illustrazioni.js      trascinamento e «tocca e inserisci»
+assets/js/diari-illustrazioni.js      trascinamento, «tocca e inserisci», pannello mobile
+assets/js/diari-istruzioni.js         D02: posizione e comparsa dei fumetti
+site/snippets/diari/pannello.php      M02, pannello dal basso
+site/snippets/diari/istruzioni.php    D02
 assets/css/diari.css                  caricato solo nelle pagine dei Diaries
 ```
 
@@ -288,7 +291,7 @@ Un passo = un ramo e una pull request, verificato prima del successivo. Consegna
 **Domenica 20**
 - [x] **4. Illustrazioni** (`claude/diaries-illustrazioni`). Slot dal Panel, trascinamento, «tocca e inserisci», massimo 3, rimozione, controlli sul server. *Verifica:* D05–D07; solo tastiera; slot spenti, gruppo vuoto, nessuna illustrazione.
 - [x] **5. Mobile** (`claude/diaries-mobile`). Pannello dal basso con schede, barra scura, tastiera. *Verifica:* M01–M05 su un telefono vero.
-- [ ] **6. Istruzioni e rifiniture** (`claude/diaries-istruzioni`). D02, «Rivedi le istruzioni», `prefers-reduced-motion`, icone SVG. *Verifica:* D02 con e senza illustrazioni.
+- [x] **6. Istruzioni e rifiniture** (`claude/diaries-istruzioni`). D02, «Rivedi le istruzioni», `prefers-reduced-motion`, icone SVG. *Verifica:* D02 con e senza illustrazioni.
 
 **Lunedì 21**
 - [ ] **7. Pubblicazione e proposte dei filtri** (`claude/diaries-pubblicazione`). Stati, mese, frase per la card, campi a spunta, proposte da illustrazioni e parole con la frase d'origine, diario leggibile nel Panel. *Verifica:* diari di prova con «spalle», «dita», «piano», «alle spalle», «dare una mano».

@@ -152,6 +152,7 @@
 	border: 0;
 	background: none;
 	color: var(--colore-profilo-scuro);
+	font-size: var(--diario-nota);
 	font-weight: var(--peso-grassetto);
 	text-decoration: underline;
 	cursor: pointer;
@@ -921,6 +922,167 @@ html:not(.js) .benvenuto {
 	background-color: var(--color-diario-fondo);
 }
 
+/* D02 · Istruzioni: fumetti numerati sopra il diario. La posizione (--x, --y) e la punta della freccia
+   (--punta) le calcola diari-istruzioni.js; data-lato dice da che parte sta il bersaglio */
+.istruzioni {
+	inset: 0;
+	inline-size: 100%;
+	max-inline-size: none;
+	block-size: 100%;
+	max-block-size: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+
+.istruzioni::backdrop {
+	background-color: var(--velo-istruzioni);
+}
+
+.istruzioni-elenco {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.istruzione {
+	--x: 0;
+	--y: 0;
+	--punta: 50%;
+	position: fixed;
+	inset-block-start: var(--y);
+	inset-inline-start: var(--x);
+	inline-size: min(16.375rem, calc(100vw - 2 * var(--spazio-2)));
+	padding: var(--spazio-3) var(--spazio-4) var(--spazio-3) 1.125rem;
+	border-radius: var(--spazio-3);
+	background-color: var(--color-sfondo);
+	box-shadow: var(--ombra-fumetto);
+	color: var(--color-testo);
+	font-size: 0.9375rem;
+	font-weight: var(--peso-medio);
+	line-height: 1.4;
+	opacity: 0;
+}
+
+.istruzione.is-visibile {
+	opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.istruzione {
+		translate: 0 var(--spazio-1);
+		transition: opacity 0.25s ease-out, translate 0.25s ease-out;
+	}
+
+	.istruzione.is-visibile {
+		translate: 0 0;
+	}
+}
+
+.istruzione-numero {
+	position: absolute;
+	inset-block-start: calc(-1 * var(--spazio-3));
+	inset-inline-start: calc(-1 * var(--spazio-3));
+	display: grid;
+	place-items: center;
+	inline-size: var(--spazio-5);
+	block-size: var(--spazio-5);
+	border-radius: 50%;
+	background-color: var(--colore-profilo-scuro);
+	color: var(--color-bianco);
+	font-size: var(--diario-nota);
+	font-weight: var(--peso-grassetto);
+}
+
+/* Su mobile i fumetti 2 e 4 stanno affiancati, sopra «Illustrazioni» e «Condividi» */
+@media (max-width: 63.99rem) {
+	.istruzione[data-istruzione='illustrazioni'],
+	.istruzione[data-istruzione='invio'] {
+		inline-size: calc(50vw - 1.75rem);
+	}
+}
+
+/* La freccia del fumetto, verso il bersaglio */
+.istruzione::before {
+	content: '';
+	position: absolute;
+	background-color: var(--color-sfondo);
+}
+
+.istruzione[data-lato='destra']::before {
+	inset-block-start: calc(var(--punta) - var(--spazio-2));
+	inset-inline-start: calc(-1 * var(--spazio-2) + var(--linea-sottile));
+	inline-size: var(--spazio-2);
+	block-size: var(--spazio-4);
+	clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+
+.istruzione[data-lato='sotto']::before,
+.istruzione[data-lato='sopra']::before {
+	inset-inline-start: calc(var(--punta) - var(--spazio-2));
+	inline-size: var(--spazio-4);
+	block-size: var(--spazio-2);
+}
+
+.istruzione[data-lato='sotto']::before {
+	inset-block-start: calc(-1 * var(--spazio-2) + var(--linea-sottile));
+	clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}
+
+.istruzione[data-lato='sopra']::before {
+	inset-block-end: calc(-1 * var(--spazio-2) + var(--linea-sottile));
+	clip-path: polygon(0 0, 50% 100%, 100% 0);
+}
+
+.istruzioni-fine {
+	--y: auto;
+	position: fixed;
+	inset-block-start: var(--y);
+	inset-inline: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--spazio-2);
+}
+
+.istruzioni-nota {
+	color: var(--color-bianco);
+	font-size: var(--diario-nota);
+	font-weight: var(--peso-grassetto);
+	text-shadow: 0 0 var(--spazio-2) var(--color-carbone);
+}
+
+.istruzioni-bottone {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--spazio-3);
+	padding: var(--spazio-4) 1.625rem;
+	border: var(--focus-spessore) solid var(--color-bianco);
+	border-radius: var(--raggio-pieno);
+	background-color: var(--colore-profilo-scuro);
+	box-shadow: var(--ombra-avviso);
+	color: var(--color-bianco);
+	font-family: var(--font-testo);
+	font-size: 1.1875rem;
+	font-weight: var(--peso-grassetto);
+	cursor: pointer;
+}
+
+.istruzioni-bottone::after {
+	content: '';
+	inline-size: 1.125rem;
+	block-size: 1.125rem;
+	background-color: currentColor;
+	mask: url('../images/icona-chiudi.svg') center / contain no-repeat;
+}
+
+.istruzioni-bottone:focus-visible {
+	outline: var(--focus-spessore) solid var(--color-carbone);
+	outline-offset: var(--linea-sottile);
+}
+
 /* Desktop (D03): colonna a sinistra con profilo e illustrazioni, il foglio a destra, la barra d'invio
    fissa in basso accanto alla colonna */
 @media (min-width: 64rem) {
@@ -1007,6 +1169,13 @@ html:not(.js) .benvenuto {
 
 	.js .diario-apri-pannello {
 		display: none;
+	}
+
+	/* «Ho capito, iniziamo» in basso a destra, sopra la barra */
+	.istruzioni-fine {
+		inset-block: auto var(--spazio-4);
+		inset-inline: auto var(--spazio-4);
+		align-items: flex-end;
 	}
 
 	.js .diario-invio-bottoni:has(.diario-apri-pannello) > * {

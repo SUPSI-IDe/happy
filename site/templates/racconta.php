@@ -10,7 +10,7 @@
 $colore = $attivo?->colore()->value() ?? 'verde-salvia';
 snippet('layout', [
 	'css'    => ['assets/css/diari.css'],
-	'js'     => ['assets/js/diari.js', 'assets/js/diari-illustrazioni.js'],
+	'js'     => ['assets/js/diari.js', 'assets/js/diari-illustrazioni.js', 'assets/js/diari-istruzioni.js'],
 	'colore' => $colore,
 	'footer' => false,
 	'main'   => 'diario-pagina colore-' . $colore,
@@ -79,6 +79,8 @@ snippet('layout', [
 			<p class="diario-nota"><?= $page->invio_frase()->kirbytextinline() ?></p>
 		</div>
 	</div>
+
+	<?php snippet('diari/istruzioni', ['illustrazioni' => $gruppi !== []]) ?>
 
 	<?php /* M02 · Illustrazioni su mobile: pannello dal basso con le schede */ ?>
 	<?php snippet('diari/pannello', ['gruppi' => $gruppi]) ?>
