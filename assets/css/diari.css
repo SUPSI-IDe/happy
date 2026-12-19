@@ -1,4 +1,4 @@
-/* Diaries: la compilazione (template racconta, snippet diari/*). Si carica solo sulle pagine dei Diaries.
+/* Diaries: compilazione, archivio, diario pubblicato e sezione della home. Si carica solo dove servono.
    Figma «Stories - v8 · sviluppo»: D01–D10 desktop, M01–M05 mobile, S1 per gli spazi.
    Solo token di tokens.css. Vedi docs/diaries.md, «Compilazione» */
 
@@ -1650,4 +1650,65 @@ html:not(.js) .benvenuto {
 	font-size: var(--text-titolo-3);
 	font-weight: var(--peso-grassetto);
 	line-height: var(--interlinea-titoli);
+}
+
+/* ==========================================================================
+   H01, H02 · Sezione Diaries della home (snippet sezioni/sezione-diaries)
+   ========================================================================== */
+
+.diari-home-illustrazione {
+	inline-size: 100%;
+	max-inline-size: 32.5rem;
+	block-size: auto;
+	margin-block-start: var(--spazio-6);
+}
+
+.diari-home-racconta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--spazio-3) var(--spazio-4);
+	margin-block-start: var(--spazio-6);
+}
+
+.diari-home-nota {
+	color: var(--color-diario-nota);
+	font-size: var(--diario-nota);
+	font-weight: var(--peso-medio);
+}
+
+/* Le ultime 3 card: fila centrata, anche con 1 o 2 */
+.diari-home-card {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: var(--spazio-5);
+	margin-block-start: var(--spazio-7);
+	padding: 0;
+	list-style: none;
+}
+
+.diari-home-card > li {
+	display: flex;
+	flex: 1 1 14rem;
+	max-inline-size: 19.375rem;
+}
+
+.diari-home-tutti {
+	display: flex;
+	justify-content: center;
+	max-inline-size: none;
+	margin-block-start: var(--spazio-6);
+}
+
+/* H01 · Nessun diario pubblicato: una riga su fondo beige */
+.diari-home-vuoto {
+	max-inline-size: none;
+	margin-block-start: var(--spazio-7);
+	padding: var(--spazio-5);
+	border-radius: var(--spazio-3);
+	background-color: var(--color-diario-barra);
+	font-family: var(--font-diario);
+	font-size: var(--text-corpo);
+	text-align: center;
 }

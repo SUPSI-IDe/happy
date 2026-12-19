@@ -148,6 +148,8 @@
 	text-decoration: none;
 }
 
+/* La voce della pagina in cui si è (i Diaries): sottolineata come al passaggio del mouse */
+.navbar-voce[aria-current='page'],
 .navbar-voce:hover {
 	text-decoration: underline;
 	text-decoration-thickness: var(--sottolineatura-bottone-hover);

@@ -1,0 +1,31 @@
+Title: Diaries
+
+----
+
+Mostra: true
+
+----
+
+Voce_menu: Diaries
+
+----
+
+Testo:
+
+I Diaries raccolgono le storie di chi suona e di chi sta accanto ai musicisti: i momenti in cui suonare è diventato faticoso o ha fatto male, e il modo in cui ognuno ha trovato la sua strada per stare meglio. Ogni storia si scrive completando un racconto, con parole e illustrazioni.
+
+Leggili e, se vuoi, aggiungi la tua.
+
+----
+
+Racconta_nota: anonimo · circa 10 minuti
+
+----
+
+Tutti_testo: Leggi tutti i diari
+
+----
+
+Illustrazione:
+
+- diario.svg

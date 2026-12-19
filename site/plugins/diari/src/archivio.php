@@ -185,7 +185,7 @@ function diariAnteprima(Page $diario): string
 		return $testo;
 	}
 	$corto = mb_substr($testo, 0, 160);
-	return rtrim(mb_substr($corto, 0, mb_strrpos($corto, ' ') ?: 160), ' ,;:') . '…';
+	return rtrim(mb_substr($corto, 0, mb_strrpos($corto, ' ') ?: 160), ' ,;:.…') . '…';
 }
 
 /**

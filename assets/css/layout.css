@@ -139,3 +139,48 @@ main > .sezione:last-child {
 		object-position: left bottom;
 	}
 }
+
+/* PR01, AC01 · Pagine di servizio (template servizio): una colonna di testo centrata */
+.servizio {
+	max-inline-size: var(--colonna-testo);
+	padding-block: var(--spazio-7) var(--spazio-9);
+}
+
+@media (min-width: 46rem) {
+	.servizio {
+		margin-inline: auto;
+	}
+}
+
+.servizio-titolo {
+	font-family: var(--font-titoli);
+	font-size: var(--text-titolo-1);
+	font-weight: var(--peso-grassetto);
+	line-height: var(--interlinea-titoli);
+}
+
+.servizio-data {
+	margin-block-start: var(--spazio-2);
+	font-size: var(--text-nota);
+}
+
+.servizio-intro {
+	margin-block-start: var(--spazio-5);
+}
+
+.servizio-testo h2 {
+	margin-block: var(--spazio-6) var(--spazio-3);
+	font-family: var(--font-testo);
+	font-size: var(--text-titolo-3);
+	font-weight: var(--peso-grassetto);
+	line-height: var(--interlinea-titolo-3);
+}
+
+.servizio-testo > * + * {
+	margin-block-start: var(--spazio-4);
+}
+
+.servizio-testo ul,
+.servizio-testo ol {
+	padding-inline-start: var(--spazio-5);
+}

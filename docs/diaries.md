@@ -129,13 +129,13 @@ I campi della proposta del 17 novembre *blocco*, *lunghezza*, *accetta elementi*
 
 Sopra i campi, il **diario leggibile** (il racconto con le risposte al loro posto) e, accanto a ogni spunta proposta, **la frase da cui viene**. Il diario leggibile si genera al momento dai campi, quindi segue le correzioni.
 
-### Sezione Diaries della home (`sezioni/diaries`)
+### Sezione Diaries della home (`sezione-diaries.yml`, snippet `sezioni/sezione-diaries`)
 
-Titolo, voce di menu, testo, bottone «Racconta la tua storia» con la nota («anonimo · circa 10 minuti»), riga senza diari, «Leggi tutti i diari», illustrazione del diario. **H01** se non c'è nessun diario pubblicato (al posto delle card una riga, niente «Leggi tutti i diari»), **H02** con gli ultimi 3 pubblicati (1 o 2: fila centrata). La voce di menu porta all'archivio, non a un'ancora.
+Titolo, voce di menu, testo, bottone «Racconta la tua storia» con la nota («anonimo · circa 10 minuti»), riga senza diari, «Leggi tutti i diari», illustrazione del diario. **H01** se non c'è nessun diario pubblicato (al posto delle card una riga, niente «Leggi tutti i diari»), **H02** con gli ultimi 3 pubblicati (1 o 2: fila centrata). La voce di menu porta all'archivio, non a un'ancora, ed è sottolineata nelle pagine dei Diaries. Se la pagina Diaries è in bozza, sezione e voce di menu non compaiono (e la home non carica `diari.css`). Il contenuto della sezione è in `content/home/_drafts/diaries`: arriva in bozza, si pubblica dal Panel (Home › Sezioni) e si sposta nell'ordine voluto.
 
 ### Pagina di servizio (`servizio.yml`)
 
-Titolo, data di aggiornamento, sezioni (titolo e testo), con testi segnaposto. Due pagine: **Informativa sulla privacy** (PR01, testo di Cinzia) e **Dichiarazione di accessibilità** (AC01, testo nostro: solo ciò che è verificato, meglio «parzialmente conforme» di una conformità non controllata). Fuori dalla nav; link nel piè di pagina. L'informativa è linkata anche da benvenuto, barra d'invio e popup.
+Titolo, data di aggiornamento, sezioni (titolo e testo), con testi segnaposto. Due pagine: **Informativa sulla privacy** (PR01, testo di Cinzia) e **Dichiarazione di accessibilità** (AC01, testo nostro: solo ciò che è verificato, meglio «parzialmente conforme» di una conformità non controllata). Fuori dalla nav; link nel piè di pagina (Sito › Piè di pagina: alle voci «Informativa privacy» e «Accessibilità» va aggiunto il link alla pagina, quando è pubblicata). L'informativa è linkata anche da benvenuto, barra d'invio e popup.
 
 ## Compilazione
 
@@ -269,7 +269,7 @@ site/snippets/diari/benvenuto.php     D01
 site/snippets/diari/conferma.php      D10
 site/snippets/diari/illustrazioni.php colonna / pannello dal basso
 site/snippets/diari/card.php          card di home e archivio
-site/snippets/sezioni/diaries.php     sezione della home
+site/snippets/sezioni/sezione-diaries.php  sezione della home (H01, H02)
 site/plugins/diari/index.php          hook di pubblicazione, metodi delle pagine, rotta dell'export
 site/plugins/diari/src/salva.php      controlli, anti-spam e salvataggio del diario
 site/plugins/diari/src/esporta.php    export CSV
@@ -303,7 +303,7 @@ Un passo = un ramo e una pull request, verificato prima del successivo. Consegna
 **Lunedì 21**
 - [x] **7. Pubblicazione e proposte dei filtri** (`claude/diaries-pubblicazione`). Stati, mese, frase per la card, campi a spunta, proposte da illustrazioni e parole con la frase d'origine, diario leggibile nel Panel. *Verifica:* diari di prova con «spalle», «dita», «piano», «alle spalle», «dare una mano».
 - [x] **8. Archivio e diario pubblicato** (`claude/diaries-archivio`). A01 con filtri, conteggi, ricerca e «Mostra altri»; A02 con precedente e successivo. *Verifica:* A01, A02; filtri con 0, 2 e 3 diari per voce.
-- [ ] **9. Home, menu e pagine di servizio** (`claude/diaries-home`). H01/H02, voce «Diaries», PR01, AC01, link nel piè di pagina. *Verifica:* H01, H02, PR01, AC01; Diaries in bozza → nessuna traccia sul sito.
+- [x] **9. Home, menu e pagine di servizio** (`claude/diaries-home`). H01/H02, voce «Diaries», PR01, AC01, link nel piè di pagina. *Verifica:* H01, H02, PR01, AC01; Diaries in bozza → nessuna traccia sul sito.
 - [ ] **10. Controllo finale e messa online.** `npm run check`, axe, Lighthouse, VoiceOver, zoom 200 %; test locale dei 4 profili; checklist di deploy (sotto).
 
 **Martedì 22**

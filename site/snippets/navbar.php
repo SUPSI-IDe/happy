@@ -14,6 +14,11 @@
 $home = $site->homePage();
 $fondo = $colore ?? $page->colore()->or('verde-salvia')->value();
 $voci = $home->children()->listed()->visibili()->prepend($home)->filter(fn ($voce) => $voce->voce_menu()->isNotEmpty());
+// La sezione Diaries porta all'archivio (non a un'ancora) e c'è solo se l'archivio è pubblicato;
+// nelle pagine dei Diaries è la voce corrente (sottolineata)
+$archivio = $site->find('diaries');
+$voci = $voci->filter(fn ($voce) => $voce->intendedTemplate()->name() !== 'sezione-diaries' || $archivio !== null);
+$nelleDiaries = $archivio !== null && ($page->is($archivio) || $page->isDescendantOf($archivio));
 ?>
 <header class="navbar su-colore fondo-<?= esc($fondo, 'attr') ?>" data-navbar>
 	<div class="contenitore navbar-riga">
@@ -28,7 +33,11 @@ $voci = $home->children()->listed()->visibili()->prepend($home)->filter(fn ($voc
 			<ul>
 				<?php foreach ($voci as $voce): ?>
 					<li>
-						<a class="navbar-voce" href="<?= $site->url() ?>/#<?= $voce->slug() ?>"><?= $voce->voce_menu()->esc() ?></a>
+						<?php if ($voce->intendedTemplate()->name() === 'sezione-diaries'): ?>
+							<a class="navbar-voce" href="<?= $archivio->url() ?>" <?= $nelleDiaries ? 'aria-current="page"' : '' ?>><?= $voce->voce_menu()->esc() ?></a>
+						<?php else: ?>
+							<a class="navbar-voce" href="<?= $site->url() ?>/#<?= $voce->slug() ?>"><?= $voce->voce_menu()->esc() ?></a>
+						<?php endif ?>
 					</li>
 				<?php endforeach ?>
 			</ul>
