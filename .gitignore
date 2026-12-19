@@ -19,4 +19,5 @@ node_modules/
 /content/**/*.mp4
 
 # Diaries: i diari compilati sono dati delle persone e la repository è pubblica
-/content/diari-ricevuti/_drafts/
+/content/diaries/_drafts/
+/content/diaries/d-*/

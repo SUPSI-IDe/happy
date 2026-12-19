@@ -4,9 +4,9 @@
 
 - **Kirby 5:** CMS in PHP, senza database. I contenuti sono file di testo in `content/`; i tipi di contenuto sono blueprint YAML in `site/blueprints/`; le pagine si costruiscono con template e snippet PHP. Dettagli, pannello e ruoli in `docs/kirby.md`.
 - **CSS vanilla con custom properties:** nessun framework; tutti i valori grafici vengono dai design token.
-- **JavaScript:** solo dove serve (il menu su mobile, il tasto play del video, il carosello delle fasi, le tendine della Ricerca e del Team), sempre come miglioramento: senza, il sito funziona. Unica eccezione, i Diaries: senza JavaScript gli spazi restano campi di testo e il diario si invia, ma illustrazioni e motivi richiedono JavaScript.
+- **JavaScript:** solo dove serve (il menu su mobile, il tasto play del video, il carosello delle fasi, le tendine della Ricerca e del Team), sempre come miglioramento: senza, il sito funziona. Unica eccezione, i Diaries: senza JavaScript gli spazi restano campi di testo e il diario si invia, ma le illustrazioni richiedono JavaScript.
 - **Video:** sul server del sito, non su una piattaforma esterna (niente cookie né script di terzi): MP4 (H.264) compresso, con i sottotitoli in un file `.vtt`. Kirby non conosce i `.vtt`: li registra il plugin `site/plugins/sottotitoli`. Un video troppo pesante per il caricamento dal pannello si carica con FileZilla nella cartella della pagina e poi si sceglie nel pannello. I video non vanno in git (`.gitignore`).
-- **Form:** link a moduli esterni (Qualtrics della SUPSI); il link del bottone "Partecipa" sta in Sito → Generale. Unica eccezione, i Diaries: un form interno al sito. I diari inviati diventano bozze in `content/diari-ricevuti/_drafts/` (escluso da Git) e i CSV si generano al momento, solo per chi è collegato al pannello (vedi "Diaries" sotto).
+- **Form:** link a moduli esterni (Qualtrics della SUPSI); il link del bottone "Partecipa" sta in Sito → Generale. Unica eccezione, i Diaries: un form interno al sito. I diari inviati diventano bozze dentro `content/diaries/` (esclusi da Git, anche dopo la pubblicazione) e il CSV si genera al momento, solo per chi è collegato al pannello (vedi "Diaries" sotto).
 - **Hosting:** SUPSI, `happy.supsi.ch` (da confermare: PHP 8.2 o più recente).
 
 ## Struttura delle cartelle
@@ -63,10 +63,11 @@ Le sezioni non hanno un indirizzo proprio: una regola in `site/config/config.php
 
 Il modulo dei diari è una pagina a sé, fuori dal one-pager, in sviluppo: struttura, file e percorso in `docs/diaries.md`. I principi già fissati:
 
-- Una pagina Diaries (benvenuto e scelta del profilo) con un racconto per profilo, ognuno con il suo indirizzo (`/diaries/insegnanti`).
+- `/diaries` è l'archivio dei diari pubblicati, `/diaries/racconta` la compilazione (un racconto per profilo, tutti nella stessa pagina), `/diaries/d-xxxxxx` un diario pubblicato.
+- La pagina Diaries fa da interruttore: in bozza, niente sezione in home, niente voce di menu, niente pagine.
 - `diari.css` si carica solo nelle pagine dei Diaries.
-- Le barre delle illustrazioni e dei motivi sono indipendenti: si spengono dal pannello o si tolgono dal codice senza rompere il resto. Il nucleo `diari.js` non conosce le barre.
-- I diari inviati sono bozze in `content/diari-ricevuti/_drafts/`, mai su Git. Il dataset CSV non si salva: lo genera il server al momento.
+- Le illustrazioni sono slot fissi accesi e spenti dal pannello: senza slot attivi la loro sezione sparisce senza rompere il resto.
+- I diari inviati sono bozze in `content/diaries/_drafts/`, mai su Git (nemmeno pubblicati: `content/diaries/d-*`). Il CSV non si salva: lo genera il server al momento.
 
 ## Struttura di ogni pagina
 
