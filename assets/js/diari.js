@@ -25,6 +25,27 @@ if (diario) {
 
 	const pulisci = (testo) => testo.replace(/\s+/g, ' ').trim();
 
+	// L'etichetta nera sopra lo spazio che si sta scrivendo: un solo elemento nella pagina, messo sopra
+	// l'inizio dello spazio e spostato a sinistra quanto basta per restare dentro lo schermo
+	const etichetta = document.createElement('div');
+	etichetta.className = 'spazio-etichetta';
+	etichetta.setAttribute('aria-hidden', 'true');
+	etichetta.hidden = true;
+	document.body.append(etichetta);
+	let spazioAttivo = null;
+	const posizionaEtichetta = () => {
+		if (!spazioAttivo) return;
+		const riga = spazioAttivo.getClientRects()[0];
+		if (!riga) return;
+		const margine = 8;
+		const larghezza = document.documentElement.clientWidth;
+		etichetta.style.maxInlineSize = `${larghezza - 2 * margine}px`;
+		const sinistra = Math.max(margine, Math.min(riga.left, larghezza - etichetta.offsetWidth - margine));
+		etichetta.style.left = `${sinistra + window.scrollX}px`;
+		etichetta.style.top = `${riga.top + window.scrollY + 4 - etichetta.offsetHeight}px`;
+	};
+	window.addEventListener('resize', posizionaEtichetta);
+
 	diario.querySelectorAll('.spazio').forEach((spazio) => {
 		const testo = spazio.querySelector('[data-testo]');
 		const campo = spazio.querySelector('textarea');
@@ -47,9 +68,22 @@ if (diario) {
 			campo.value = valore;
 		};
 
-		testo.addEventListener('focus', () => (prima = testo.textContent));
-		testo.addEventListener('blur', salva);
-		testo.addEventListener('input', () => (campo.value = testo.textContent));
+		testo.addEventListener('focus', () => {
+			prima = testo.textContent;
+			spazioAttivo = spazio;
+			etichetta.textContent = spazio.dataset.etichetta;
+			etichetta.hidden = false;
+			posizionaEtichetta();
+		});
+		testo.addEventListener('blur', () => {
+			salva();
+			spazioAttivo = null;
+			etichetta.hidden = true;
+		});
+		testo.addEventListener('input', () => {
+			campo.value = testo.textContent;
+			posizionaEtichetta();
+		});
 		testo.addEventListener('keydown', (evento) => {
 			if (evento.key === 'Enter') {
 				evento.preventDefault();
