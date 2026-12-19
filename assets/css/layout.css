@@ -28,6 +28,20 @@ main > .sezione:last-child {
 	padding-block: var(--spazio-sezione);
 }
 
+/* Desktop: ogni sezione della home è alta almeno uno schermo sotto la navbar, con il contenuto al
+   centro, anche le sottosezioni (Come partecipare, A chi ci rivolgiamo): così nessuna sta attaccata a
+   quella dopo. Se il contenuto è più alto, la sezione cresce; mezzo spazio sopra e mezzo sotto fanno
+   tra due sezioni lunghe lo stesso spazio di sempre. Contatti resta com'è: con il piè di pagina è
+   l'ultima schermata */
+@media (min-width: 64rem) {
+	main > .sezione:not(:last-child) {
+		display: grid;
+		align-content: center;
+		min-block-size: calc(100svh - var(--navbar-altezza));
+		padding-block: calc(var(--spazio-sezione) / 2);
+	}
+}
+
 /* Container: il margine di pagina ai lati, a ogni larghezza dello schermo */
 .contenitore {
 	margin-inline: var(--margine-pagina);

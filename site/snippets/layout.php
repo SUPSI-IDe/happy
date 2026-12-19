@@ -7,8 +7,8 @@
  * Solo per i Diaries: 'css' e 'js' aggiungono i loro file (diari.css, diari.js), 'colore' colora la
  * navbar con il colore di un profilo, 'footer' => false toglie il piè di pagina (la compilazione ha la
  * barra d'invio fissa in basso).
- * Nel <head>: titolo della scheda, descrizione e anteprima del link (Sito → Condivisione), favicon (la H
- * del logo su verde salvia: assets/images/favicon.svg, apple-touch-icon.png e favicon.ico nella radice).
+ * Nel <head>: titolo della scheda, descrizione e anteprima del link (Sito → Condivisione), favicon (il
+ * musicista col violino su verde: favicon.ico nella radice, PNG da 16, 32, 180 e 192 px in assets/images).
  */
 // Prima ciò che distingue la pagina: con molte schede aperte si legge quello, e lo screen reader lo dice per primo
 $titolo = isset($titoloPagina) ? $titoloPagina . ' – ' . $site->title() : ($page->isHomePage() ? $site->title() . ' – ' . $site->nome_esteso() : $page->title() . ' – ' . $site->title());
@@ -40,8 +40,10 @@ $condivisione = $site->condivisione_immagine()->toFile();
 		<meta property="og:image:alt" content="<?= $condivisione->alt()->esc() ?>">
 		<meta name="twitter:card" content="summary_large_image">
 	<?php endif ?>
-	<link rel="icon" href="<?= url('favicon.ico') ?>" sizes="32x32">
-	<link rel="icon" href="<?= url('assets/images/favicon.svg') ?>" type="image/svg+xml">
+	<link rel="icon" href="<?= url('favicon.ico') ?>" sizes="any">
+	<link rel="icon" href="<?= url('assets/images/favicon-32x32.png') ?>" type="image/png" sizes="32x32">
+	<link rel="icon" href="<?= url('assets/images/favicon-16x16.png') ?>" type="image/png" sizes="16x16">
+	<link rel="icon" href="<?= url('assets/images/icon-192.png') ?>" type="image/png" sizes="192x192">
 	<link rel="apple-touch-icon" href="<?= url('assets/images/apple-touch-icon.png') ?>">
 	<script>document.documentElement.classList.add('js');</script>
 	<link rel="preload" href="<?= url('assets/fonts/urbanist.woff2') ?>" as="font" type="font/woff2" crossorigin>
