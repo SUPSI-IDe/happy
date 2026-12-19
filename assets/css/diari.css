@@ -1,0 +1,465 @@
+/* Diaries: la compilazione (template racconta, snippet diari/*). Si carica solo sulle pagine dei Diaries.
+   Figma «Stories - v8 · sviluppo»: D01–D10 desktop, M01–M05 mobile, S1 per gli spazi.
+   Solo token di tokens.css. Vedi docs/diaries.md, «Compilazione» */
+
+/* Il colore del profilo: lo sceglie una classe .colore-… (sul <main>, su ogni racconto e su ogni scelta del
+   benvenuto); diari.js la cambia quando si cambia profilo */
+.colore-verde-salvia {
+	--colore-profilo: var(--color-verde-salvia);
+	--colore-profilo-scuro: var(--color-verde-salvia-scuro);
+}
+
+.colore-rosa-insegnanti {
+	--colore-profilo: var(--color-rosa-insegnanti);
+	--colore-profilo-scuro: var(--color-rosa-insegnanti-scuro);
+}
+
+.colore-arancione-famiglie {
+	--colore-profilo: var(--color-arancione-famiglie);
+	--colore-profilo-scuro: var(--color-arancione-famiglie-scuro);
+}
+
+.colore-blu-professionisti {
+	--colore-profilo: var(--color-blu-professionisti);
+	--colore-profilo-scuro: var(--color-blu-professionisti-scuro);
+}
+
+.diario-pagina {
+	--color-focus: var(--colore-profilo-scuro);
+	min-block-size: calc(100dvh - var(--navbar-altezza));
+	background-color: var(--color-diario-fondo);
+}
+
+/* Etichette in maiuscoletto della colonna e del benvenuto (PROFILO, ILLUSTRAZIONI, HAPPY · DIARIES) */
+.diario-etichetta {
+	display: block;
+	font-size: var(--diario-etichetta);
+	font-weight: var(--peso-grassetto);
+	letter-spacing: var(--spaziatura-etichetta);
+	text-transform: uppercase;
+}
+
+/* I bottoni pieni dei Diaries prendono il colore del profilo */
+.diario-bottone {
+	background-color: var(--colore-profilo-scuro);
+}
+
+/* Layout. Mobile (M01): sotto la navbar una barra con profilo e «Istruzioni», poi il foglio a tutta
+   larghezza; in basso la barra d'invio fissa */
+
+.diario {
+	padding-block-end: var(--diario-barra);
+}
+
+.diario-colonna {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	justify-content: space-between;
+	gap: var(--spazio-2) var(--spazio-4);
+	padding: var(--spazio-3) var(--margine-pagina);
+	background-color: var(--color-diario-colonna);
+}
+
+.diario-profilo {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--spazio-2) var(--spazio-3);
+}
+
+.diario-profilo .diario-etichetta {
+	flex-basis: 100%;
+}
+
+.diario-profilo .diario-tendina {
+	flex: none;
+}
+
+/* La tendina del profilo: corsivo, colore scuro del profilo, sottolineata dal colore del profilo */
+.diario-tendina {
+	position: relative;
+	display: inline-flex;
+}
+
+.diario-tendina select {
+	appearance: none;
+	/* Larga quanto il nome del profilo, come in Figma */
+	field-sizing: content;
+	padding: 0 var(--spazio-5) var(--spazio-1) 0;
+	border: 0;
+	border-block-end: var(--focus-spessore) solid var(--colore-profilo);
+	border-radius: 0;
+	background: none;
+	color: var(--colore-profilo-scuro);
+	font-family: var(--font-titoli);
+	font-size: var(--text-titolo-3);
+	font-style: italic;
+	font-weight: var(--peso-grassetto);
+	text-transform: lowercase;
+	cursor: pointer;
+}
+
+.diario-tendina::after {
+	content: '';
+	position: absolute;
+	inset-block-start: 50%;
+	inset-inline-end: 0;
+	inline-size: var(--spazio-4);
+	block-size: var(--spazio-4);
+	background-color: var(--colore-profilo-scuro);
+	mask: url('../images/icona-freccia-giu.svg') center / contain no-repeat;
+	transform: translateY(-60%);
+	pointer-events: none;
+}
+
+.diario-cambia {
+	padding: var(--spazio-1) var(--spazio-3);
+	border: var(--bordo-contorno) solid currentColor;
+	border-radius: var(--raggio-pieno);
+	background: none;
+	font-weight: var(--peso-grassetto);
+	cursor: pointer;
+}
+
+.js .diario-cambia {
+	display: none;
+}
+
+.diario-link {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--colore-profilo-scuro);
+	font-weight: var(--peso-grassetto);
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.diario-link-desktop {
+	display: none;
+}
+
+/* Il foglio */
+
+.foglio {
+	background-color: var(--color-sfondo);
+}
+
+.foglio-titolo {
+	padding: var(--spazio-6) var(--diario-margine) var(--spazio-4);
+	border-block-end: var(--linea-sottile) solid var(--color-diario-riga);
+	font-family: var(--font-titoli);
+	font-size: var(--diario-titolo);
+	font-weight: var(--peso-grassetto);
+	line-height: var(--interlinea-titoli);
+}
+
+/* Il testo del racconto: una riga del foglio per ogni riga di testo. La linea sta sul fondo di ogni riga
+   (in Figma a 50px dalla cima della riga di 60px: il testo parte un sesto di riga più in basso) */
+.racconto {
+	padding: calc(var(--diario-riga) / 6) var(--diario-margine) var(--diario-riga);
+	background-image: repeating-linear-gradient(
+		to bottom,
+		transparent 0 calc(var(--diario-riga) - var(--linea-sottile)),
+		var(--color-diario-riga) 0 var(--diario-riga)
+	);
+	font-family: var(--font-diario);
+	font-size: var(--diario-testo);
+	line-height: var(--diario-riga);
+	overflow-wrap: break-word;
+}
+
+.racconto-paragrafo {
+	/* Un paragrafo nuovo («A capo») comincia sulla riga dopo, senza spazio in più: restano sulle righe */
+	margin: 0;
+}
+
+/* Gli spazi (S1). Un solo elemento inline: va a capo come il resto del testo, e sfondo, bordo e
+   pennellata si ripetono su ogni riga (box-decoration-break: clone) */
+
+.spazio {
+	position: relative;
+}
+
+.spazio-testo {
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+	border-radius: var(--spazio-1);
+	font-weight: var(--peso-grassetto);
+	cursor: text;
+}
+
+/* Domanda: il testo della domanda nel colore del profilo, con la pennellata sotto ogni riga */
+.spazio-testo:empty::before {
+	content: attr(data-domanda);
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+	padding-block-end: calc(var(--diario-riga) / 12);
+	background: linear-gradient(var(--colore-profilo) 0 0) left bottom / 100% calc(var(--diario-riga) / 10) no-repeat;
+	color: var(--colore-profilo);
+	mask:
+		linear-gradient(var(--color-carbone) 0 0) left top / 100% calc(100% - var(--diario-riga) / 10) no-repeat,
+		url('../images/pennellata-domanda.svg') left bottom / 100% calc(var(--diario-riga) / 10) no-repeat;
+}
+
+/* Hover: un fondo leggero su tutte le righe della domanda, niente ingrandimenti */
+.spazio-testo:hover {
+	background-color: var(--color-diario-fondo);
+}
+
+/* Scrittura (D04): bordo del colore del profilo e, sopra, la domanda come etichetta scura */
+.spazio-testo:focus {
+	padding-inline: var(--spazio-1);
+	outline: var(--bordo-contorno) solid var(--colore-profilo-scuro);
+	outline-offset: 0;
+	background-color: var(--color-sfondo);
+}
+
+.spazio-testo:focus:empty::before {
+	content: '\200b';
+	background: none;
+	mask: none;
+}
+
+.spazio:has(.spazio-testo:focus)::after {
+	content: attr(data-etichetta);
+	position: absolute;
+	inset-block-end: calc(100% - var(--spazio-1));
+	inset-inline-start: 0;
+	z-index: 1;
+	padding: var(--spazio-1) var(--spazio-2);
+	border-radius: var(--spazio-1);
+	background-color: var(--color-carbone);
+	color: var(--color-bianco);
+	font-family: var(--font-testo);
+	font-size: var(--diario-nota);
+	font-weight: var(--peso-medio);
+	line-height: var(--interlinea-titolo-3);
+	white-space: nowrap;
+	pointer-events: none;
+}
+
+/* Risposta: nera, grassetto, senza sottolineatura */
+.spazio-testo:not(:empty) {
+	color: var(--color-testo);
+}
+
+/* Senza JavaScript: gli spazi sono campi di testo. Con JavaScript i campi restano nascosti, aggiornati da
+   diari.js, così il modulo si invia nello stesso modo */
+.js .spazio-campo {
+	display: none;
+}
+
+html:not(.js) .spazio-testo,
+html:not(.js) .spazio-elementi {
+	display: none;
+}
+
+.spazio-campo textarea {
+	display: block;
+	inline-size: 100%;
+	margin-block: var(--spazio-2);
+	padding: var(--spazio-2);
+	border: var(--bordo-contorno) solid var(--colore-profilo-scuro);
+	border-radius: var(--spazio-1);
+	font-family: var(--font-testo);
+	font-size: var(--text-corpo);
+	line-height: var(--interlinea-testo);
+}
+
+.spazio-campo textarea::placeholder {
+	color: var(--colore-profilo-scuro);
+}
+
+/* Barra d'invio, fissa in basso */
+
+.diario-invio {
+	position: fixed;
+	inset-inline: 0;
+	inset-block-end: 0;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--spazio-2);
+	padding: var(--spazio-3) var(--margine-pagina);
+	background-color: var(--color-diario-barra);
+	box-shadow: var(--ombra-barra);
+	text-align: center;
+}
+
+.diario-nota {
+	max-inline-size: var(--colonna-testo);
+	color: var(--color-diario-nota);
+	font-size: var(--diario-nota);
+	font-weight: var(--peso-medio);
+}
+
+.diario-nota a,
+.benvenuto-nota a {
+	/* Link nel testo piccolo: stesso colore e dimensione del testo, sottolineati (come in Figma) */
+	color: inherit;
+	font-size: inherit;
+	font-weight: inherit;
+}
+
+/* D01 · Benvenuto */
+
+.benvenuto {
+	margin: auto;
+	inline-size: min(var(--diario-benvenuto), 100% - 2 * var(--margine-pagina));
+	max-block-size: calc(100dvh - 2 * var(--spazio-4));
+	padding: var(--spazio-6) var(--spazio-5);
+	border: var(--focus-spessore) solid var(--colore-profilo);
+	border-radius: var(--spazio-4);
+	background-color: var(--color-sfondo);
+	color: var(--color-testo);
+}
+
+.benvenuto::backdrop {
+	background-color: var(--velo-finestra);
+}
+
+/* Senza JavaScript il benvenuto sta sopra il foglio, come un riquadro */
+html:not(.js) .benvenuto {
+	position: static;
+	display: block;
+	margin: var(--spazio-5) auto;
+}
+
+.benvenuto-form {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--spazio-4);
+}
+
+.benvenuto-titolo {
+	margin-block-start: calc(-1 * var(--spazio-3));
+	font-family: var(--font-titoli);
+	font-size: var(--text-titolo-2);
+	font-weight: var(--peso-grassetto);
+	line-height: var(--interlinea-titoli);
+}
+
+.benvenuto-scelte {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--spazio-3);
+	padding: 0;
+	border: 0;
+}
+
+.benvenuto-scelte legend {
+	margin-block-end: var(--spazio-3);
+	padding: 0;
+	font-weight: var(--peso-grassetto);
+}
+
+/* Le scelte del profilo: pillole con il bordo del colore del profilo; quella scelta è piena, con la spunta */
+.scelta {
+	position: relative;
+	display: inline-flex;
+}
+
+.scelta input {
+	position: absolute;
+	opacity: 0;
+	inset: 0;
+	cursor: pointer;
+}
+
+.scelta span {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--spazio-2);
+	padding: var(--spazio-2) var(--spazio-4);
+	border: var(--bordo-contorno) solid var(--colore-profilo);
+	border-radius: var(--raggio-pieno);
+	color: var(--colore-profilo-scuro);
+	font-weight: var(--peso-grassetto);
+}
+
+.scelta input:checked + span {
+	border-color: var(--colore-profilo-scuro);
+	background-color: var(--colore-profilo-scuro);
+	color: var(--color-bianco);
+}
+
+.scelta input:checked + span::before {
+	content: '';
+	inline-size: var(--spazio-4);
+	block-size: var(--spazio-4);
+	background-color: currentColor;
+	mask: url('../images/icona-spunta.svg') center / contain no-repeat;
+}
+
+.scelta input:focus-visible + span {
+	outline: var(--focus-spessore) solid var(--colore-profilo-scuro);
+	outline-offset: var(--focus-distanza);
+}
+
+.benvenuto-nota {
+	font-size: var(--text-nota);
+}
+
+/* Desktop (D03): colonna a sinistra con profilo e illustrazioni, il foglio a destra, la barra d'invio
+   fissa in basso accanto alla colonna */
+@media (min-width: 64rem) {
+	.diario {
+		display: grid;
+		grid-template-columns: var(--diario-colonna) minmax(0, 1fr);
+		align-items: start;
+	}
+
+	.diario-colonna {
+		position: sticky;
+		inset-block-start: var(--navbar-altezza);
+		flex-direction: column;
+		flex-wrap: nowrap;
+		align-items: flex-start;
+		justify-content: flex-start;
+		gap: var(--spazio-3);
+		block-size: calc(100dvh - var(--navbar-altezza));
+		padding: var(--spazio-5) var(--spazio-6);
+		overflow-y: auto;
+	}
+
+	.diario-profilo {
+		gap: var(--spazio-2);
+	}
+
+	.diario-colonna > * {
+		max-inline-size: 100%;
+	}
+
+	.diario-link-desktop {
+		display: inline;
+	}
+
+	.diario-link-mobile {
+		display: none;
+	}
+
+	.foglio {
+		inline-size: min(58.5rem, 100% - 2 * var(--spazio-8));
+		margin: var(--spazio-6) auto;
+		border-radius: var(--diario-raggio);
+		box-shadow: var(--ombra-foglio);
+	}
+
+	.foglio-titolo {
+		padding-block: var(--spazio-7) var(--spazio-5);
+	}
+
+	.diario-invio {
+		inset-inline-start: var(--diario-colonna);
+		justify-content: center;
+		min-block-size: var(--diario-barra);
+	}
+
+	.benvenuto {
+		padding: var(--spazio-7);
+	}
+}
