@@ -170,6 +170,12 @@
 	overflow-wrap: break-word;
 }
 
+/* Il foglio è largo quanto il design: qui la misura massima dei paragrafi del sito non vale */
+.foglio-titolo,
+.racconto-paragrafo {
+	max-inline-size: none;
+}
+
 .racconto-paragrafo {
 	/* Un paragrafo nuovo («A capo») comincia sulla riga dopo, senza spazio in più: restano sulle righe */
 	margin: 0;
@@ -304,9 +310,10 @@ html:not(.js) .spazio-elementi {
 	font-weight: inherit;
 }
 
-/* D01 · Benvenuto */
+/* D01 · Benvenuto e D09 · Spazi vuoti: finestre con il bordo del colore del profilo */
 
-.benvenuto {
+.benvenuto,
+.finestra {
 	margin: auto;
 	inline-size: min(var(--diario-benvenuto), 100% - 2 * var(--margine-pagina));
 	max-block-size: calc(100dvh - 2 * var(--spazio-4));
@@ -317,7 +324,8 @@ html:not(.js) .spazio-elementi {
 	color: var(--color-testo);
 }
 
-.benvenuto::backdrop {
+.benvenuto::backdrop,
+.finestra::backdrop {
 	background-color: var(--velo-finestra);
 }
 
@@ -402,6 +410,92 @@ html:not(.js) .benvenuto {
 
 .benvenuto-nota {
 	font-size: var(--text-nota);
+}
+
+/* D09 · Spazi vuoti */
+.finestra {
+	--diario-benvenuto: 31.25rem;
+}
+
+.finestra > * + * {
+	margin-block-start: var(--spazio-4);
+}
+
+.finestra-titolo {
+	margin-block-start: var(--spazio-1);
+	font-family: var(--font-titoli);
+	font-size: var(--text-titolo-2);
+	font-weight: var(--peso-grassetto);
+	line-height: var(--interlinea-titoli);
+}
+
+.finestra-azioni {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--spazio-4) var(--spazio-5);
+}
+
+.finestra-link {
+	padding: 0;
+	border: 0;
+	background: none;
+	font-weight: var(--peso-grassetto);
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+/* Il messaggio se il diario non si salva, sopra il bottone d'invio */
+.diario-errore {
+	max-inline-size: var(--colonna-testo);
+	padding: var(--spazio-2) var(--spazio-4);
+	border-inline-start: var(--focus-spessore) solid var(--colore-profilo-scuro);
+	background-color: var(--color-sfondo);
+	font-weight: var(--peso-grassetto);
+	text-align: start;
+}
+
+/* D10 · Diario inviato: il ringraziamento e il diario in sola lettura */
+.conferma {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--spazio-5);
+	inline-size: min(58.5rem, 100% - 2 * var(--margine-pagina));
+	margin-inline: auto;
+	padding-block: var(--spazio-7) var(--spazio-8);
+}
+
+.conferma-titolo {
+	font-family: var(--font-titoli);
+	font-size: var(--text-titolo-1);
+	font-weight: var(--peso-grassetto);
+	line-height: var(--interlinea-titoli);
+}
+
+.conferma-testo {
+	max-inline-size: var(--colonna-testo);
+	margin-block-start: calc(-1 * var(--spazio-3));
+}
+
+.conferma .foglio--letto {
+	inline-size: 100%;
+	margin: 0;
+	border-radius: var(--diario-raggio);
+	box-shadow: var(--ombra-foglio);
+}
+
+.spazio--letto strong {
+	font-weight: var(--peso-grassetto);
+}
+
+/* Le illustrazioni in un diario: alte quanto la riga, all'inizio dello spazio */
+.spazio-illustrazione {
+	display: inline-block;
+	block-size: var(--diario-riga);
+	inline-size: auto;
+	max-inline-size: none;
+	vertical-align: bottom;
 }
 
 /* Desktop (D03): colonna a sinistra con profilo e illustrazioni, il foglio a destra, la barra d'invio

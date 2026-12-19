@@ -14,6 +14,8 @@ node_modules/
 /site/logs/
 /site/sessions/
 /site/config/.license
+# Diaries: il segreto che firma i moduli (anti-spam), creato da solo sul server
+/site/config/.diari-segreto
 
 # Video: troppo pesanti per la storia di git. Stanno sul server (content/), l'originale nella cartella del progetto
 /content/**/*.mp4

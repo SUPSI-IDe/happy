@@ -1,10 +1,13 @@
 <?php
 /**
  * Diaries (vedi docs/diaries.md): i profili, gli slot delle illustrazioni e i metodi che usano i template
- * e il pannello. Il salvataggio, l'export e le proposte dei filtri si aggiungono nei passi successivi.
+ * e il pannello. L'invio è in src/salva.php, l'export CSV in src/esporta.php.
  */
 
 use Kirby\Cms\Page;
+
+require_once __DIR__ . '/src/salva.php';
+require_once __DIR__ . '/src/esporta.php';
 
 /**
  * La pagina Diaries (l'archivio), anche quando è in bozza.
@@ -15,6 +18,12 @@ function diari(): ?Page
 }
 
 Kirby::plugin('happy/diari', [
+	'routes' => [
+		[
+			'pattern' => 'diaries/esporta.csv',
+			'action'  => fn () => diariEsporta(),
+		],
+	],
 	'hooks' => [
 		// Alla prima pubblicazione il diario si segna il mese: sul sito compare quello, e l'archivio
 		// ordina per questa data. Se torna in bozza e poi si ripubblica, la data resta la prima

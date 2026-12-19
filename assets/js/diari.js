@@ -4,6 +4,8 @@
 // - La tendina del profilo cambia subito racconto e colore; le risposte degli altri profili restano nella
 //   pagina (in memoria: niente cookie né archiviazione del browser). Si invia solo il profilo attivo.
 // - Il benvenuto (D01) è una finestra che si chiude solo con «Inizia il tuo diario».
+// - Invio (D09, D10): se ci sono spazi vuoti prima si chiede; poi il diario parte con fetch e al suo posto
+//   compare la conferma. Se non si salva, compare il messaggio e le risposte restano dove sono.
 // - Se si esce con un diario iniziato e non inviato, il browser chiede conferma.
 
 const diario = document.querySelector('[data-diario]');
@@ -107,8 +109,71 @@ if (diario) {
 		benvenuto.showModal();
 	}
 
+	// Invio: si manda solo il racconto attivo. Se ci sono spazi vuoti prima si chiede (D09).
+	// Il diario parte con fetch: se il salvataggio non riesce, la pagina (e gli altri profili) resta com'è
+	const mancanti = document.querySelector('[data-mancanti]');
+	const errore = diario.querySelector('[data-errore]');
+	const erroreRete = errore?.dataset.rete ?? '';
+	let daInviare = null;
+
+	const mostraErrore = (messaggio) => {
+		if (!errore) return;
+		errore.textContent = messaggio;
+		errore.hidden = false;
+	};
+
+	const invia = async (modulo) => {
+		if (condividi) condividi.disabled = true;
+		diario.setAttribute('aria-busy', 'true');
+		try {
+			const risposta = await fetch(diario.dataset.invio, {
+				method: 'POST',
+				body: new FormData(modulo),
+				headers: { Accept: 'application/json' },
+			});
+			const dati = await risposta.json();
+			if (!dati.ok) throw new Error(dati.errore);
+			inviato = true;
+			main.innerHTML = dati.html;
+			scrollTo(0, 0);
+			main.querySelector('[data-conferma]')?.focus();
+		} catch (e) {
+			mostraErrore(e instanceof SyntaxError || e instanceof TypeError || !e.message ? erroreRete : e.message);
+		} finally {
+			if (condividi) condividi.disabled = false;
+			diario.removeAttribute('aria-busy');
+		}
+	};
+
+	racconti.forEach((modulo) =>
+		modulo.addEventListener('submit', (evento) => {
+			evento.preventDefault();
+			document.activeElement?.blur();
+			if (errore) errore.hidden = true;
+			const spazi = [...modulo.querySelectorAll('.spazio')];
+			const vuoti = spazi.filter((s) => s.querySelector('textarea').value.trim() === '' && !s.querySelector('[data-elementi] *'));
+			if (vuoti.length > 0 && mancanti) {
+				daInviare = modulo;
+				const testo = mancanti.querySelector('[data-mancanti-testo]');
+				testo.textContent = testo.dataset.modello.replace('{vuoti}', vuoti.length).replace('{totale}', spazi.length);
+				mancanti.showModal();
+				return;
+			}
+			invia(modulo);
+		}),
+	);
+
+	mancanti?.querySelector('[data-mancanti-invia]').addEventListener('click', () => {
+		mancanti.close();
+		if (daInviare) invia(daInviare);
+	});
+	mancanti?.querySelector('[data-mancanti-torna]').addEventListener('click', () => {
+		mancanti.close();
+		const primo = [...(daInviare?.querySelectorAll('.spazio') ?? [])].find((s) => s.querySelector('textarea').value.trim() === '');
+		primo?.querySelector('[data-testo]')?.focus();
+	});
+
 	// Avviso se si esce con un diario iniziato e non inviato (in qualunque profilo)
-	racconti.forEach((r) => r.addEventListener('submit', () => (inviato = true)));
 	addEventListener('beforeunload', (evento) => {
 		const iniziato = racconti.some((r) => [...r.querySelectorAll('textarea')].some((c) => c.value.trim() !== ''));
 		if (iniziato && !inviato) evento.preventDefault();

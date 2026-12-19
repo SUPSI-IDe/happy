@@ -169,7 +169,8 @@ Titolo, data di aggiornamento, sezioni (titolo e testo), con testi segnaposto. D
 
 - **Nessun minimo obbligatorio.** Se ci sono spazi vuoti, popup D09 con il conteggio del profilo attivo («Hai lasciato vuoti 7 spazi su 16»): «Condividi comunque» o «Torna al diario». Se è tutto compilato si invia subito.
 - **D10:** pagina di conferma con il diario in sola lettura (spazi vuoti come «—», illustrazioni al loro posto) e «Torna alla home».
-- **Se il salvataggio non riesce** (cartella non scrivibile o altro errore): messaggio chiaro, le risposte restano nella pagina, si può riprovare. L'errore finisce nel log di Kirby.
+- **Se il salvataggio non riesce** (cartella non scrivibile o altro errore): messaggio chiaro sopra il bottone, le risposte restano nella pagina, si può riprovare. Nel log di PHP finisce solo il tipo di errore, mai il testo del diario. Un diario del tutto vuoto non si salva («completa almeno uno spazio»).
+- **Con JavaScript** l'invio passa da `/diaries/racconta.json` (fetch): la conferma sostituisce il foglio senza ricaricare, e se qualcosa va storto la pagina resta com'è, anche negli altri profili. **Senza JavaScript** il modulo si invia normalmente a `/diaries/racconta` e torna con la conferma o con le risposte al loro posto e il messaggio.
 
 ## Dati
 
@@ -189,7 +190,8 @@ Elementi:
 
 - **La domanda è copiata nel diario:** i testi possono cambiare, un diario deve sempre dire a quale domanda rispondeva.
 - **Il server non si fida del browser:** ogni codice si confronta con gli slot attivi, ogni spazio con il racconto, massimo 3 elementi per spazio, lunghezze massime; la domanda si legge dal Panel, non dal modulo.
-- **Anti-spam senza cookie:** niente `csrf()` di Kirby (crea un cookie di sessione). Campo trappola nascosto, controllo del tempo (un invio troppo veloce viene scartato; l'ora di apertura è firmata dal server, così non si falsifica) e limiti di lunghezza. Lo spam che passa resta tra le bozze, mai pubblicato.
+- **Anti-spam senza cookie:** niente `csrf()` di Kirby (crea un cookie di sessione). Campo trappola nascosto (`sito`, deve restare vuoto), controllo del tempo (un «gettone» con l'ora di apertura firmata dal server: meno di 3 secondi o più di un giorno → scartato) e limiti di lunghezza. Chi viene scartato vede comunque «Grazie», così un robot non impara niente. Lo spam che passa resta tra le bozze, mai pubblicato.
+- **Il segreto della firma** è `site/config/.diari-segreto`: si crea da solo al primo invio, è fuori da Git e **non va caricato né cancellato** sul server (se sparisce se ne crea un altro: i moduli aperti in quel momento vanno solo rimandati).
 - Il diario non contiene IP. I log del server web (gestiti da SUPSI) registrano comunque gli IP delle visite: l'informativa deve dirlo.
 
 ### Filtri dell'archivio: proposte automatiche
@@ -209,8 +211,8 @@ Accanto a ogni proposta il Panel mostra la frase da cui viene. Il team toglie o 
 
 ### Export
 
-- `/diaries/esporta.csv`: generato al momento del download, **mai salvato**, solo per chi è collegato al Panel (gli altri ricevono un errore). Link nel Panel, nella pagina Diaries.
-- Una riga per dato: `diario · stato · inviato · profilo · versione · spazio · domanda · tipo · codice · nome · ordine · testo`. `tipo` è `testo`, `illustrazione`, `corpo`, `luogo` o `strumento` (le spunte finali); il P.S. è uno spazio come gli altri.
+- `/diaries/esporta.csv`: generato al momento del download, **mai salvato**, solo per chi è collegato al Panel come Admin o Redazione (gli altri vengono mandati al login). Link nel Panel, nella pagina Diaries, scheda Diari. Separatore `;` e BOM, così Excel lo apre con gli accenti giusti; un testo che inizia con `=`, `+`, `-` o `@` viene preceduto da `'` perché Excel non lo legga come formula.
+- Una riga per dato: `diario · stato · inviato · profilo · versione · spazio · domanda · tipo · codice · nome · ordine · testo`. `tipo` è `testo` o `illustrazione` (dal passo 7 anche `corpo`, `luogo`, `strumento`: le spunte finali); il P.S. è uno spazio come gli altri.
 - Contiene i testi così come sono salvati, cioè già filtrati (se il filtro di nomi e luoghi è attivo) e con le correzioni del team.
 - Niente link con chiave segreta per Excel: inoltrato per errore darebbe accesso a tutti i diari.
 
@@ -256,12 +258,17 @@ site/templates/diaries.php            archivio (A01)
 site/templates/racconta.php           compilazione (D01–D10)
 site/templates/diario.php             diario pubblicato (A02)
 site/templates/servizio.php           privacy e accessibilità
-site/controllers/racconta.php         riceve l'invio, controlla, salva, conferma o errore
-site/snippets/diari/foglio.php        il racconto: frasi e spazi (compilazione, conferma, A02)
+site/controllers/racconta.php         profilo attivo; senza JavaScript riceve l'invio: conferma o errore
+site/controllers/racconta.json.php    invio con JavaScript (+ templates/racconta.json.php)
+site/snippets/diari/racconto.php      il racconto: frasi e spazi (compilazione, conferma, A02)
+site/snippets/diari/benvenuto.php     D01
+site/snippets/diari/conferma.php      D10
 site/snippets/diari/illustrazioni.php colonna / pannello dal basso
 site/snippets/diari/card.php          card di home e archivio
 site/snippets/sezioni/diaries.php     sezione della home
-site/plugins/diari/index.php          salvataggio, proposte dei filtri, export, hook di pubblicazione, metodi delle pagine
+site/plugins/diari/index.php          hook di pubblicazione, metodi delle pagine, rotta dell'export
+site/plugins/diari/src/salva.php      controlli, anti-spam e salvataggio del diario
+site/plugins/diari/src/esporta.php    export CSV
 site/config/diari-parole.php          vocabolario: forme, sinonimi, modi di dire, strumenti
 assets/js/diari.js                    compilazione: spazi, profili, invio, istruzioni
 assets/js/diari-illustrazioni.js      trascinamento e «tocca e inserisci»
@@ -273,10 +280,10 @@ assets/css/diari.css                  caricato solo nelle pagine dei Diaries
 Un passo = un ramo e una pull request, verificato prima del successivo. Consegna: **martedì 22 dicembre**.
 
 **Sabato 19**
-- [ ] **0. Documentazione** (`claude/diaries-v8-documentazione`). Questo documento, `docs/ontology.md`, `docs/architecture.md`, `AGENTS.md`, `.gitignore`. *Verifica:* rilettura.
-- [ ] **1. Modello dati e contenuti** (`claude/diaries-modello`). Blueprint, i 4 racconti dal PDF, i 27 slot con segnaposto e i 10 disegni attivi, pagine di servizio con segnaposto, permessi della Redazione. *Verifica:* Panel in locale come amministratrice e come Redazione.
-- [ ] **2. Compilazione, solo testo** (`claude/diaries-compilazione`). Layout desktop e mobile, benvenuto, cambio profilo con le risposte tenute, spazi S1, `beforeunload`, versione senza JavaScript. *Verifica:* confronto con D01, D03, D04, D05, D08, M01, M05; solo tastiera.
-- [ ] **3. Invio, bozza ed export** (`claude/diaries-invio`). Controller, controlli, anti-spam, bozza, messaggio d'errore, D09, D10, export CSV. *Verifica:* un diario per profilo arriva nel Panel; `git status` pulito; cartella resa non scrivibile → messaggio; CSV in Excel.
+- [x] **0. Documentazione** (`claude/diaries-v8-documentazione`). Questo documento, `docs/ontology.md`, `docs/architecture.md`, `AGENTS.md`, `.gitignore`. *Verifica:* rilettura.
+- [x] **1. Modello dati e contenuti** (`claude/diaries-modello`). Blueprint, i 4 racconti dal PDF, i 27 slot con segnaposto e i 10 disegni attivi, pagine di servizio con segnaposto, permessi della Redazione. *Verifica:* Panel in locale come amministratrice e come Redazione.
+- [x] **2. Compilazione, solo testo** (`claude/diaries-compilazione`). Layout desktop e mobile, benvenuto, cambio profilo con le risposte tenute, spazi S1, `beforeunload`, versione senza JavaScript. *Verifica:* confronto con D01, D03, D04, D05, D08, M01, M05; solo tastiera.
+- [x] **3. Invio, bozza ed export** (`claude/diaries-invio`). Controller, controlli, anti-spam, bozza, messaggio d'errore, D09, D10, export CSV. *Verifica:* un diario per profilo arriva nel Panel; `git status` pulito; cartella resa non scrivibile → messaggio; CSV in Excel.
 
 **Domenica 20**
 - [ ] **4. Illustrazioni** (`claude/diaries-illustrazioni`). Slot dal Panel, trascinamento, «tocca e inserisci», massimo 3, rimozione, controlli sul server. *Verifica:* D05–D07; solo tastiera; slot spenti, gruppo vuoto, nessuna illustrazione.
@@ -298,7 +305,7 @@ Un passo = un ramo e una pull request, verificato prima del successivo. Consegna
 ### Checklist di messa online (SFTP su `web1.supsi.ch`)
 
 1. Scaricare dal server `content/` e `site/accounts/` (file nascosti visibili) come copia.
-2. Caricare `site/`, `assets/` e **solo le cartelle nuove** di `content/`: `diaries/` (in bozza), `home/N_diaries/`, `privacy/`, `accessibilita/`. Il resto di `content/` del server non si sovrascrive. Riordinare la sezione della home dal Panel.
+2. Caricare `site/` (senza `site/accounts/` e senza `site/config/.diari-segreto`), `assets/` e **solo le cartelle nuove** di `content/`: `_drafts/diaries/` (in bozza, senza eventuali `d-…` di prova), `home/N_diaries/`, `_drafts/privacy/`, `_drafts/accessibilita/`. Il resto di `content/` del server non si sovrascrive. Riordinare la sezione della home dal Panel.
 3. Permessi `777` ricorsivi sulle cartelle nuove; controllare `https://happy.supsi.ch/api/system`.
 4. Pubblicare la pagina Diaries solo per il test (o provarla collegati al Panel), fare **un invio di prova** in produzione.
 5. Verificare che arrivi **come bozza** nel Panel e che non sia raggiungibile dal sito.

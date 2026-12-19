@@ -1,5 +1,8 @@
 <?php
 
+// Ora svizzera per le date scritte dal sito (l'invio dei diari): il server potrebbe essere in UTC
+date_default_timezone_set('Europe/Zurich');
+
 return [
 	// Sito in italiano. Il pannello è in italiano.
 	'languages' => false,

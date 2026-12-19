@@ -18,6 +18,8 @@ tabs:
         type: info
         text: |
           Ogni diario inviato arriva qui come **bozza**. Leggilo, correggi se serve, poi cambia lo stato in **Pubblicato**: compare da solo nell'archivio, nella sua pagina e, se è tra gli ultimi 3, in home. Per toglierlo dal sito rimettilo in bozza.
+
+          [Scarica tutti i diari in CSV]({{ site.url }}/diaries/esporta.csv): si crea al momento, con i testi come sono ora.
       ricevuti:
         type: pages
         headline: Diari ricevuti
