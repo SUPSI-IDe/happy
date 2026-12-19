@@ -315,14 +315,18 @@ Un passo = un ramo e una pull request, verificato prima del successivo. Consegna
 ### Checklist di messa online (SFTP su `web1.supsi.ch`)
 
 1. Scaricare dal server `content/` e `site/accounts/` (file nascosti visibili) come copia.
-2. Caricare `site/` (senza `site/accounts/` e senza `site/config/.diari-segreto`), `assets/` e **solo le cartelle nuove** di `content/`: `_drafts/diaries/` (in bozza, senza eventuali `d-…` di prova), `home/N_diaries/`, `_drafts/privacy/`, `_drafts/accessibilita/`. Il resto di `content/` del server non si sovrascrive. Riordinare la sezione della home dal Panel.
-3. Permessi `777` ricorsivi sulle cartelle nuove; controllare `https://happy.supsi.ch/api/system`.
+2. Caricare `site/` (senza `site/accounts/` e senza `site/config/.diari-segreto`), `assets/` e **solo le cartelle nuove** di `content/`: `_drafts/diaries/` (in bozza, **senza** le cartelle `d-…` e `_drafts/` dei diari di prova locali), `home/_drafts/diaries/`, `_drafts/privacy/`, `_drafts/accessibilita/`. Il resto di `content/` del server non si sovrascrive (in particolare `content/home/` e `content/site.txt`: solo la sottocartella nuova). `kirby/` non cambia.
+3. Permessi `777` ricorsivi sulle cartelle nuove (e su `site/config/`, dove al primo invio nasce `.diari-segreto`); controllare `https://happy.supsi.ch/api/system`.
+3b. Nel Panel: Home › Sezioni › «Diaries» → Pubblicata, e spostarla nell'ordine voluto (prima di Contatti). Finché la pagina Diaries è in bozza non si vede comunque.
 4. Pubblicare la pagina Diaries solo per il test (o provarla collegati al Panel), fare **un invio di prova** in produzione.
 5. Verificare che arrivi **come bozza** nel Panel e che non sia raggiungibile dal sito.
 6. **Pubblicarlo** e verificare card in home, archivio (filtri e ricerca) e pagina del diario.
 7. **Scaricare l'export** e aprirlo.
 8. **Cancellare il diario di prova** e verificare che spariscano card, archivio e pagina.
 9. Rimettere Diaries in bozza finché l'informativa non ha il testo di Cinzia.
+10. Quando si pubblicano privacy e accessibilità: in Sito › Piè di pagina aggiungere il link alle due voci.
+
+Prove già fatte in locale (19 dicembre): invio con e senza JavaScript, bozza, proposte dei filtri, pubblicazione, archivio con filtri, ricerca e «Mostra altri», diario pubblicato con precedente/successivo, home H01 e H02, Diaries in bozza senza tracce, export CSV. Da fare: telefono vero, VoiceOver, CSV aperto in Excel.
 
 ## Decisioni aperte
 
