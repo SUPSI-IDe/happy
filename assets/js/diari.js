@@ -151,7 +151,7 @@ if (diario) {
 			document.activeElement?.blur();
 			if (errore) errore.hidden = true;
 			const spazi = [...modulo.querySelectorAll('.spazio')];
-			const vuoti = spazi.filter((s) => s.querySelector('textarea').value.trim() === '' && !s.querySelector('[data-elementi] *'));
+			const vuoti = spazi.filter((s) => s.querySelector('textarea').value.trim() === '' && !s.querySelector('[data-codice]'));
 			if (vuoti.length > 0 && mancanti) {
 				daInviare = modulo;
 				const testo = mancanti.querySelector('[data-mancanti-testo]');
@@ -183,7 +183,7 @@ if (diario) {
 	// Avviso se si esce con un diario iniziato e non inviato (in qualunque profilo)
 	addEventListener('beforeunload', (evento) => {
 		const iniziato = racconti.some(
-			(r) => [...r.querySelectorAll('textarea')].some((c) => c.value.trim() !== '') || r.querySelector('[data-elementi] *'),
+			(r) => [...r.querySelectorAll('textarea')].some((c) => c.value.trim() !== '') || r.querySelector('[data-codice]'),
 		);
 		if (iniziato && !inviato) evento.preventDefault();
 	});

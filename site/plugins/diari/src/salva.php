@@ -131,7 +131,8 @@ function diariSalva(Page $racconta, array $dati): array
 		$risposte[] = ['spazio' => $codice, 'domanda' => $domanda, 'testo' => diariPulisci($inviate[$codice] ?? '')];
 	}
 
-	// Illustrazioni: [{spazio, codice}], solo codici attivi, al massimo 3 per spazio, nell'ordine inviato
+	// Illustrazioni: [{spazio, codice, fine}], solo codici attivi, al massimo 3 per spazio, nell'ordine
+	// inviato; «fine» le mette dopo la risposta invece che prima
 	$attivi = diariCodiciAttivi($diaries);
 	$elementi = [];
 	$perSpazio = [];
@@ -143,7 +144,7 @@ function diariSalva(Page $racconta, array $dati): array
 			continue;
 		}
 		$perSpazio[$spazio] = ($perSpazio[$spazio] ?? 0) + 1;
-		$elementi[] = ['spazio' => $spazio, 'tipo' => 'illustrazione', 'codice' => $codice, 'ordine' => $perSpazio[$spazio]];
+		$elementi[] = ['spazio' => $spazio, 'tipo' => 'illustrazione', 'codice' => $codice, 'ordine' => $perSpazio[$spazio], 'posizione' => ($elemento['fine'] ?? false) === true ? 'fine' : 'inizio'];
 	}
 
 	// Un diario del tutto vuoto non serve a nessuno: si chiede di scrivere almeno qualcosa
@@ -201,16 +202,20 @@ function diariSalva(Page $racconta, array $dati): array
 }
 
 /**
- * Le risposte e le illustrazioni di un diario salvato, per spazio: codice => ['testo' => …, 'elementi' => [codice…]].
+ * Le risposte e le illustrazioni di un diario salvato, per spazio:
+ * codice => ['testo' => …, 'elementi' => [codici prima della risposta], 'fine' => [codici dopo]].
  */
 function diariContenuto(Page $diario): array
 {
 	$contenuto = [];
 	foreach ($diario->risposte()->toStructure() as $risposta) {
-		$contenuto[$risposta->spazio()->value()] = ['testo' => $risposta->testo()->value() ?? '', 'elementi' => []];
+		$contenuto[$risposta->spazio()->value()] = ['testo' => $risposta->testo()->value() ?? '', 'elementi' => [], 'fine' => []];
 	}
 	foreach ($diario->elementi()->toStructure() as $elemento) {
-		$contenuto[$elemento->spazio()->value()]['elementi'][] = $elemento->codice()->value();
+		$spazio = $elemento->spazio()->value();
+		$contenuto[$spazio] ??= ['testo' => '', 'elementi' => [], 'fine' => []];
+		$dove = $elemento->posizione()->value() === 'fine' ? 'fine' : 'elementi';
+		$contenuto[$spazio][$dove][] = $elemento->codice()->value();
 	}
 	return $contenuto;
 }

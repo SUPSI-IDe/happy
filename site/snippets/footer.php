@@ -10,9 +10,22 @@
  * e bold (classe .su-colore, vedi base.css).
  */
 $link = $site->piede_link()->toStructure();
-$fondo = $page->colore()->or('verde-salvia');
+// Il colore: quello passato dal layout (per esempio il profilo di un diario) o quello della pagina
+$fondo = ($colore ?? null) ?: $page->colore()->or('verde-salvia')->value();
+// Le pagine di servizio pubblicate (privacy, accessibilità) compaiono da sole, con il nome scelto nel
+// Panel («Nome nel piè di pagina»). Una voce di Sito › Piè di pagina senza indirizzo era un segnaposto:
+// sparisce appena c'è una pagina di servizio pubblicata
+$servizi = $site->children()->filter(fn ($p) => $p->intendedTemplate()->name() === 'servizio');
+$collegate = [];
+foreach ($link as $voce) {
+	if ($pagina = $voce->link()->toPage()) {
+		$collegate[] = $pagina->id();
+	}
+}
+$servizi = $servizi->filter(fn ($p) => in_array($p->id(), $collegate, true) === false);
+$link = $servizi->isEmpty() ? $link : $link->filter(fn ($voce) => $voce->link()->isNotEmpty());
 ?>
-<footer class="piede su-colore fondo-<?= $fondo->esc('attr') ?>">
+<footer class="piede su-colore fondo-<?= esc($fondo, 'attr') ?>">
 	<div class="contenitore griglia piede-griglia">
 		<div class="piede-marchio">
 			<p class="piede-nome">Happy</p>
@@ -20,7 +33,7 @@ $fondo = $page->colore()->or('verde-salvia');
 		</div>
 
 		<div class="piede-info">
-			<?php if ($link->isNotEmpty()): ?>
+			<?php if ($link->isNotEmpty() || $servizi->isNotEmpty()): ?>
 				<ul>
 					<?php foreach ($link as $voce): ?>
 						<li>
@@ -30,6 +43,9 @@ $fondo = $page->colore()->or('verde-salvia');
 								<?= $voce->testo()->esc() ?>
 							<?php endif ?>
 						</li>
+					<?php endforeach ?>
+					<?php foreach ($servizi as $servizio): ?>
+						<li><a href="<?= $servizio->url() ?>" <?= $page->is($servizio) ? 'aria-current="page"' : '' ?>><?= $servizio->voce_piede()->or($servizio->title())->esc() ?></a></li>
 					<?php endforeach ?>
 				</ul>
 			<?php endif ?>

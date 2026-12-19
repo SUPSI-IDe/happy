@@ -4,6 +4,25 @@ tabs:
     label: Pagine
     icon: page
     sections:
+      # I diari arrivati e non ancora letti, subito all'apertura del Panel (sono anche in Diaries › Diari)
+      diari_da_leggere:
+        type: pages
+        headline: Diari da leggere
+        parent: site.diariPagina
+        status: draft
+        template: diario
+        create: false
+        layout: table
+        sortBy: inviato desc
+        limit: 10
+        empty: Nessun diario da leggere
+        help: Aprilo, leggilo e correggi se serve, poi cambia lo stato in Pubblicato. Tutti i diari sono in Diaries › Diari
+        text: "{{ page.profilo_nome }}"
+        columns:
+          inviato:
+            label: Inviato
+            type: date
+            display: DD.MM.YYYY
       pagine:
         type: pages
         headline: Pagine

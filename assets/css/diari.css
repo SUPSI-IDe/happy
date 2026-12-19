@@ -484,7 +484,7 @@ html:not(.js) .benvenuto {
 	flex-direction: column;
 	align-items: flex-start;
 	gap: var(--spazio-5);
-	inline-size: min(58.5rem, 100% - 2 * var(--margine-pagina));
+	inline-size: min(75rem, 100% - 2 * var(--margine-pagina));
 	margin-inline: auto;
 	padding-block: var(--spazio-7) var(--spazio-8);
 }
@@ -518,12 +518,16 @@ html:not(.js) .benvenuto {
 	font-weight: var(--peso-grassetto);
 }
 
-/* Le illustrazioni in un diario: alte quanto la riga, all'inizio dello spazio */
+/* Le illustrazioni in un diario letto (D10, A02): alte due righe del foglio, così si vedono bene e le
+   righe restano allineate (la riga di testo diventa alta esattamente due righe). Il fondo bianco copre
+   la linea del foglio che le attraversa */
 .spazio-illustrazione {
 	display: inline-block;
-	block-size: var(--diario-riga);
+	block-size: calc(2 * var(--diario-riga) - var(--linea-sottile));
 	inline-size: auto;
 	max-inline-size: none;
+	margin-block-end: var(--linea-sottile);
+	background-color: var(--color-sfondo);
 	vertical-align: bottom;
 }
 
@@ -613,6 +617,15 @@ html:not(.js) .benvenuto {
 	margin-inline-end: var(--spazio-1);
 }
 
+/* Le illustrazioni messe alla fine della risposta */
+.spazio-elementi--fine:not(:empty) {
+	margin-inline: var(--spazio-1) 0;
+}
+
+.spazio-elementi--fine .spazio-illustrazione-inserita {
+	margin-inline: var(--spazio-1) 0;
+}
+
 .spazio-illustrazione-inserita {
 	position: relative;
 	display: inline-block;
@@ -656,13 +669,40 @@ html:not(.js) .benvenuto {
 	border-color: var(--colore-profilo);
 }
 
+/* ⇄ sposta l'illustrazione dall'altra parte della risposta (in basso a sinistra, come ✕ in alto a destra) */
+.spazio-sposta {
+	position: absolute;
+	inset-block-end: calc(-1 * var(--spazio-2));
+	inset-inline-start: calc(-1 * var(--spazio-2));
+	display: none;
+	inline-size: var(--spazio-5);
+	block-size: var(--spazio-5);
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background-color: var(--color-carbone);
+	color: var(--color-bianco);
+	font-family: var(--font-testo);
+	font-size: var(--diario-etichetta);
+	font-weight: var(--peso-grassetto);
+	line-height: var(--spazio-5);
+	cursor: pointer;
+}
+
+.spazio-sposta::before {
+	content: '⇄';
+}
+
 .spazio-illustrazione-inserita:hover .spazio-togli,
-.spazio-illustrazione-inserita:focus-within .spazio-togli {
+.spazio-illustrazione-inserita:focus-within .spazio-togli,
+.spazio-illustrazione-inserita:hover .spazio-sposta,
+.spazio-illustrazione-inserita:focus-within .spazio-sposta {
 	display: block;
 }
 
 @media (hover: none) {
-	.spazio-togli {
+	.spazio-togli,
+	.spazio-sposta {
 		display: block;
 	}
 }
@@ -1444,8 +1484,18 @@ html:not(.js) .benvenuto {
 	background-color: var(--color-sfondo);
 }
 
+/* Al passaggio del mouse, e sempre quando l'archivio è filtrato per profilo: il colore del profilo */
 .card-diario:hover {
-	border-color: var(--color-testo);
+	border-color: var(--colore-profilo);
+}
+
+.archivio-griglia--profilo .card-diario {
+	border-color: var(--colore-profilo);
+	box-shadow: inset 0 0 0 var(--linea-sottile) var(--colore-profilo);
+}
+
+.archivio-griglia--profilo .card-diario-illustrazioni {
+	background-color: color-mix(in srgb, var(--colore-profilo) 12%, var(--color-sfondo));
 }
 
 .card-diario:focus-within {
@@ -1548,7 +1598,8 @@ html:not(.js) .benvenuto {
 	display: flex;
 	flex-direction: column;
 	gap: var(--spazio-4);
-	inline-size: min(52.875rem, 100% - 2 * var(--margine-pagina));
+	/* Larga quasi quanto lo schermo: si legge con meno righe da scorrere */
+	inline-size: min(75rem, 100% - 2 * var(--margine-pagina));
 	margin-inline: auto;
 	padding-block: var(--spazio-6) var(--spazio-8);
 }
@@ -1594,12 +1645,9 @@ html:not(.js) .benvenuto {
 	margin-block-start: var(--spazio-5);
 }
 
-/* Figma: bottoni piccoli verdi in Urbanist, come i link della pagina */
+/* I bottoni restano quelli di tutto il sito (snippet bottone): solo un po' d'aria prima della freccia */
 .pubblicato-navigazione .bottone {
-	gap: var(--spazio-1);
-	color: var(--color-verde-salvia-scuro);
-	font-family: var(--font-testo);
-	font-size: var(--text-nota);
+	gap: var(--spazio-2);
 }
 
 .pubblicato-precedente {

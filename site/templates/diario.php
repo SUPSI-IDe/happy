@@ -10,7 +10,7 @@ $colore = $racconto?->colore()->value() ?? 'verde-salvia';
 // Il titolo della scheda e per i lettori di schermo (lo slug d-xxxxxx non dice niente)
 $titolo = 'Diario di ' . Str::lower($racconto?->title()->value() ?? '') . ($mese ? ', ' . $mese : '');
 
-snippet('layout', ['css' => ['assets/css/diari.css'], 'main' => 'pubblicato-pagina colore-' . $colore, 'titoloPagina' => $titolo], slots: true);
+snippet('layout', ['css' => ['assets/css/diari.css'], 'main' => 'pubblicato-pagina colore-' . $colore, 'colore' => $colore, 'titoloPagina' => $titolo], slots: true);
 ?>
 	<article class="pubblicato" aria-labelledby="titolo-diario">
 		<a class="pubblicato-torna" href="<?= $archivio->url() . $query ?>"><span aria-hidden="true">←</span> Torna all'archivio</a>
@@ -29,11 +29,11 @@ snippet('layout', ['css' => ['assets/css/diari.css'], 'main' => 'pubblicato-pagi
 		<?php endif ?>
 		<nav class="pubblicato-navigazione" aria-label="Altri diari">
 			<?php if ($precedente): ?>
-				<a class="bottone bottone--contorno pubblicato-precedente" href="<?= $precedente->url() . $query ?>"><span aria-hidden="true">←</span> Diario precedente</a>
+				<a class="bottone bottone--pieno pubblicato-precedente" href="<?= $precedente->url() . $query ?>"><span aria-hidden="true">←</span> Diario precedente</a>
 			<?php endif ?>
 			<a class="pubblicato-archivio" href="<?= $archivio->url() . $query ?>">Torna all'archivio</a>
 			<?php if ($successivo): ?>
-				<a class="bottone bottone--contorno pubblicato-successivo" href="<?= $successivo->url() . $query ?>">Diario successivo <span aria-hidden="true">→</span></a>
+				<a class="bottone bottone--pieno pubblicato-successivo" href="<?= $successivo->url() . $query ?>">Diario successivo <span aria-hidden="true">→</span></a>
 			<?php endif ?>
 		</nav>
 		<?php if ($racconta): ?>

@@ -40,13 +40,13 @@ $illustrazioni = $lettura ? diariSlot($racconto->parent()->parent()) : [];
 			$domanda = $blocco->domanda()->value() ?? '';
 			echo $prima;
 			if ($lettura) {
-				$spazio = $contenuto[$codice] ?? ['testo' => '', 'elementi' => []];
-				?><span class="spazio spazio--letto"><?php foreach ($spazio['elementi'] as $elemento): ?><?php if ($slot = $illustrazioni[$elemento] ?? null): ?><img class="spazio-illustrazione" src="<?= $slot['immagine']->url() ?>" alt="<?= esc($slot['nome'], 'attr') ?>"> <?php endif ?><?php endforeach ?><?php if ($spazio['testo'] !== ''): ?><strong><?= esc($spazio['testo']) ?></strong><?php else: ?><span aria-label="nessuna risposta">—</span><?php endif ?></span><?php
+				$spazio = $contenuto[$codice] ?? ['testo' => '', 'elementi' => [], 'fine' => []];
+				?><span class="spazio spazio--letto"><?php foreach ($spazio['elementi'] as $elemento): ?><?php if ($slot = $illustrazioni[$elemento] ?? null): ?><img class="spazio-illustrazione" src="<?= $slot['immagine']->url() ?>" alt="<?= esc($slot['nome'], 'attr') ?>"> <?php endif ?><?php endforeach ?><?php if ($spazio['testo'] !== ''): ?><strong><?= esc($spazio['testo']) ?></strong><?php else: ?><span aria-label="nessuna risposta">—</span><?php endif ?><?php foreach ($spazio['fine'] ?? [] as $elemento): ?><?php if ($slot = $illustrazioni[$elemento] ?? null): ?> <img class="spazio-illustrazione" src="<?= $slot['immagine']->url() ?>" alt="<?= esc($slot['nome'], 'attr') ?>"><?php endif ?><?php endforeach ?></span><?php
 				continue;
 			}
 			$id = 'spazio-' . $profilo . '-' . $codice;
 			$valore = is_string($valori[$codice] ?? null) ? $valori[$codice] : '';
-			?><span class="spazio" data-spazio="<?= esc($codice, 'attr') ?>"><span class="spazio-elementi" data-elementi></span><span class="spazio-testo" data-testo data-domanda="<?= esc($domanda, 'attr') ?>"></span><label class="spazio-campo" for="<?= esc($id, 'attr') ?>"><span class="solo-screen-reader"><?= esc($domanda) ?></span><textarea id="<?= esc($id, 'attr') ?>" name="risposte[<?= esc($codice, 'attr') ?>]" rows="2" maxlength="3000" placeholder="<?= esc($domanda, 'attr') ?>"><?= esc($valore) ?></textarea></label></span><?php
+			?><span class="spazio" data-spazio="<?= esc($codice, 'attr') ?>"><span class="spazio-elementi" data-elementi></span><span class="spazio-testo" data-testo data-domanda="<?= esc($domanda, 'attr') ?>"></span><span class="spazio-elementi spazio-elementi--fine" data-elementi-fine></span><label class="spazio-campo" for="<?= esc($id, 'attr') ?>"><span class="solo-screen-reader"><?= esc($domanda) ?></span><textarea id="<?= esc($id, 'attr') ?>" name="risposte[<?= esc($codice, 'attr') ?>]" rows="2" maxlength="3000" placeholder="<?= esc($domanda, 'attr') ?>"><?= esc($valore) ?></textarea></label></span><?php
 		}
 	?></p>
 <?php endforeach ?>

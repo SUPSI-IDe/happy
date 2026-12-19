@@ -55,7 +55,7 @@ $condivisione = $site->condivisione_immagine()->toFile();
 		<?= $slot ?>
 	</main>
 	<?php if (($footer ?? true) === true): ?>
-		<?php snippet('footer') ?>
+		<?php snippet('footer', ['colore' => $colore ?? null]) ?>
 	<?php endif ?>
 	<?= js('assets/js/navbar.js', ['defer' => true]) ?>
 	<?php foreach ($js ?? [] as $script): ?>

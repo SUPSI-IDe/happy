@@ -77,14 +77,14 @@ snippet('layout', ['css' => ['assets/css/diari.css'], 'js' => ['assets/js/diari-
 			<?php if ($n === 0): ?>
 				<p class="archivio-vuoto">Nessun diario con questi filtri. <a href="<?= $page->url() ?>">Azzera filtri</a></p>
 			<?php else: ?>
-				<ul class="archivio-griglia">
+				<ul class="archivio-griglia<?= $filtri['profilo'] ? ' archivio-griglia--profilo' : '' ?>">
 					<?php foreach ($mostrati as $i => $diario): ?>
 						<li id="diario-<?= $mostrati->indexOf($diario) + 1 ?>"><?php snippet('diari/card', ['diario' => $diario, 'query' => diariQuery($filtri)]) ?></li>
 					<?php endforeach ?>
 				</ul>
 				<?php if ($n > $mostrati->count()): ?>
 					<p class="archivio-altri">
-						<?php snippet('bottone', ['href' => $page->url() . (diariQuery($filtri) ?: '?') . (diariQuery($filtri) ? '&' : '') . 'pagina=' . ($pagina + 1) . '#diario-' . ($mostrati->count() + 1), 'variante' => 'contorno'], slots: true) ?><?= $page->altri_testo()->or('Mostra altri diari')->esc() ?><?php endsnippet() ?>
+						<?php snippet('bottone', ['href' => $page->url() . (diariQuery($filtri) ?: '?') . (diariQuery($filtri) ? '&' : '') . 'pagina=' . ($pagina + 1) . '#diario-' . ($mostrati->count() + 1)], slots: true) ?><?= $page->altri_testo()->or('Mostra altri diari')->esc() ?><?php endsnippet() ?>
 					</p>
 				<?php endif ?>
 			<?php endif ?>

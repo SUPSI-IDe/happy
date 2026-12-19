@@ -46,6 +46,10 @@ Kirby::plugin('happy/diari', [
 			}
 		},
 	],
+	'siteMethods' => [
+		// Per il Panel (site.yml, «Diari da leggere»): la pagina Diaries, anche in bozza
+		'diariPagina' => fn () => diari(),
+	],
 	'pageMethods' => [
 		// Panel del diario: le voci dei campi a spunta (codice => nome)
 		'diariVoci' => function (string $filtro): array {
@@ -69,9 +73,11 @@ Kirby::plugin('happy/diari', [
 					$paragrafi[array_key_last($paragrafi)] .= ' ' . diariMarkdown($blocco->testo()->value() ?? '');
 					continue;
 				}
-				$spazio = $contenuto[$blocco->codice()->value()] ?? ['testo' => '', 'elementi' => []];
-				$pezzi = array_map(fn ($codice) => '[' . diariMarkdown($nomi[$codice] ?? $codice) . ']', $spazio['elementi']);
+				$spazio = $contenuto[$blocco->codice()->value()] ?? ['testo' => '', 'elementi' => [], 'fine' => []];
+				$illustrazione = fn ($codice) => '[' . diariMarkdown($nomi[$codice] ?? $codice) . ']';
+				$pezzi = array_map($illustrazione, $spazio['elementi']);
 				$pezzi[] = $spazio['testo'] !== '' ? '**' . diariMarkdown($spazio['testo']) . '**' : '—';
+				array_push($pezzi, ...array_map($illustrazione, $spazio['fine'] ?? []));
 				$paragrafi[array_key_last($paragrafi)] .= ' ' . implode(' ', $pezzi);
 			}
 			$testo = implode("\n\n", array_map('trim', array_filter($paragrafi)));

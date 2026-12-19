@@ -3,9 +3,10 @@
 // - trascinamento (desktop, mouse): si trascina una tile su uno spazio;
 // - «tocca e inserisci» (mouse, touch, tastiera): si sceglie la tile (resta premuta), compare l'avviso,
 //   poi clic, tocco o Invio su uno spazio la inserisce. Esc, «Annulla» o un nuovo clic sulla tile annullano.
-// L'illustrazione entra all'inizio dello spazio, al massimo 3 per spazio; si toglie con ✕.
+// L'illustrazione entra all'inizio o alla fine dello spazio, dalla parte più vicina al punto in cui si
+// lascia o si tocca (da tastiera all'inizio); ⇄ la sposta dall'altra parte, ✕ la toglie. Al massimo 3 per spazio.
 // Le illustrazioni di ogni racconto finiscono nel suo campo nascosto «elementi» come
-// [{spazio, codice}], nell'ordine in cui compaiono: il server ricontrolla tutto.
+// [{spazio, codice, fine}], nell'ordine in cui compaiono: il server ricontrolla tutto.
 
 const MASSIMO = 3;
 const diario = document.querySelector('[data-diario]');
@@ -34,16 +35,38 @@ if (diario && colonna) {
 	// Il campo nascosto del racconto, rifatto da quello che c'è nella pagina
 	const aggiorna = (racconto) => {
 		const elementi = [...racconto.querySelectorAll('.spazio')].flatMap((spazio) =>
-			[...spazio.querySelectorAll('[data-codice]')].map((el) => ({ spazio: spazio.dataset.spazio, codice: el.dataset.codice })),
+			[...spazio.querySelectorAll('[data-codice]')].map((el) => ({
+				spazio: spazio.dataset.spazio,
+				codice: el.dataset.codice,
+				fine: Boolean(el.closest('[data-elementi-fine]')),
+			})),
 		);
 		racconto.querySelector('[data-elementi-campo]').value = JSON.stringify(elementi);
 	};
 
 	const domandaDi = (spazio) => spazio.querySelector('[data-testo]').dataset.domanda;
 
-	const inserisci = (spazio, tile) => {
-		const contenitore = spazio.querySelector('[data-elementi]');
-		if (contenitore.children.length >= MASSIMO) {
+	// Lo spazio va a capo con il testo: si guarda se il punto è più vicino al suo inizio o alla sua fine
+	const allaFine = (spazio, x, y) => {
+		if (x === undefined || !spazio.querySelector('[data-testo]').textContent.trim()) return false;
+		const righe = spazio.getClientRects();
+		const prima = righe[0];
+		const ultima = righe[righe.length - 1];
+		const distanza = (rett, lato) => Math.hypot(x - rett[lato], y - (rett.top + rett.bottom) / 2);
+		return distanza(ultima, 'right') < distanza(prima, 'left');
+	};
+
+	const bottoneSposta = (elemento, nome) => {
+		const sposta = elemento.querySelector('.spazio-sposta');
+		const fine = Boolean(elemento.closest('[data-elementi-fine]'));
+		const testo = `Sposta «${nome}» ${fine ? "all'inizio" : 'alla fine'} della risposta`;
+		sposta.setAttribute('aria-label', testo);
+		sposta.title = testo;
+	};
+
+	const inserisci = (spazio, tile, fine = false) => {
+		const contenitore = spazio.querySelector(fine ? '[data-elementi-fine]' : '[data-elementi]');
+		if (spazio.querySelectorAll('[data-codice]').length >= MASSIMO) {
 			mostraAvviso(avvisoTesto.dataset.massimo, null);
 			annuncia(avvisoTesto.dataset.massimo);
 			clearTimeout(attesa);
@@ -63,10 +86,14 @@ if (diario && colonna) {
 		togli.className = 'spazio-togli';
 		togli.setAttribute('aria-label', `Togli «${nome}»`);
 		togli.title = `Togli «${nome}»`;
-		elemento.append(immagine, togli);
+		const sposta = document.createElement('button');
+		sposta.type = 'button';
+		sposta.className = 'spazio-sposta';
+		elemento.append(immagine, togli, sposta);
 		contenitore.append(elemento);
+		bottoneSposta(elemento, nome);
 		aggiorna(spazio.closest('[data-racconto]'));
-		annuncia(`«${nome}» inserita in «${domandaDi(spazio)}»`);
+		annuncia(`«${nome}» inserita ${fine ? 'alla fine di' : 'in'} «${domandaDi(spazio)}»`);
 		return true;
 	};
 
@@ -147,7 +174,7 @@ if (diario && colonna) {
 		if (!trascinata) return;
 		evento.preventDefault();
 		const spazio = evento.target.closest?.('.spazio');
-		if (spazio) inserisci(spazio, trascinata);
+		if (spazio) inserisci(spazio, trascinata, allaFine(spazio, evento.clientX, evento.clientY));
 	});
 
 	// «Tocca e inserisci»: con una tile scelta, toccare uno spazio inserisce invece di scrivere
@@ -174,12 +201,28 @@ if (diario && colonna) {
 				spazio.querySelector('[data-testo]').focus();
 				return;
 			}
+			// Spostare un'illustrazione dall'altra parte della risposta
+			const sposta = evento.target.closest?.('.spazio-sposta');
+			if (sposta) {
+				const elemento = sposta.closest('[data-codice]');
+				const spazio = elemento.closest('.spazio');
+				const nome = elemento.querySelector('img').alt;
+				const fine = !elemento.closest('[data-elementi-fine]');
+				spazio.querySelector(fine ? '[data-elementi-fine]' : '[data-elementi]').append(elemento);
+				bottoneSposta(elemento, nome);
+				aggiorna(spazio.closest('[data-racconto]'));
+				annuncia(`«${nome}» spostata ${fine ? 'alla fine' : "all'inizio"}`);
+				elemento.querySelector('.spazio-sposta').focus();
+				return;
+			}
 			if (!scelta || !raccontoDi(evento)) return;
 			const spazio = evento.target.closest('.spazio');
 			if (!spazio) return;
 			evento.preventDefault();
 			evento.stopPropagation();
-			if (inserisci(spazio, scelta)) annulla();
+			// Un clic senza puntatore (detail 0) non ha una posizione: va all'inizio
+			const fine = evento.detail > 0 && allaFine(spazio, evento.clientX, evento.clientY);
+			if (inserisci(spazio, scelta, fine)) annulla();
 		},
 		true,
 	);

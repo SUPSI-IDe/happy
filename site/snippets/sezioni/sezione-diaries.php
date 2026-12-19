@@ -40,7 +40,7 @@ $illustrazione = $sezione->illustrazione()->toFile();
 				<?php endforeach ?>
 			</ul>
 			<p class="diari-home-tutti">
-				<?php snippet('bottone', ['href' => $archivio->url(), 'variante' => 'contorno'], slots: true) ?><?= $sezione->tutti_testo()->or('Leggi tutti i diari')->esc() ?><?php endsnippet() ?>
+				<?php snippet('bottone', ['href' => $archivio->url()], slots: true) ?><?= $sezione->tutti_testo()->or('Leggi tutti i diari')->esc() ?><?php endsnippet() ?>
 			</p>
 		<?php endif ?>
 	<?php endslot() ?>

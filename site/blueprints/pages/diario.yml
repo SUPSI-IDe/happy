@@ -79,6 +79,10 @@ columns:
           codice:
             label: Codice
             type: text
+          posizione:
+            label: Posizione
+            type: text
+            help: inizio (prima della risposta) o fine (dopo)
           ordine:
             label: Ordine
             type: number

@@ -6,6 +6,11 @@ options:
   changeTemplate: false
   duplicate: false
 fields:
+  voce_piede:
+    label: Nome nel piè di pagina
+    type: text
+    help: Il link compare da solo nel piè di pagina quando la pagina è pubblicata. Vuoto, si usa il titolo
+    width: 2/3
   aggiornata:
     label: Ultimo aggiornamento
     type: date

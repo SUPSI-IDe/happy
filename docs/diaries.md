@@ -135,6 +135,9 @@ Titolo, voce di menu, testo, bottone «Racconta la tua storia» con la nota («a
 
 ### Pagina di servizio (`servizio.yml`)
 
+Il link nel piè di pagina compare da solo quando la pagina è pubblicata, con il «Nome nel piè di pagina» (vuoto: il titolo). Le voci di Sito › Piè di pagina senza indirizzo erano segnaposto: spariscono appena c'è una pagina di servizio pubblicata.
+
+
 Titolo, data di aggiornamento, sezioni (titolo e testo), con testi segnaposto. Due pagine: **Informativa sulla privacy** (PR01, testo di Cinzia) e **Dichiarazione di accessibilità** (AC01, testo nostro: solo ciò che è verificato, meglio «parzialmente conforme» di una conformità non controllata). Fuori dalla nav; link nel piè di pagina (Sito › Piè di pagina: alle voci «Informativa privacy» e «Accessibilità» va aggiunto il link alla pagina, quando è pubblicata). L'informativa è linkata anche da benvenuto, barra d'invio e popup.
 
 ## Compilazione
@@ -163,7 +166,7 @@ Titolo, data di aggiornamento, sezioni (titolo e testo), con testi segnaposto. D
 
 - **Desktop:** trascinamento (D06: durante il trascinamento tutti gli spazi hanno un contorno tratteggiato leggero; quello sotto il cursore si evidenzia riga per riga; la tile di partenza resta attenuata) **e** «tocca e inserisci» (D07), uguale per mouse, touch e tastiera: si sceglie la tile (resta selezionata), tutti gli spazi si contornano, un avviso in basso dice cosa fare, clic o Invio su uno spazio la inserisce; Esc o un nuovo clic sulla tile annullano.
 - **Mobile:** solo «tocca e inserisci». «Illustrazioni» apre un pannello dal basso (`<dialog>`, M02) con le schede Persone, Luoghi, Parti del corpo (griglie 3×3, tile 96 px; si chiude con ✕, toccando fuori o trascinando giù la maniglia). Scelta un'illustrazione il pannello si chiude e la barra in basso diventa scura con l'illustrazione e «Annulla» (M03).
-- L'illustrazione entra **all'inizio dello spazio**, prima della risposta, alta quanto la riga. **Massimo 3 elementi per spazio.** Si toglie con ✕ (hover su desktop, tocco per selezionarla su mobile, M04).
+- L'illustrazione entra **all'inizio o alla fine della risposta**: dalla parte più vicina al punto in cui si lascia o si tocca (da tastiera e negli spazi ancora vuoti all'inizio). Alta quanto la riga. **Massimo 3 elementi per spazio.** ⇄ la sposta dall'altra parte, ✕ la toglie (hover o fuoco su desktop, sempre visibili sugli schermi touch, M04). Nel diario salvato ogni illustrazione ha `posizione: inizio | fine`.
 
 ### Invio
 
@@ -228,6 +231,7 @@ La Redazione può pubblicare e rimettere in bozza i diari, correggerne i campi e
 ### Card (H02, A01)
 
 - Illustrazioni: le prime due inserite nel diario; senza illustrazioni, quella del profilo.
+- Quando l'archivio è filtrato per profilo, le card prendono il colore del profilo (bordo e fondo delle illustrazioni); al passaggio del mouse il bordo è sempre del colore del profilo.
 - Testo: la frase per la card o l'inizio del racconto (dalla frase «La card parte da qui»), tagliato a circa 160 caratteri senza spezzare le parole. Gli spazi senza risposta diventano «…».
 - Tutta la card si clicca; il link vero è «leggi», con un nome completo per i lettori di schermo («leggi il diario: Musicista, dicembre 2026»).
 - Sotto: profilo · strumento; etichetta «ha trovato una soluzione» se lo spazio «Soluzione» ha una risposta; «leggi →».
@@ -242,7 +246,7 @@ La Redazione può pubblicare e rimettere in bozza i diari, correggerne i campi e
 
 ### Diario pubblicato (A02)
 
-Sola lettura come D10. In alto «Torna all'archivio», profilo, strumento e **mese di pubblicazione** (mai la data esatta). In fondo diario precedente e successivo nell'ordine dell'archivio, dentro il filtro attivo se si arriva da un archivio filtrato (il primo non ha «precedente», l'ultimo non ha «successivo»), «Torna all'archivio» e il riquadro «Vuoi raccontare anche tu la tua storia?».
+Sola lettura come D10, larga fino a 75rem su desktop; navbar e piè di pagina nel colore del profilo del diario. Nella lettura (D10, A02) le illustrazioni sono alte due righe del foglio. In alto «Torna all'archivio», profilo, strumento e **mese di pubblicazione** (mai la data esatta). In fondo diario precedente e successivo nell'ordine dell'archivio, dentro il filtro attivo se si arriva da un archivio filtrato (il primo non ha «precedente», l'ultimo non ha «successivo»), «Torna all'archivio» e il riquadro «Vuoi raccontare anche tu la tua storia?».
 
 ## Filtro automatico di nomi e luoghi (ultima priorità)
 
