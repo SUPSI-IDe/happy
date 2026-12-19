@@ -173,6 +173,13 @@ if (diario) {
 		primo?.querySelector('[data-testo]')?.focus();
 	});
 
+	// La barra d'invio è fissa e la sua altezza cambia (testo che va a capo, avvisi): il foglio lascia
+	// sotto sempre lo spazio giusto per leggere le ultime righe
+	const barra = diario.querySelector('.diario-invio');
+	if (barra && 'ResizeObserver' in window) {
+		new ResizeObserver(() => diario.style.setProperty('--diario-barra-vera', `${barra.offsetHeight}px`)).observe(barra);
+	}
+
 	// Avviso se si esce con un diario iniziato e non inviato (in qualunque profilo)
 	addEventListener('beforeunload', (evento) => {
 		const iniziato = racconti.some(

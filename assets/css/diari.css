@@ -66,8 +66,10 @@
 /* Layout. Mobile (M01): sotto la navbar una barra con profilo e «Istruzioni», poi il foglio a tutta
    larghezza; in basso la barra d'invio fissa */
 
+/* --diario-barra-vera: l'altezza reale della barra, misurata da diari.js */
 .diario {
-	padding-block-end: var(--diario-barra);
+	--diario-barra-vera: var(--diario-barra);
+	padding-block-end: var(--diario-barra-vera);
 }
 
 .diario-colonna {
@@ -344,7 +346,8 @@ html:not(.js) .spazio-elementi {
 }
 
 .benvenuto::backdrop,
-.finestra::backdrop {
+.finestra::backdrop,
+.pannello::backdrop {
 	background-color: var(--velo-finestra);
 }
 
@@ -676,7 +679,7 @@ html:not(.js) .benvenuto {
 	max-inline-size: calc(100% - 2 * var(--margine-pagina));
 	margin-inline: auto;
 	padding: var(--spazio-2) var(--spazio-4) var(--spazio-2) var(--spazio-2);
-	border-radius: 999rem;
+	border-radius: var(--raggio-pieno);
 	background-color: var(--color-carbone);
 	box-shadow: var(--ombra-avviso);
 	color: var(--color-bianco);
@@ -718,6 +721,206 @@ html:not(.js) .benvenuto {
 	display: none;
 }
 
+/* Barra d'invio: su mobile «Illustrazioni» accanto a «Condividi» (M04) */
+.diario-invio-bottoni {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: var(--spazio-3);
+	inline-size: 100%;
+}
+
+.diario-apri-pannello {
+	display: none;
+	gap: var(--spazio-2);
+	border-color: var(--colore-profilo-scuro);
+	background-color: var(--color-sfondo);
+	color: var(--colore-profilo-scuro);
+}
+
+.diario-apri-pannello::before {
+	content: '';
+	inline-size: 1.25rem;
+	block-size: 1.25rem;
+	background-color: currentColor;
+	mask: url('../images/icona-immagine.svg') center / contain no-repeat;
+}
+
+.js .diario-apri-pannello {
+	display: inline-flex;
+}
+
+.js .diario-invio-bottoni:has(.diario-apri-pannello) {
+	gap: var(--spazio-2);
+}
+
+.js .diario-invio-bottoni:has(.diario-apri-pannello) > * {
+	flex: 1 1 auto;
+	padding-inline: var(--spazio-3);
+	font-family: var(--font-testo);
+	font-size: 0.9375rem;
+	white-space: nowrap;
+}
+
+/* L'avviso su mobile (M03) prende il posto della barra: scuro, nome e istruzione su due righe */
+.diario-avviso-testo {
+	flex: 1;
+	min-inline-size: 0;
+}
+
+.diario-avviso-nome,
+.diario-avviso-cosa {
+	display: block;
+}
+
+.diario-avviso-nome[hidden] {
+	display: none;
+}
+
+.diario-avviso-cosa {
+	font-weight: var(--peso-medio);
+}
+
+.diario-avviso-cosa::first-letter {
+	text-transform: uppercase;
+}
+
+.diario-avviso {
+	position: absolute;
+	inset: 0;
+	max-inline-size: none;
+	inline-size: auto;
+	margin: 0;
+	padding: var(--spazio-3) var(--margine-pagina);
+	border-radius: 0;
+	box-shadow: none;
+	text-align: start;
+}
+
+.diario-avviso-immagine {
+	inline-size: 3.5rem;
+	block-size: 3.5rem;
+	border: var(--focus-spessore) solid var(--colore-profilo);
+}
+
+.diario-avviso-annulla {
+	padding: var(--spazio-2) var(--spazio-4);
+	border: var(--bordo-contorno) solid currentColor;
+	border-radius: var(--raggio-pieno);
+	text-decoration: none;
+}
+
+/* M02 · Pannello dal basso con le schede */
+.pannello {
+	inline-size: 100%;
+	max-inline-size: 100%;
+	max-block-size: 88dvh;
+	margin: auto 0 0;
+	padding: var(--spazio-2) var(--margine-pagina) var(--spazio-6);
+	border: 0;
+	border-radius: var(--spazio-5) var(--spazio-5) 0 0;
+	background-color: var(--color-sfondo);
+	color: var(--color-testo);
+}
+
+.pannello-maniglia {
+	inline-size: 2.5rem;
+	block-size: var(--spazio-1);
+	margin: 0 auto var(--spazio-4);
+	border-radius: var(--raggio-pieno);
+	background-color: var(--color-diario-riga);
+	cursor: grab;
+	touch-action: none;
+	/* L'area da toccare è più grande della maniglia che si vede */
+	outline: var(--spazio-4) solid transparent;
+}
+
+.pannello-testa {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--spazio-3);
+}
+
+.pannello-titolo {
+	font-family: var(--font-testo);
+	font-size: var(--text-titolo-3);
+	font-weight: var(--peso-grassetto);
+}
+
+.pannello-chiudi {
+	position: relative;
+	inline-size: var(--bottone-altezza-min);
+	block-size: var(--bottone-altezza-min);
+	margin-inline-end: calc(-1 * var(--spazio-3));
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+
+.pannello-chiudi::before {
+	content: '';
+	position: absolute;
+	inset: 30%;
+	background-color: var(--color-testo);
+	mask: url('../images/icona-chiudi.svg') center / contain no-repeat;
+}
+
+.pannello-testo {
+	margin-block: var(--spazio-1) var(--spazio-4);
+	font-size: var(--diario-nota);
+	line-height: var(--interlinea-titolo-3);
+}
+
+.pannello-schede {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--spazio-2) var(--spazio-1);
+	margin-block-end: var(--spazio-5);
+}
+
+.pannello-scheda {
+	min-block-size: var(--bottone-altezza-min);
+	padding: var(--spazio-1) var(--spazio-3);
+	border: var(--bordo-contorno) solid var(--colore-profilo-scuro);
+	border-radius: var(--raggio-pieno);
+	background-color: var(--color-sfondo);
+	color: var(--colore-profilo-scuro);
+	font-family: var(--font-testo);
+	font-size: 0.9375rem;
+	font-weight: var(--peso-grassetto);
+	cursor: pointer;
+}
+
+.pannello-scheda[aria-selected='true'] {
+	background-color: var(--colore-profilo-scuro);
+	color: var(--color-bianco);
+}
+
+.pannello-griglia {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 6rem));
+	justify-content: center;
+	gap: var(--spazio-3);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pannello-griglia[hidden] {
+	display: none;
+}
+
+.pannello-tile {
+	inline-size: 100%;
+	block-size: auto;
+	aspect-ratio: 1;
+	padding: var(--spazio-2);
+	border-radius: var(--spazio-4);
+	background-color: var(--color-diario-fondo);
+}
+
 /* Desktop (D03): colonna a sinistra con profilo e illustrazioni, il foglio a destra, la barra d'invio
    fissa in basso accanto alla colonna */
 @media (min-width: 64rem) {
@@ -756,13 +959,61 @@ html:not(.js) .benvenuto {
 		display: block;
 	}
 
+	/* L'avviso su desktop (D07): una pillola scura sopra la barra, al centro del foglio */
 	.diario-avviso {
+		position: fixed;
+		inset-block: auto calc(var(--diario-barra) + var(--spazio-4));
 		inset-inline: calc(var(--diario-colonna) + var(--spazio-6)) var(--spazio-6);
+		inline-size: fit-content;
 		max-inline-size: calc(100% - var(--diario-colonna) - 2 * var(--spazio-6));
+		margin-inline: auto;
+		padding: var(--spazio-2) var(--spazio-4) var(--spazio-2) var(--spazio-2);
+		border-radius: var(--raggio-pieno);
+		box-shadow: var(--ombra-avviso);
+	}
+
+	.diario-avviso-nome,
+	.diario-avviso-cosa {
+		display: inline;
+	}
+
+	.diario-avviso-nome::after {
+		content: ':';
+	}
+
+	.diario-avviso-cosa {
+		font-weight: inherit;
+	}
+
+	.diario-avviso-cosa::first-letter {
+		text-transform: none;
+	}
+
+	.diario-avviso-immagine {
+		inline-size: calc(var(--diario-tile) * 2 / 3);
+		block-size: calc(var(--diario-tile) * 2 / 3);
+		border: 0;
+	}
+
+	.diario-avviso-annulla {
+		padding: var(--spazio-1);
+		border: 0;
+		text-decoration: underline;
 	}
 
 	.diario-avviso-esc {
 		display: inline;
+	}
+
+	.js .diario-apri-pannello {
+		display: none;
+	}
+
+	.js .diario-invio-bottoni:has(.diario-apri-pannello) > * {
+		flex: none;
+		padding-inline: var(--bottone-padding-inline);
+		font-family: var(--font-titoli);
+		font-size: var(--text-titolo-3);
 	}
 
 	.diario-link-mobile {

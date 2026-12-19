@@ -10,13 +10,18 @@
 const MASSIMO = 3;
 const diario = document.querySelector('[data-diario]');
 const colonna = document.querySelector('[data-illustrazioni]');
+const pannello = document.querySelector('[data-pannello]');
 
 if (diario && colonna) {
 	const avviso = diario.querySelector('[data-avviso]');
 	const avvisoTesto = avviso.querySelector('[data-avviso-testo]');
 	const avvisoImmagine = avviso.querySelector('[data-avviso-immagine]');
 	const annuncio = diario.querySelector('[data-annuncio]');
-	const tiles = [...colonna.querySelectorAll('[data-illustrazione]')];
+	const avvisoNome = avviso.querySelector('[data-avviso-nome]');
+	const avvisoCosa = avviso.querySelector('[data-avviso-cosa]');
+	const apri = diario.querySelector('[data-pannello-apri]');
+	// Le tile della colonna (desktop) e del pannello (mobile): stesse illustrazioni
+	const tiles = [...document.querySelectorAll('.illustrazione-tile')];
 	let scelta = null; // la tile scelta con «tocca e inserisci»
 	let trascinata = null; // la tile che si sta trascinando
 	let attesa = null;
@@ -65,16 +70,22 @@ if (diario && colonna) {
 		return true;
 	};
 
-	// Avviso in basso (D07): l'illustrazione scelta e cosa fare. Senza argomenti: quello della scelta
+	// Avviso in basso (D07, M03): l'illustrazione scelta e cosa fare. Senza argomenti: quello della scelta
 	const mostraAvviso = (testo, tile = scelta) => {
-		avvisoImmagine.hidden = !tile;
+		avvisoImmagine.hidden = !tile || Boolean(testo);
 		if (tile) avvisoImmagine.src = tile.querySelector('img').src;
-		avvisoTesto.textContent = testo ?? `${tile.dataset.nome}: ${avvisoTesto.dataset.modello}`;
+		avvisoNome.hidden = Boolean(testo);
+		avvisoNome.textContent = tile?.dataset.nome ?? '';
+		avvisoCosa.textContent = testo ?? avvisoTesto.dataset.modello;
 		avviso.hidden = false;
+		diario.classList.add('is-avviso');
 	};
 	const nascondiAvviso = () => {
 		avviso.hidden = true;
+		diario.classList.remove('is-avviso');
 	};
+	// Dopo Esc o «Annulla» il fuoco torna alla tile, o a «Illustrazioni» se la tile è nel pannello chiuso
+	const torna = (tile) => (tile && tile.offsetParent !== null ? tile : apri)?.focus();
 
 	const annulla = () => {
 		if (!scelta) return;
@@ -93,11 +104,14 @@ if (diario && colonna) {
 		tile.setAttribute('aria-pressed', 'true');
 		diario.classList.add('is-inserimento');
 		mostraAvviso();
-		annuncia(avvisoTesto.textContent);
+		annuncia(`${tile.dataset.nome}: ${avvisoTesto.dataset.modello}`);
 	};
 
 	tiles.forEach((tile) => {
-		tile.addEventListener('click', () => scegli(tile));
+		tile.addEventListener('click', () => {
+			if (pannello?.open && pannello.contains(tile)) pannello.close();
+			scegli(tile);
+		});
 
 		tile.addEventListener('dragstart', (evento) => {
 			annulla();
@@ -186,11 +200,67 @@ if (diario && colonna) {
 		if (evento.key !== 'Escape' || !scelta) return;
 		const tile = scelta;
 		annulla();
-		tile.focus();
+		torna(tile);
 	});
 	avviso.querySelector('[data-avviso-annulla]').addEventListener('click', () => {
 		const tile = scelta;
 		annulla();
-		tile?.focus();
+		torna(tile);
 	});
+
+	// M02 · Il pannello dal basso (mobile): schede, ✕, tocco fuori, maniglia trascinata giù
+	if (pannello && apri) {
+		apri.addEventListener('click', () => {
+			annulla();
+			pannello.showModal();
+		});
+		pannello.querySelector('[data-pannello-chiudi]').addEventListener('click', () => pannello.close());
+		pannello.addEventListener('click', (evento) => {
+			if (evento.target === pannello) pannello.close();
+		});
+		pannello.addEventListener('close', () => {
+			pannello.style.translate = '';
+			if (!scelta) apri.focus();
+		});
+
+		const schede = [...pannello.querySelectorAll('[role="tab"]')];
+		const mostraScheda = (scheda) => {
+			schede.forEach((s) => {
+				const attiva = s === scheda;
+				s.setAttribute('aria-selected', String(attiva));
+				s.tabIndex = attiva ? 0 : -1;
+				document.getElementById(s.getAttribute('aria-controls')).hidden = !attiva;
+			});
+			scheda.focus();
+		};
+		schede.forEach((scheda, i) => {
+			scheda.addEventListener('click', () => mostraScheda(scheda));
+			scheda.addEventListener('keydown', (evento) => {
+				const passo = { ArrowRight: 1, ArrowLeft: -1 }[evento.key];
+				if (!passo) return;
+				evento.preventDefault();
+				mostraScheda(schede[(i + passo + schede.length) % schede.length]);
+			});
+		});
+
+		const maniglia = pannello.querySelector('[data-pannello-maniglia]');
+		let inizio = null;
+		maniglia.addEventListener('pointerdown', (evento) => {
+			inizio = evento.clientY;
+			maniglia.setPointerCapture(evento.pointerId);
+		});
+		maniglia.addEventListener('pointermove', (evento) => {
+			if (inizio === null) return;
+			pannello.style.translate = `0 ${Math.max(0, evento.clientY - inizio)}px`;
+		});
+		const lascia = (evento) => {
+			if (inizio === null) return;
+			const spostamento = evento.clientY - inizio;
+			inizio = null;
+			if (spostamento > 80) pannello.close();
+			else pannello.style.translate = '';
+		};
+		maniglia.addEventListener('pointerup', lascia);
+		maniglia.addEventListener('pointercancel', lascia);
+	}
 }

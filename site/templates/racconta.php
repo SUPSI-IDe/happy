@@ -65,15 +65,23 @@ snippet('layout', [
 			<?php /* D07 · l'illustrazione scelta, in attesa dello spazio */ ?>
 			<div class="diario-avviso" data-avviso hidden>
 				<img class="diario-avviso-immagine" src="" alt="" data-avviso-immagine>
-				<span data-avviso-testo data-modello="<?= $page->inserisci_avviso()->esc('attr') ?>" data-massimo="<?= $page->inserisci_massimo()->or('In questo spazio ci sono già 3 illustrazioni: togline una per aggiungerne un\'altra.')->esc('attr') ?>"></span>
+				<span class="diario-avviso-testo" data-avviso-testo data-modello="<?= $page->inserisci_avviso()->esc('attr') ?>" data-massimo="<?= $page->inserisci_massimo()->or('In questo spazio ci sono già 3 illustrazioni: togline una per aggiungerne un\'altra.')->esc('attr') ?>"><span class="diario-avviso-nome" data-avviso-nome></span> <span class="diario-avviso-cosa" data-avviso-cosa></span></span>
 				<button class="diario-avviso-annulla" type="button" data-avviso-annulla><?= $page->inserisci_annulla()->esc() ?><span class="diario-avviso-esc"> (Esc)</span></button>
 			</div>
 			<p class="solo-screen-reader" role="status" data-annuncio></p>
 			<p class="diario-errore" role="alert" data-errore data-rete="<?= $page->errore()->esc('attr') ?>" <?= $errore ? '' : 'hidden' ?>><?= esc($errore ?? '') ?></p>
-			<button class="bottone bottone--pieno diario-bottone" type="submit" form="diario-<?= $attivo?->slug() ?>" data-condividi><?= $page->invio_bottone()->esc() ?></button>
+			<div class="diario-invio-bottoni">
+				<?php if ($gruppi !== []): ?>
+					<button class="bottone bottone--contorno diario-apri-pannello" type="button" data-pannello-apri aria-haspopup="dialog"><?= $page->illustrazioni_mobile()->esc() ?></button>
+				<?php endif ?>
+				<button class="bottone bottone--pieno diario-bottone" type="submit" form="diario-<?= $attivo?->slug() ?>" data-condividi><?= $page->invio_bottone()->esc() ?></button>
+			</div>
 			<p class="diario-nota"><?= $page->invio_frase()->kirbytextinline() ?></p>
 		</div>
 	</div>
+
+	<?php /* M02 · Illustrazioni su mobile: pannello dal basso con le schede */ ?>
+	<?php snippet('diari/pannello', ['gruppi' => $gruppi]) ?>
 
 	<?php /* D09 · Spazi vuoti: solo con JavaScript, prima dell'invio */ ?>
 	<dialog class="finestra" data-mancanti aria-labelledby="mancanti-titolo" aria-describedby="mancanti-testo">

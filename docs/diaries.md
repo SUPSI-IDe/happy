@@ -287,7 +287,7 @@ Un passo = un ramo e una pull request, verificato prima del successivo. Consegna
 
 **Domenica 20**
 - [x] **4. Illustrazioni** (`claude/diaries-illustrazioni`). Slot dal Panel, trascinamento, «tocca e inserisci», massimo 3, rimozione, controlli sul server. *Verifica:* D05–D07; solo tastiera; slot spenti, gruppo vuoto, nessuna illustrazione.
-- [ ] **5. Mobile** (`claude/diaries-mobile`). Pannello dal basso con schede, barra scura, tastiera. *Verifica:* M01–M05 su un telefono vero.
+- [x] **5. Mobile** (`claude/diaries-mobile`). Pannello dal basso con schede, barra scura, tastiera. *Verifica:* M01–M05 su un telefono vero.
 - [ ] **6. Istruzioni e rifiniture** (`claude/diaries-istruzioni`). D02, «Rivedi le istruzioni», `prefers-reduced-motion`, icone SVG. *Verifica:* D02 con e senza illustrazioni.
 
 **Lunedì 21**
