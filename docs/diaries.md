@@ -329,7 +329,9 @@ Un passo = un ramo e una pull request, verificato prima del successivo. Consegna
 7. **Scaricare l'export** e aprirlo.
 8. **Cancellare il diario di prova** e verificare che spariscano card, archivio e pagina.
 9. Rimettere Diaries in bozza finché l'informativa non ha il testo di Cinzia.
-10. Quando si pubblicano privacy e accessibilità: in Sito › Piè di pagina aggiungere il link alle due voci.
+10. Quando si pubblicano privacy e accessibilità, il link nel piè di pagina compare da solo (nome breve: «Nome nel piè di pagina» della pagina).
+
+La cartella da caricare si prepara da git, mai dalla copia locale (che ha diari e prove): `git archive HEAD site assets content/_drafts/diaries content/_drafts/privacy content/_drafts/accessibilita content/home/_drafts/diaries | tar -x -C <cartella>`.
 
 Prove già fatte in locale (19 dicembre): invio con e senza JavaScript, bozza, proposte dei filtri, pubblicazione, archivio con filtri, ricerca e «Mostra altri», diario pubblicato con precedente/successivo, home H01 e H02, Diaries in bozza senza tracce, export CSV. Da fare: telefono vero, VoiceOver, CSV aperto in Excel.
 
