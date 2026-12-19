@@ -175,7 +175,9 @@ if (diario) {
 
 	// Avviso se si esce con un diario iniziato e non inviato (in qualunque profilo)
 	addEventListener('beforeunload', (evento) => {
-		const iniziato = racconti.some((r) => [...r.querySelectorAll('textarea')].some((c) => c.value.trim() !== ''));
+		const iniziato = racconti.some(
+			(r) => [...r.querySelectorAll('textarea')].some((c) => c.value.trim() !== '') || r.querySelector('[data-elementi] *'),
+		);
 		if (iniziato && !inviato) evento.preventDefault();
 	});
 }

@@ -2,6 +2,23 @@
    Figma «Stories - v8 · sviluppo»: D01–D10 desktop, M01–M05 mobile, S1 per gli spazi.
    Solo token di tokens.css. Vedi docs/diaries.md, «Compilazione» */
 
+/* Il carattere del foglio (Figma: Abhaya Libre). Solo regolare e grassetto, caricati solo qui */
+@font-face {
+	font-family: 'Abhaya Libre';
+	src: url('../fonts/abhaya-libre-regular.ttf') format('truetype');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Abhaya Libre';
+	src: url('../fonts/abhaya-libre-bold.ttf') format('truetype');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
 /* Il colore del profilo: lo sceglie una classe .colore-… (sul <main>, su ogni racconto e su ogni scelta del
    benvenuto); diari.js la cambia quando si cambia profilo */
 .colore-verde-salvia {
@@ -33,7 +50,9 @@
 /* Etichette in maiuscoletto della colonna e del benvenuto (PROFILO, ILLUSTRAZIONI, HAPPY · DIARIES) */
 .diario-etichetta {
 	display: block;
+	font-family: var(--font-testo);
 	font-size: var(--diario-etichetta);
+	line-height: var(--interlinea-titolo-3);
 	font-weight: var(--peso-grassetto);
 	letter-spacing: var(--spaziatura-etichetta);
 	text-transform: uppercase;
@@ -473,6 +492,12 @@ html:not(.js) .benvenuto {
 	line-height: var(--interlinea-titoli);
 }
 
+/* Titoli che ricevono il fuoco solo dal codice (per i lettori di schermo): niente contorno */
+.conferma-titolo:focus,
+.foglio-titolo:focus {
+	outline: none;
+}
+
 .conferma-testo {
 	max-inline-size: var(--colonna-testo);
 	margin-block-start: calc(-1 * var(--spazio-3));
@@ -496,6 +521,201 @@ html:not(.js) .benvenuto {
 	inline-size: auto;
 	max-inline-size: none;
 	vertical-align: bottom;
+}
+
+/* D03–D07 · Illustrazioni nella colonna: griglie 3×3 di tile bianche. Servono JavaScript */
+.diario-illustrazioni {
+	display: none;
+}
+
+.diario-illustrazioni-testo {
+	margin-block: var(--spazio-1) var(--spazio-4);
+	font-size: var(--diario-nota);
+	line-height: var(--interlinea-titolo-3);
+}
+
+.diario-illustrazioni-gruppo {
+	margin-block-end: var(--spazio-2);
+}
+
+.illustrazioni-griglia {
+	display: grid;
+	grid-template-columns: repeat(3, var(--diario-tile));
+	gap: var(--spazio-2);
+	margin: 0 0 var(--spazio-4);
+	padding: 0;
+	list-style: none;
+}
+
+.illustrazione-tile {
+	display: block;
+	inline-size: var(--diario-tile);
+	block-size: var(--diario-tile);
+	padding: calc(var(--diario-tile) / 13);
+	border: var(--bordo-contorno) solid transparent;
+	border-radius: var(--spazio-3);
+	background-color: var(--color-sfondo);
+	cursor: grab;
+	touch-action: manipulation;
+}
+
+.illustrazione-tile img {
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+	max-inline-size: none;
+	object-fit: contain;
+	pointer-events: none;
+}
+
+.illustrazione-tile:hover {
+	border-color: var(--colore-profilo);
+}
+
+/* La tile scelta (D07): bordo del colore del profilo e un alone leggero */
+.illustrazione-tile[aria-pressed='true'] {
+	border: var(--focus-spessore) solid var(--colore-profilo);
+	box-shadow: 0 0 0 var(--spazio-1) color-mix(in srgb, var(--colore-profilo) 28%, transparent);
+}
+
+/* La tile che si sta trascinando resta attenuata al suo posto (D06) */
+.illustrazione-tile.is-trascinata {
+	opacity: 0.4;
+}
+
+/* Durante il trascinamento o con una tile scelta, gli spazi del racconto si contornano (tratteggio
+   leggero); quello sotto il cursore si evidenzia (D06). Il contorno segue ogni riga dello spazio */
+.is-trascinamento .spazio-testo,
+.is-inserimento .spazio-testo {
+	outline: var(--bordo-contorno) dashed color-mix(in srgb, var(--colore-profilo) 50%, transparent);
+	outline-offset: var(--linea-sottile);
+	cursor: copy;
+}
+
+.is-trascinamento .spazio.is-sopra .spazio-testo,
+.is-inserimento .spazio:hover .spazio-testo {
+	outline-color: var(--colore-profilo-scuro);
+	background-color: color-mix(in srgb, var(--colore-profilo) 12%, transparent);
+}
+
+/* Durante l'inserimento la domanda non si scrive: niente etichetta di scrittura */
+.is-inserimento .spazio::after {
+	display: none;
+}
+
+/* Le illustrazioni inserite (D05): all'inizio dello spazio, alte quanto la riga. ✕ per toglierle,
+   visibile al passaggio del mouse, col fuoco o sempre sugli schermi touch */
+.spazio-elementi:not(:empty) {
+	margin-inline-end: var(--spazio-1);
+}
+
+.spazio-illustrazione-inserita {
+	position: relative;
+	display: inline-block;
+	margin-inline-end: var(--spazio-1);
+	border: var(--bordo-contorno) solid transparent;
+	border-radius: var(--spazio-1);
+	vertical-align: bottom;
+}
+
+.spazio-illustrazione-inserita img {
+	display: block;
+	block-size: calc(var(--diario-riga) - 2 * var(--bordo-contorno));
+	inline-size: auto;
+	max-inline-size: none;
+}
+
+.spazio-togli {
+	position: absolute;
+	inset-block-start: calc(-1 * var(--spazio-2));
+	inset-inline-end: calc(-1 * var(--spazio-2));
+	display: none;
+	inline-size: var(--spazio-5);
+	block-size: var(--spazio-5);
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background-color: var(--color-carbone);
+	cursor: pointer;
+}
+
+.spazio-togli::before {
+	content: '';
+	position: absolute;
+	inset: 25%;
+	background-color: var(--color-bianco);
+	mask: url('../images/icona-chiudi.svg') center / contain no-repeat;
+}
+
+.spazio-illustrazione-inserita:hover,
+.spazio-illustrazione-inserita:focus-within {
+	border-color: var(--colore-profilo);
+}
+
+.spazio-illustrazione-inserita:hover .spazio-togli,
+.spazio-illustrazione-inserita:focus-within .spazio-togli {
+	display: block;
+}
+
+@media (hover: none) {
+	.spazio-togli {
+		display: block;
+	}
+}
+
+/* D07 · L'avviso in basso: l'illustrazione scelta e cosa fare */
+.diario-avviso {
+	position: fixed;
+	inset-block-end: calc(var(--diario-barra) + var(--spazio-4));
+	inset-inline: var(--margine-pagina);
+	z-index: 3;
+	display: flex;
+	align-items: center;
+	gap: var(--spazio-3);
+	inline-size: fit-content;
+	max-inline-size: calc(100% - 2 * var(--margine-pagina));
+	margin-inline: auto;
+	padding: var(--spazio-2) var(--spazio-4) var(--spazio-2) var(--spazio-2);
+	border-radius: 999rem;
+	background-color: var(--color-carbone);
+	box-shadow: var(--ombra-avviso);
+	color: var(--color-bianco);
+	font-size: var(--diario-nota);
+	font-weight: var(--peso-grassetto);
+	line-height: var(--interlinea-titolo-3);
+}
+
+.diario-avviso[hidden] {
+	display: none;
+}
+
+.diario-avviso-immagine {
+	flex: none;
+	inline-size: calc(var(--diario-tile) * 2 / 3);
+	block-size: calc(var(--diario-tile) * 2 / 3);
+	padding: var(--spazio-1);
+	border-radius: var(--spazio-2);
+	background-color: var(--color-sfondo);
+	object-fit: contain;
+}
+
+.diario-avviso-immagine[hidden] {
+	display: none;
+}
+
+.diario-avviso-annulla {
+	flex: none;
+	padding: var(--spazio-1);
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.diario-avviso-esc {
+	display: none;
 }
 
 /* Desktop (D03): colonna a sinistra con profilo e illustrazioni, il foglio a destra, la barra d'invio
@@ -529,6 +749,19 @@ html:not(.js) .benvenuto {
 	}
 
 	.diario-link-desktop {
+		display: inline;
+	}
+
+	.js .diario-illustrazioni {
+		display: block;
+	}
+
+	.diario-avviso {
+		inset-inline: calc(var(--diario-colonna) + var(--spazio-6)) var(--spazio-6);
+		max-inline-size: calc(100% - var(--diario-colonna) - 2 * var(--spazio-6));
+	}
+
+	.diario-avviso-esc {
 		display: inline;
 	}
 

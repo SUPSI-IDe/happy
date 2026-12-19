@@ -110,6 +110,10 @@ Inserisci-annulla: Annulla
 
 ----
 
+Inserisci-massimo: In questo spazio ci sono già 3 illustrazioni: togline una per aggiungerne un'altra.
+
+----
+
 Scrivi-fatto: Fatto
 
 ----

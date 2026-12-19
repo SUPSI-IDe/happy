@@ -10,7 +10,7 @@
 $colore = $attivo?->colore()->value() ?? 'verde-salvia';
 snippet('layout', [
 	'css'    => ['assets/css/diari.css'],
-	'js'     => ['assets/js/diari.js'],
+	'js'     => ['assets/js/diari.js', 'assets/js/diari-illustrazioni.js'],
 	'colore' => $colore,
 	'footer' => false,
 	'main'   => 'diario-pagina colore-' . $colore,
@@ -41,6 +41,7 @@ snippet('layout', [
 				<span class="diario-link-desktop"><?= $page->istruzioni_rivedi()->esc() ?></span>
 				<span class="diario-link-mobile"><?= $page->istruzioni_mobile()->esc() ?></span>
 			</button>
+			<?php snippet('diari/illustrazioni', ['gruppi' => $gruppi]) ?>
 		</aside>
 
 		<div class="foglio">
@@ -61,6 +62,13 @@ snippet('layout', [
 		</div>
 
 		<div class="diario-invio">
+			<?php /* D07 · l'illustrazione scelta, in attesa dello spazio */ ?>
+			<div class="diario-avviso" data-avviso hidden>
+				<img class="diario-avviso-immagine" src="" alt="" data-avviso-immagine>
+				<span data-avviso-testo data-modello="<?= $page->inserisci_avviso()->esc('attr') ?>" data-massimo="<?= $page->inserisci_massimo()->or('In questo spazio ci sono già 3 illustrazioni: togline una per aggiungerne un\'altra.')->esc('attr') ?>"></span>
+				<button class="diario-avviso-annulla" type="button" data-avviso-annulla><?= $page->inserisci_annulla()->esc() ?><span class="diario-avviso-esc"> (Esc)</span></button>
+			</div>
+			<p class="solo-screen-reader" role="status" data-annuncio></p>
 			<p class="diario-errore" role="alert" data-errore data-rete="<?= $page->errore()->esc('attr') ?>" <?= $errore ? '' : 'hidden' ?>><?= esc($errore ?? '') ?></p>
 			<button class="bottone bottone--pieno diario-bottone" type="submit" form="diario-<?= $attivo?->slug() ?>" data-condividi><?= $page->invio_bottone()->esc() ?></button>
 			<p class="diario-nota"><?= $page->invio_frase()->kirbytextinline() ?></p>

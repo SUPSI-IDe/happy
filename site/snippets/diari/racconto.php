@@ -41,7 +41,7 @@ $illustrazioni = $lettura ? diariSlot($racconto->parent()->parent()) : [];
 			echo $prima;
 			if ($lettura) {
 				$spazio = $contenuto[$codice] ?? ['testo' => '', 'elementi' => []];
-				?><span class="spazio spazio--letto"><?php foreach ($spazio['elementi'] as $elemento): ?><?php if ($slot = $illustrazioni[$elemento] ?? null): ?><img class="spazio-illustrazione" src="<?= $slot['immagine']->resize(null, 120)->url() ?>" alt="<?= esc($slot['nome'], 'attr') ?>"> <?php endif ?><?php endforeach ?><?php if ($spazio['testo'] !== ''): ?><strong><?= esc($spazio['testo']) ?></strong><?php else: ?><span aria-label="nessuna risposta">—</span><?php endif ?></span><?php
+				?><span class="spazio spazio--letto"><?php foreach ($spazio['elementi'] as $elemento): ?><?php if ($slot = $illustrazioni[$elemento] ?? null): ?><img class="spazio-illustrazione" src="<?= $slot['immagine']->url() ?>" alt="<?= esc($slot['nome'], 'attr') ?>"> <?php endif ?><?php endforeach ?><?php if ($spazio['testo'] !== ''): ?><strong><?= esc($spazio['testo']) ?></strong><?php else: ?><span aria-label="nessuna risposta">—</span><?php endif ?></span><?php
 				continue;
 			}
 			$id = 'spazio-' . $profilo . '-' . $codice;

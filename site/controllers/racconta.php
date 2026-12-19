@@ -33,7 +33,18 @@ return function (Kirby\Cms\Page $page, Kirby\Cms\App $kirby) {
 		$attivo = $racconti->find((string)($dati['profilo'] ?? '')) ?? $attivo;
 	}
 
+	// Le illustrazioni attive, per gruppo; un gruppo senza illustrazioni attive non compare
+	$diaries = $page->parent();
+	$gruppi = [];
+	foreach (['persone', 'luoghi', 'corpo'] as $gruppo) {
+		$slot = $diaries?->slotAttivi($gruppo) ?? [];
+		if ($slot !== []) {
+			$gruppi[$gruppo] = ['titolo' => $page->content()->get('gruppo_' . $gruppo)->value(), 'slot' => $slot];
+		}
+	}
+
 	return [
+		'gruppi'    => $gruppi,
 		'racconti'  => $racconti,
 		'attivo'    => $attivo,
 		'benvenuto' => get('inizia') === null && $kirby->request()->is('GET'),

@@ -148,6 +148,9 @@ tabs:
         label: Annulla
         type: text
         width: 1/3
+      inserisci_massimo:
+        label: Avviso quando uno spazio ha già 3 illustrazioni
+        type: text
       scrivi_fatto:
         label: Bottone sopra la tastiera (mobile)
         type: text
