@@ -14,6 +14,15 @@ if (diario) {
 	const main = document.querySelector('main');
 	const navbar = document.querySelector('[data-navbar]');
 	const tendina = diario.querySelector('[data-profilo]');
+
+	// L'altezza vera della navbar (cambia con i caratteri e la larghezza dello schermo): la colonna fissa
+	// parte da lì, così non le va mai sopra
+	const misuraNavbar = () => {
+		if (navbar) document.documentElement.style.setProperty('--navbar-vera', `${navbar.offsetHeight}px`);
+	};
+	misuraNavbar();
+	window.addEventListener('resize', misuraNavbar);
+	document.fonts?.ready.then(misuraNavbar);
 	const condividi = diario.querySelector('[data-condividi]');
 	const racconti = [...diario.querySelectorAll('[data-racconto]')];
 	let inviato = false;
@@ -294,7 +303,8 @@ if (diario) {
 			if (errore) errore.hidden = true;
 			const spazi = [...modulo.querySelectorAll('.spazio')];
 			const vuoti = spazi.filter((s) => s.querySelector('textarea').value.trim() === '' && !s.querySelector('[data-codice]'));
-			if (vuoti.length > 0 && mancanti) {
+			// Qualche spazio vuoto va bene: si chiede solo se ne manca più di un quinto
+			if (vuoti.length > spazi.length / 5 && mancanti) {
 				daInviare = modulo;
 				const testo = mancanti.querySelector('[data-mancanti-testo]');
 				testo.textContent = testo.dataset.modello.replace('{vuoti}', vuoti.length).replace('{totale}', spazi.length);

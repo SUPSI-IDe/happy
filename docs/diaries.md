@@ -171,7 +171,7 @@ Titolo, data di aggiornamento, sezioni (titolo e testo), con testi segnaposto. D
 
 ### Invio
 
-- **Nessun minimo obbligatorio.** Se ci sono spazi vuoti, popup D09 con il conteggio del profilo attivo («Hai lasciato vuoti 7 spazi su 16»): «Condividi comunque» o «Torna al diario». Se è tutto compilato si invia subito.
+- **Nessun minimo obbligatorio.** Se più di un quinto degli spazi è vuoto (per esempio più di 3 su 16), popup D09 con il conteggio del profilo attivo («Hai lasciato vuoti 7 spazi su 16»): «Condividi comunque» o «Torna al diario». Se è tutto compilato si invia subito.
 - **D10:** pagina di conferma con il diario in sola lettura (spazi vuoti come «—», illustrazioni al loro posto) e «Torna alla home».
 - **Se il salvataggio non riesce** (cartella non scrivibile o altro errore): messaggio chiaro sopra il bottone, le risposte restano nella pagina, si può riprovare. Nel log di PHP finisce solo il tipo di errore, mai il testo del diario. Un diario del tutto vuoto non si salva («completa almeno uno spazio»).
 - **Con JavaScript** l'invio passa da `/diaries/racconta.json` (fetch): la conferma sostituisce il foglio senza ricaricare, e se qualcosa va storto la pagina resta com'è, anche negli altri profili. **Senza JavaScript** il modulo si invia normalmente a `/diaries/racconta` e torna con la conferma o con le risposte al loro posto e il messaggio.
@@ -251,7 +251,7 @@ Segnaposto dell'animazione di Laura, sempre presente (anche senza diari): `site/
 
 ### Diario pubblicato (A02)
 
-Sola lettura come D10, larga fino a 75rem su desktop; navbar e piè di pagina nel colore del profilo del diario. Nella lettura (D10, A02) le illustrazioni sono alte una volta e mezza la riga (la riga che le contiene occupa due righe del foglio). In alto «Torna all'archivio», profilo, strumento e **mese di pubblicazione** (mai la data esatta). In fondo diario precedente e successivo nell'ordine dell'archivio, dentro il filtro attivo se si arriva da un archivio filtrato (il primo non ha «precedente», l'ultimo non ha «successivo»), «Torna all'archivio» e il riquadro «Vuoi raccontare anche tu la tua storia?».
+Sola lettura come D10, larga fino a 75rem su desktop; navbar e piè di pagina nel colore del profilo del diario. Nella lettura (D10, A02) le illustrazioni sono alte quanto la riga del foglio (niente righe vuote). Su desktop il foglio scala con lo schermo: testo da 24px (1024px) a 30px (1440px, come Figma), riga doppia del testo, arrotondata a multipli di 6px. In alto «Torna all'archivio», profilo, strumento e **mese di pubblicazione** (mai la data esatta). In fondo diario precedente e successivo nell'ordine dell'archivio, dentro il filtro attivo se si arriva da un archivio filtrato (il primo non ha «precedente», l'ultimo non ha «successivo»), «Torna all'archivio» e il riquadro «Vuoi raccontare anche tu la tua storia?».
 
 ## Filtro automatico di nomi e luoghi (ultima priorità)
 

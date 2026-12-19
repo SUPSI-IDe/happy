@@ -21,6 +21,16 @@
 
 /* Il colore del profilo: lo sceglie una classe .colore-… (sul <main>, su ogni racconto e su ogni scelta del
    benvenuto); diari.js la cambia quando si cambia profilo */
+/* Altezza della navbar: diari.js la misura (--navbar-vera sull'elemento html); senza JavaScript vale
+   quella calcolata. Nella compilazione la navbar sta sopra la colonna fissa */
+:root {
+	--navbar-vera: var(--navbar-altezza);
+}
+
+body:has(.diario) .navbar {
+	z-index: 3;
+}
+
 .colore-verde-salvia {
 	--colore-profilo: var(--color-verde-salvia);
 	--colore-profilo-scuro: var(--color-verde-salvia-scuro);
@@ -43,7 +53,7 @@
 
 .diario-pagina {
 	--color-focus: var(--colore-profilo-scuro);
-	min-block-size: calc(100dvh - var(--navbar-altezza));
+	min-block-size: calc(100dvh - var(--navbar-vera));
 	background-color: var(--color-diario-fondo);
 }
 
@@ -617,16 +627,14 @@ html:not(.js) .benvenuto {
 	font-weight: var(--peso-grassetto);
 }
 
-/* Le illustrazioni in un diario letto (D10, A02): una volta e mezza la riga, appoggiate sulla linea.
-   Il margine sopra porta la riga di testo a due righe esatte del foglio, così le righe dopo restano
-   allineate. Il fondo bianco copre la linea del foglio che le attraversa */
+/* Le illustrazioni in un diario letto (D10, A02): alte quanto la riga del foglio, appoggiate sulla
+   linea, così il testo resta compatto, senza righe vuote */
 .spazio-illustrazione {
 	display: inline-block;
-	block-size: calc(1.5 * var(--diario-riga) - var(--linea-sottile));
+	block-size: calc(var(--diario-riga) - var(--linea-sottile));
 	inline-size: auto;
 	max-inline-size: none;
-	margin-block: calc(0.5 * var(--diario-riga)) var(--linea-sottile);
-	background-color: var(--color-sfondo);
+	margin-block-end: var(--linea-sottile);
 	vertical-align: bottom;
 }
 
@@ -1233,7 +1241,7 @@ html:not(.js) .benvenuto {
 
 	.diario-colonna {
 		position: fixed;
-		inset-block: var(--navbar-altezza) 0;
+		inset-block: var(--navbar-vera) 0;
 		inset-inline-start: 0;
 		z-index: 2;
 		inline-size: var(--diario-colonna);
