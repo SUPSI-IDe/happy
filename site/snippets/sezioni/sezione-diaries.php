@@ -1,6 +1,6 @@
 <?php
 /**
- * Sezione Diaries della home (Figma «Stories - v8», H01 e H02): titolo e illustrazione a sinistra, testo,
+ * Sezione Diaries della home (Figma «Stories - v8», H01 e H02): titolo e libretto animato a sinistra, testo,
  * «Racconta la tua storia» con la nota a destra; sotto, le ultime 3 card (1 o 2: fila centrata) e
  * «Leggi tutti i diari», oppure (nessun diario pubblicato) la riga dell'archivio vuoto.
  * Se la pagina Diaries è in bozza la sezione non compare: site()->find() non trova le bozze.
@@ -11,13 +11,10 @@ if ($archivio === null) {
 }
 $racconta = $archivio->find('racconta');
 $ultimi = diariPubblicati($archivio)->limit(3);
-$illustrazione = $sezione->illustrazione()->toFile();
 ?>
 <?php snippet('sezione', ['sezione' => $sezione], slots: true) ?>
 	<?php slot('laterale') ?>
-		<?php if ($illustrazione): ?>
-			<?php snippet('immagine', ['file' => $illustrazione, 'sizes' => '(min-width: 64rem) 34vw, 90vw', 'attr' => ['class' => 'diari-home-illustrazione']]) ?>
-		<?php endif ?>
+		<?php snippet('diari/libretto', ['classe' => 'diari-home-illustrazione']) ?>
 	<?php endslot() ?>
 	<?php slot() ?>
 		<?= $sezione->testo()->kirbytext() ?>

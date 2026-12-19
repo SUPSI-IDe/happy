@@ -23,9 +23,3 @@ Racconta_nota: anonimo · circa 10 minuti
 ----
 
 Tutti_testo: Leggi tutti i diari
-
-----
-
-Illustrazione:
-
-- diario.svg

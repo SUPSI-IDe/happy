@@ -30,4 +30,7 @@ columns:
   laterale:
     width: 1/3
     fields:
-      illustrazione: fields/illustrazione
+      libretto_info:
+        type: info
+        label: Illustrazione
+        text: Il libretto animato (si apre ed escono le note) compare da solo, qui e nella pagina Diaries

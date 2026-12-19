@@ -25,6 +25,7 @@ snippet('layout', ['css' => ['assets/css/diari.css'], 'js' => ['assets/js/diari-
 			<?php if ($racconta): ?>
 				<?php snippet('bottone', ['href' => $racconta->url()], slots: true) ?><?= $page->racconta_testo()->or('Racconta la tua storia')->esc() ?><?php endsnippet() ?>
 			<?php endif ?>
+			<?php snippet('diari/libretto', ['classe' => 'archivio-libretto']) ?>
 		</header>
 
 		<?php if ($tutti->isEmpty()): ?>

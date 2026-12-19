@@ -1225,21 +1225,23 @@ html:not(.js) .benvenuto {
 /* Desktop (D03): colonna a sinistra con profilo e illustrazioni, il foglio a destra, la barra d'invio
    fissa in basso accanto alla colonna */
 @media (min-width: 64rem) {
+	/* La colonna è fissa a sinistra, dalla navbar al fondo dello schermo, e non si muove mai mentre il
+	   foglio scorre; la barra d'invio parte dal suo bordo destro */
 	.diario {
-		display: grid;
-		grid-template-columns: var(--diario-colonna) minmax(0, 1fr);
-		align-items: start;
+		padding-inline-start: var(--diario-colonna);
 	}
 
 	.diario-colonna {
-		position: sticky;
-		inset-block-start: var(--navbar-altezza);
+		position: fixed;
+		inset-block: var(--navbar-altezza) 0;
+		inset-inline-start: 0;
+		z-index: 2;
+		inline-size: var(--diario-colonna);
 		flex-direction: column;
 		flex-wrap: nowrap;
 		align-items: flex-start;
 		justify-content: flex-start;
 		gap: var(--spazio-3);
-		block-size: calc(100dvh - var(--navbar-altezza));
 		padding: var(--spazio-5) var(--spazio-6);
 		overflow-y: auto;
 	}
@@ -1858,4 +1860,157 @@ html:not(.js) .benvenuto {
 	font-family: var(--font-diario);
 	font-size: var(--text-corpo);
 	text-align: center;
+}
+
+
+/* Il libretto animato (snippet diari/libretto): home e archivio. Senza JavaScript o con «riduci
+   movimento» è aperto, con le note. Con JavaScript (is-pronto) parte chiuso e si anima quando entra
+   nello schermo (is-visibile): la copertina gira sulla piega, si apre la metà sinistra, le pagine si
+   scrivono, la riga a matita si disegna ed escono le note, che poi ondeggiano piano */
+.libretto-contenitore {
+	inline-size: 100%;
+	max-inline-size: 32.5rem;
+}
+
+.libretto {
+	display: block;
+	inline-size: 100%;
+	block-size: auto;
+	overflow: visible;
+}
+
+.libretto-caro,
+.libretto-titolo {
+	font-family: var(--font-titoli);
+	font-style: italic;
+	font-weight: var(--peso-grassetto);
+}
+
+.libretto-copertina {
+	visibility: hidden;
+	transform-box: fill-box;
+	transform-origin: left center;
+}
+
+.libretto-sinistra {
+	transform-box: fill-box;
+	transform-origin: right center;
+}
+
+.libretto-nota {
+	/* Da dove esce (la piega del libro) e quando: li dà lo snippet nota per nota */
+	--da-x: 0;
+	--da-y: 0;
+	--ritardo: 0s;
+	transform-box: fill-box;
+	transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.libretto.is-pronto .libretto-copertina {
+		visibility: visible;
+	}
+
+	.libretto.is-pronto .libretto-sinistra {
+		transform: scaleX(0);
+	}
+
+	.libretto.is-pronto .libretto-scrittura path,
+	.libretto.is-pronto .libretto-riga {
+		stroke-dasharray: 1;
+		stroke-dashoffset: 1;
+	}
+
+	.libretto.is-pronto .libretto-nota {
+		opacity: 0;
+	}
+
+	.libretto.is-visibile .libretto-copertina {
+		animation: libretto-chiudi-copertina 0.6s ease-in 0.3s forwards;
+	}
+
+	.libretto.is-visibile .libretto-sinistra {
+		animation: libretto-apri 0.6s ease-out 0.9s forwards;
+	}
+
+	.libretto.is-visibile .libretto-scrittura path {
+		animation: libretto-disegna 1s ease-out 1.4s forwards;
+	}
+
+	.libretto.is-visibile .libretto-riga {
+		animation: libretto-disegna 1.4s ease-in-out 1.6s forwards;
+	}
+
+	.libretto.is-visibile .libretto-nota {
+		animation:
+			libretto-nota-esce 0.9s cubic-bezier(0.2, 0.7, 0.3, 1.2) calc(1.9s + var(--ritardo)) forwards,
+			libretto-nota-ondeggia 3.2s ease-in-out calc(2.8s + var(--ritardo)) infinite alternate;
+	}
+}
+
+@keyframes libretto-chiudi-copertina {
+	to {
+		transform: scaleX(0);
+	}
+}
+
+@keyframes libretto-apri {
+	to {
+		transform: scaleX(1);
+	}
+}
+
+@keyframes libretto-disegna {
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+@keyframes libretto-nota-esce {
+	from {
+		opacity: 0;
+		transform: translate(var(--da-x), var(--da-y)) scale(0.3) rotate(-25deg);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes libretto-nota-ondeggia {
+	from {
+		opacity: 1;
+		transform: none;
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(-12%) rotate(6deg);
+	}
+}
+
+/* Archivio: il libretto a destra della testata (su telefono sotto, più piccolo) */
+.archivio-libretto {
+	max-inline-size: 20rem;
+}
+
+@media (min-width: 64rem) {
+	.archivio-testata {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+		column-gap: var(--spazio-7);
+		align-items: center;
+		justify-items: start;
+	}
+
+	.archivio-testata > :not(.archivio-libretto) {
+		grid-column: 1;
+	}
+
+	.archivio-libretto {
+		grid-column: 2;
+		grid-row: 1 / span 3;
+		max-inline-size: 30rem;
+	}
 }

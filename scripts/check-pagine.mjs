@@ -35,7 +35,8 @@ const attendi = (ms) => new Promise((r) => setTimeout(r, ms));
 async function pronto() {
 	for (let i = 0; i < 40 && avviato; i++) {
 		try {
-			await fetch(BASE);
+			// La risposta va letta fino in fondo: lasciata a metà, Node si ferma con un errore
+			await (await fetch(BASE)).arrayBuffer();
 			return true;
 		} catch {
 			await attendi(250);

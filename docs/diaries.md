@@ -237,6 +237,10 @@ La Redazione può pubblicare e rimettere in bozza i diari, correggerne i campi e
 - Tutta la card si clicca; il link vero è «leggi», con un nome completo per i lettori di schermo («leggi il diario: Musicista, dicembre 2026»).
 - Sotto: profilo · strumento; etichetta «ha trovato una soluzione» se lo spazio «Soluzione» ha una risposta; «leggi →».
 
+### Libretto animato (home e archivio)
+
+Segnaposto dell'animazione di Laura, sempre presente (anche senza diari): `site/snippets/diari/libretto.php`, SVG nella pagina, tratto a matita e acquerello con filtri SVG. Quando entra nello schermo la copertina si apre, le pagine si scrivono, la riga a matita si disegna ed escono le quattro note di Laura (`assets/images/nota-*.webp`, ritagliate da `note-fasi.webp`), che poi ondeggiano. Senza JavaScript o con «riduci movimento»: libro aperto e note ferme. Nella home sta a sinistra (al posto del vecchio campo «Illustrazione»), nell'archivio a destra della testata (su telefono sotto il bottone, più piccolo).
+
 ### Archivio (A01)
 
 - Diari pubblicati, i più recenti prima (per data di pubblicazione), **8 alla volta** con «Mostra altri diari» (un link, funziona anche senza JavaScript).
@@ -341,6 +345,6 @@ Prove già fatte in locale (19 dicembre): invio con e senza JavaScript, bozza, p
 |---|---|---|
 | Testo dell'informativa sulla privacy (compresa la frase sui log del server con gli IP) | Cinzia | Pubblicazione della pagina Diaries |
 | Testo della dichiarazione di accessibilità | Nerea, dopo le verifiche | Pubblicazione |
-| Animazione del diario nella home | Laura | Nessun passo: illustrazione ferma |
+| Animazione del diario nella home | Laura | Nessun passo: per ora il libretto animato segnaposto (`snippet diari/libretto`) |
 | Immagini definitive degli slot | Team | Nessun passo: si sostituiscono dal Panel |
 | Backup dei diari: chiedere a SUPSI se il server ha già un backup di `content/` | Ginevra | Messa online |
