@@ -19,6 +19,11 @@ options:
   duplicate: false
   move: false
   sort: false
+  # Anche la Redazione elimina un diario (spam, prove, richiesta di chi l'ha scritto): è l'unica pagina
+  # che può eliminare (users/redazione.yml)
+  delete:
+    admin: true
+    redazione: true
 columns:
   testi:
     width: 2/3

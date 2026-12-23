@@ -227,7 +227,7 @@ Accanto alle spunte il Panel mostra, per ogni proposta, la frase da cui viene. L
 3. **Pubblica:** stato da Bozza a Pubblicato. Per toglierlo, di nuovo in bozza.
 4. **Compare da solo:** pagina del diario (A02), archivio (A01) e, se è tra gli ultimi 3, home (H02).
 
-La Redazione può pubblicare e rimettere in bozza i diari, correggerne i campi e caricare le immagini degli slot (eccezioni al ruolo, `docs/kirby.md`). Cancellare un diario (spam, diario di prova) resta all'amministratrice.
+La Redazione può pubblicare e rimettere in bozza i diari, correggerne i campi, eliminarli (spam, prove; dal 23 dicembre, chiesto dal team) e caricare le immagini degli slot (eccezioni al ruolo, `docs/kirby.md`). Eliminare è definitivo: per togliere un diario solo dal sito basta rimetterlo in bozza.
 
 ### Card (H02, A01)
 

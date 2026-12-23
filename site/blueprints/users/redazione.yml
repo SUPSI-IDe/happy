@@ -10,7 +10,8 @@ permissions:
     account: true
     languages: false
     system: false
-    users: false
+    # Vede l'elenco degli utenti e ne aggiunge (sotto, «users»)
+    users: true
   site:
     changeTitle: false
     update: true
@@ -27,6 +28,7 @@ permissions:
     changeStatus: true
     changeTemplate: false
     create: false
+    # I diari dei Diaries invece si eliminano: pages/diario.yml
     delete: false
     duplicate: false
     move: false
@@ -55,15 +57,17 @@ permissions:
     changeRole: false
     delete: false
     update: false
+  # Aggiunge colleghi, solo con il ruolo Redazione: Kirby non fa creare un amministratore a chi non lo è.
+  # Gli account degli altri non li modifica e non li elimina: lo fa chi amministra il sito
   users:
-    access: false
-    list: false
+    access: true
+    list: true
     changeEmail: false
     changeLanguage: false
     changeName: false
     changePassword: false
     changeRole: false
-    create: false
+    create: true
     delete: false
     update: false
 # Al posto dell'avviso di Kirby per i ruoli senza campi, nella pagina «Il tuo account»

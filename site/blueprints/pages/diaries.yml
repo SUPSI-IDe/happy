@@ -17,7 +17,7 @@ tabs:
         label: Come funziona
         type: info
         text: |
-          Ogni diario inviato arriva qui come **bozza**. Leggilo, correggi se serve, poi cambia lo stato in **Pubblicato**: compare da solo nell'archivio, nella sua pagina e, se è tra gli ultimi 3, in home. Per toglierlo dal sito rimettilo in bozza.
+          Ogni diario inviato arriva qui come **bozza**. Leggilo, correggi se serve, poi cambia lo stato in **Pubblicato**: compare da solo nell'archivio, nella sua pagina e, se è tra gli ultimi 3, in home. Per toglierlo dal sito rimettilo in bozza. Per eliminarlo del tutto (spam, prove) apri il menu **⋯** accanto al diario e scegli **Elimina**: non si può recuperare.
 
           [Scarica tutti i diari in CSV]({{ site.url }}/diaries/esporta.csv): si crea al momento, con i testi come sono ora.
       ricevuti:
